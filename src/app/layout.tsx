@@ -9,16 +9,19 @@ const siteUrl = "https://swarm.jagdishsah.com.np";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Jagdish Sah — Computer Engineer & NEPSE Analyst",
+  title: "Jagdish Sah — Computer Engineering Student & NEPSE Analyst",
   description:
-    "Jagdish Sah builds data-driven web systems and reads markets through their own transaction records. BCT at IOE WRC Pokhara, NEPSE analyst, builder of autonomous pipelines.",
+    "Jagdish Sah is a computer engineering student at IOE WRC Pokhara, NEPSE analyst and builder of autonomous data pipelines and offline-first web products.",
   keywords: [
     "Jagdish Sah",
     "portfolio",
     "computer engineering",
+    "IOE WRC Pokhara",
     "NEPSE",
+    "NEPSE floorsheet",
     "Next.js",
     "data pipeline",
+    "Bishnupur Siraha",
     "Nepal",
   ],
   authors: [{ name: "Jagdish Sah", url: siteUrl }],
@@ -27,15 +30,22 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Jagdish Sah",
-    title: "Jagdish Sah — Computer Engineer & NEPSE Analyst",
+    title: "Jagdish Sah — Computer Engineering Student & NEPSE Analyst",
     description:
       "Data-driven web systems, autonomous pipelines, and market intelligence from Pokhara, Nepal.",
     url: siteUrl,
-    images: [{ url: "/media/og-swarm.jpg", width: 1200, height: 630, alt: "Jagdish Sah — Computer Engineer and NEPSE Analyst" }],
+    images: [
+      {
+        url: "/media/og-swarm.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Jagdish Sah — Computer Engineering Student and NEPSE Analyst",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jagdish Sah — Computer Engineer & NEPSE Analyst",
+    title: "Jagdish Sah — Computer Engineering Student & NEPSE Analyst",
     description: "Data-driven web systems, autonomous pipelines, and market intelligence.",
     images: ["/media/og-swarm.jpg"],
   },
@@ -53,16 +63,30 @@ const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Jagdish Sah",
+  alternateName: "जगदीश साह",
   url: siteUrl,
   jobTitle: "Computer Engineering Student & NEPSE Analyst",
   description:
-    "Computer engineering student at IOE WRC Pokhara building data-driven web systems and market intelligence tools.",
+    "Computer engineering student at IOE WRC Pokhara building data-driven web systems, autonomous pipelines and market intelligence tools.",
   sameAs: [
     "https://github.com/jagdishsah126",
-    "https://www.linkedin.com/in/jagdish-sah6347482ba/",
+    "https://www.linkedin.com/in/jagdishsah/",
     "https://www.instagram.com/jagdish___sah/",
+    "https://www.facebook.com/kingdaya.happy",
+    "https://url.jagdishsah.com.np/",
+    "https://jagdishsah.com.np",
   ],
-  address: { "@type": "PostalAddress", addressLocality: "Pokhara", addressCountry: "NP" },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Pokhara",
+    addressRegion: "Gandaki",
+    addressCountry: "NP",
+  },
+  affiliation: {
+    "@type": "CollegeOrUniversity",
+    name: "Tribhuvan University, IOE Western Regional Campus (WRC), Pokhara",
+  },
+  knowsLanguage: ["Maithili", "Nepali", "English", "Hindi"],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

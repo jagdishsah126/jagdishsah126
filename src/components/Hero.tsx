@@ -10,8 +10,8 @@ const HUD = [
   {
     index: "02",
     tag: "WEB",
-    title: "Offline-First Apps",
-    desc: "Client-side software that keeps working when the network does not.",
+    title: "Offline-First Products",
+    desc: "Client-side software that keeps working when the network does not — zero cloud, zero downtime.",
   },
   {
     index: "03",
@@ -21,7 +21,15 @@ const HUD = [
   },
 ];
 
-const STACK = ["Python", "Next.js", "TypeScript", "Pandas", "FastAPI", "Linux"];
+const STACK = [
+  "Python",
+  "Next.js",
+  "TypeScript",
+  "Pandas",
+  "FastAPI",
+  "GitHub Actions",
+  "Linux",
+];
 
 export default function Hero() {
   return (
@@ -55,6 +63,10 @@ export default function Hero() {
 
       <div className="hero-stage">
         <div className="hero-left">
+          <p className="hero-pill">
+            <span className="dot" aria-hidden="true" />
+            BCT 3rd Sem @ IOE WRC Pokhara · 0 Backlogs
+          </p>
           <p className="hero-script">Hello, I&apos;m</p>
           <h1 className="hero-name metal">JAGDISH</h1>
 
@@ -64,19 +76,29 @@ export default function Hero() {
           </div>
 
           <p className="hero-desc">
-            {PROFILE.tagline} <strong>BCT at IOE WRC Pokhara</strong>, building from
-            Bishnupur, Siraha — currently shipping autonomous market data systems.
+            {PROFILE.tagline}{" "}
+            <strong>Computer Engineering student</strong> at IOE WRC Pokhara,
+            building autonomous NEPSE pipelines and offline-first products from
+            Bishnupur, Siraha.
           </p>
 
           <div className="hero-actions">
             <a href="#flagships" className="btn btn-gold">
               Explore Systems
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                aria-hidden="true"
+              >
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
             </a>
-            <a href="#contact" className="btn btn-ghost">
-              Start a Conversation
+            <a href="#matrix" className="btn btn-ghost">
+              Browse the Matrix
             </a>
           </div>
 
@@ -103,7 +125,7 @@ export default function Hero() {
           />
           <div className="portrait-badge">
             <i aria-hidden="true" />
-            <span>SIGNAL ACTIVE</span>
+            <span>SIGNAL ACTIVE · POKHARA</span>
           </div>
         </div>
 

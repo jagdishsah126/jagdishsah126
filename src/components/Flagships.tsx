@@ -40,12 +40,30 @@ export default function Flagships() {
   const current = EXPLORER.find((item) => item.id === active) ?? EXPLORER[0];
   const [main, ...rest] = FLAGSHIPS;
 
+  const onTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const { key } = event;
+    if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(key)) return;
+    event.preventDefault();
+
+    let next = index;
+    if (key === "ArrowRight") next = (index + 1) % EXPLORER.length;
+    if (key === "ArrowLeft") next = (index - 1 + EXPLORER.length) % EXPLORER.length;
+    if (key === "Home") next = 0;
+    if (key === "End") next = EXPLORER.length - 1;
+
+    setActive(EXPLORER[next].id);
+    const buttons = event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>(
+      '[role="tab"]',
+    );
+    buttons?.[next]?.focus();
+  };
+
   return (
     <section id="flagships" className="section shell">
       <div className="rule" aria-hidden="true">
         <span>02 / SYSTEMS</span>
         <i />
-        <span>INDEX 02 — 04</span>
+        <span>INDEX 02 — 06</span>
       </div>
 
       <Reveal className="section-head" delay={40}>
@@ -55,7 +73,7 @@ export default function Flagships() {
         </h2>
         <p className="section-desc">
           Three systems in production use: one autonomous data pipeline, one offline
-          product, one native utility.
+          product, one native utility. All eight planets live in the matrix below.
         </p>
       </Reveal>
 
@@ -63,10 +81,16 @@ export default function Flagships() {
         <article className="card flagship-main">
           <div>
             <span className="flagship-badge">
-              <span aria-hidden="true">●</span> Core System
+              <span aria-hidden="true">●</span> Core System · {main.status}
             </span>
             <h3 className="flagship-title">{main.name}</h3>
             <p className="flagship-desc">{main.description}</p>
+
+            <ul className="flagship-highlights">
+              {main.highlights.map((highlight) => (
+                <li key={highlight}>{highlight}</li>
+              ))}
+            </ul>
 
             <div className="metrics">
               {main.metric.map((metric) => (
@@ -85,15 +109,26 @@ export default function Flagships() {
               ))}
             </div>
 
-            <a
-              href={main.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="card-link"
-              style={{ marginTop: 18 }}
-            >
-              View repository →
-            </a>
+            <div className="flagship-links">
+              {main.liveUrl && (
+                <a
+                  href={main.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="card-link"
+                >
+                  Open floorsheet archive →
+                </a>
+              )}
+              <a
+                href={main.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="card-link card-link-muted"
+              >
+                View repository →
+              </a>
+            </div>
           </div>
 
           <div className="explorer">
@@ -102,15 +137,18 @@ export default function Flagships() {
               <span>04 layers</span>
             </div>
             <div className="explorer-tabs" role="tablist" aria-label="System layers">
-              {EXPLORER.map((item) => (
+              {EXPLORER.map((item, index) => (
                 <button
                   key={item.id}
+                  type="button"
                   role="tab"
                   id={`tab-${item.id}`}
                   aria-selected={active === item.id}
                   aria-controls="explorer-panel"
+                  tabIndex={active === item.id ? 0 : -1}
                   className="explorer-tab"
                   onClick={() => setActive(item.id)}
+                  onKeyDown={(event) => onTabKeyDown(event, index)}
                 >
                   {item.label}
                 </button>
@@ -121,6 +159,7 @@ export default function Flagships() {
               id="explorer-panel"
               role="tabpanel"
               aria-labelledby={`tab-${current.id}`}
+              tabIndex={0}
             >
               <div className="explorer-kicker">{current.kicker}</div>
               <h4 className="explorer-title">{current.title}</h4>
@@ -134,11 +173,20 @@ export default function Flagships() {
         {rest.map((project, index) => (
           <Reveal key={project.id} delay={110 + index * 60}>
             <article className="card flagship-card">
-              <span className="flagship-badge">
-                <span aria-hidden="true">●</span> {project.categoryLabel}
-              </span>
+              <div className="flagship-card-head">
+                <span className="flagship-badge">
+                  <span aria-hidden="true">●</span> {project.categoryLabel}
+                </span>
+                <span className="flagship-status">{project.status}</span>
+              </div>
               <h3>{project.name}</h3>
+              <p className="flagship-tagline">{project.tagline}</p>
               <p>{project.description}</p>
+              <ul className="flagship-highlights">
+                {project.highlights.slice(0, 2).map((highlight) => (
+                  <li key={highlight}>{highlight}</li>
+                ))}
+              </ul>
               <div className="chips">
                 {project.techStack.map((tech) => (
                   <span className="chip" key={tech}>
@@ -146,14 +194,26 @@ export default function Flagships() {
                   </span>
                 ))}
               </div>
-              <a
-                href={project.liveUrl ?? project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="card-link"
-              >
-                {project.liveUrl ? "Open live app →" : "View repository →"}
-              </a>
+              <div className="flagship-links">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="card-link"
+                  >
+                    Open live app →
+                  </a>
+                )}
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="card-link card-link-muted"
+                >
+                  Source →
+                </a>
+              </div>
             </article>
           </Reveal>
         ))}

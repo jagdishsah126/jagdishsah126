@@ -18,7 +18,7 @@ export default function Matrix() {
       <div className="rule" aria-hidden="true">
         <span>03 / MATRIX</span>
         <i />
-        <span>INDEX 03 — 04</span>
+        <span>INDEX 03 — 06</span>
       </div>
 
       <Reveal className="section-head" delay={40}>
@@ -32,20 +32,33 @@ export default function Matrix() {
         </p>
       </Reveal>
 
-      <div className="filters" role="group" aria-label="Filter projects">
-        {FILTERS.map((item) => (
-          <button
-            key={item.id}
-            className="filter"
-            aria-pressed={filter === item.id}
-            onClick={() => setFilter(item.id)}
-          >
-            {item.label}
-          </button>
-        ))}
+      <div className="matrix-head">
+        <div className="filters" role="group" aria-label="Filter projects">
+          {FILTERS.map((item) => {
+            const count =
+              item.id === "all"
+                ? PROJECTS.length
+                : PROJECTS.filter((project) => item.match.includes(project.category)).length;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                className="filter"
+                aria-pressed={filter === item.id}
+                onClick={() => setFilter(item.id)}
+              >
+                {item.label}
+                <span className="filter-count">{count}</span>
+              </button>
+            );
+          })}
+        </div>
+        <p className="matrix-count" aria-live="polite">
+          Showing {visible.length} of {PROJECTS.length} systems
+        </p>
       </div>
 
-      <div className="bento" aria-live="polite">
+      <div className="bento">
         {visible.map((project, index) => (
           <Reveal as="article" key={project.id} delay={index * 45} className="card bento-card">
             <div className="bento-top">
@@ -56,23 +69,56 @@ export default function Matrix() {
             </div>
 
             <h3 className="bento-title">{project.name}</h3>
+            <p className="bento-tagline">{project.tagline}</p>
             <p className="bento-desc">{project.description}</p>
 
-            <div className="bento-foot">
-              {project.techStack.slice(0, 3).map((tech) => (
-                <span className="chip" key={tech}>
-                  {tech}
-                </span>
+            <ul className="bento-highlights">
+              {project.highlights.slice(0, 2).map((highlight) => (
+                <li key={highlight}>{highlight}</li>
               ))}
-              <a
-                href={project.liveUrl ?? project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bento-metric"
-                aria-label={`Open ${project.name}`}
-              >
-                {project.status} →
-              </a>
+            </ul>
+
+            <div className="bento-meta">
+              <span className="bento-account">@{project.githubAccount}</span>
+              <span className="bento-status">
+                <span className="status-dot" aria-hidden="true" />
+                {project.status}
+              </span>
+            </div>
+
+            <div className="bento-foot">
+              <div className="chips">
+                {project.techStack.slice(0, 3).map((tech) => (
+                  <span className="chip" key={tech}>
+                    {tech}
+                  </span>
+                ))}
+                {project.techStack.length > 3 && (
+                  <span className="chip">+{project.techStack.length - 3}</span>
+                )}
+              </div>
+              <div className="bento-links">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bento-link"
+                    aria-label={`Open live ${project.name}`}
+                  >
+                    Live ↗
+                  </a>
+                )}
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bento-link bento-link-gold"
+                  aria-label={`View ${project.name} source on GitHub`}
+                >
+                  Source →
+                </a>
+              </div>
             </div>
           </Reveal>
         ))}
