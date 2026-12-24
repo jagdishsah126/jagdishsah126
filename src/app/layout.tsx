@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
 import '../styles/globals.css'
 import Navbar from '../components/layout/Navbar'
@@ -7,15 +7,37 @@ import { ThemeProvider } from '../components/layout/ThemeProvider'
 import RotationGuard from '../components/system/RotationGuard'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
+import { EDUCATION, PERSONAL, SITE_URL, SOCIAL_LINKS } from '@/data/site'
 
 const inter = Inter({ subsets: ['latin'] })
 
+const OG_IMAGE = {
+  url: '/images/og-legacy.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'Jagdish Sah — Computer Engineering Student and NEPSE Market Analyst',
+}
+
 export const metadata: Metadata = {
-  title: 'Jagdish Sah | Full Stack Developer & NEPSE Analyst',
-  description: 'Portfolio & CV of Jagdish Sah - Full Stack Developer with AI Assistance, BCT Student at TU WRC College, Nepal. Specialized in Next.js, Python, and NEPSE trading analytics.',
-  metadataBase: new URL('https://legacy.jagdishsah.com.np'),
+  metadataBase: new URL(SITE_URL),
+  title: 'Jagdish Sah | Computer Engineering Student & NEPSE Analyst',
+  description:
+    'Portfolio & CV of Jagdish Sah — Computer Engineering student at IOE WRC Pokhara, NEPSE market analyst and builder from Bishnupur, Siraha, Nepal. Projects, data pipelines and official CV.',
+  authors: [{ name: PERSONAL.name, url: SITE_URL }],
+  creator: PERSONAL.name,
+  publisher: PERSONAL.name,
+  keywords: [
+    'Jagdish Sah',
+    'Computer Engineering',
+    'IOE WRC Pokhara',
+    'NEPSE',
+    'Nepal Stock Exchange',
+    'Python',
+    'Next.js',
+    'Data Engineering',
+  ],
   alternates: {
-    canonical: 'https://legacy.jagdishsah.com.np/',
+    canonical: SITE_URL + '/',
   },
   // This is an alternate design of the same portfolio. Indexing it would put a
   // duplicate of jagdishsah.com.np in the results, so it stays out of the index
@@ -25,27 +47,97 @@ export const metadata: Metadata = {
     follow: true,
   },
   openGraph: {
-    title: 'Jagdish Sah | Full Stack Developer & NEPSE Analyst',
-    description: 'Portfolio & CV of Jagdish Sah - Full Stack Developer with AI Assistance, BCT Student at TU WRC College, Nepal.',
-    url: 'https://legacy.jagdishsah.com.np/',
-    siteName: 'Jagdish Sah Portfolio',
+    title: 'Jagdish Sah | Computer Engineering Student & NEPSE Analyst',
+    description:
+      'Portfolio & CV of Jagdish Sah — Computer Engineering student at IOE WRC Pokhara and NEPSE market analyst from Siraha, Nepal.',
+    url: SITE_URL + '/',
+    siteName: 'Jagdish Sah — Legacy Portfolio',
     locale: 'en_US',
     type: 'website',
-    images: [
-      {
-        url: '/images/og-legacy.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Jagdish Sah — Full Stack Developer and NEPSE Analyst',
-      },
-    ],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Jagdish Sah | Full Stack Developer & NEPSE Analyst',
-    description: 'Portfolio & CV of Jagdish Sah - Full Stack Developer with AI Assistance, BCT Student at TU WRC College, Nepal.',
+    title: 'Jagdish Sah | Computer Engineering Student & NEPSE Analyst',
+    description:
+      'Portfolio & CV of Jagdish Sah — Computer Engineering student at IOE WRC Pokhara and NEPSE market analyst from Siraha, Nepal.',
     images: ['/images/og-legacy.jpg'],
   },
+}
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
+  ],
+}
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': SITE_URL + '/#person',
+      name: PERSONAL.name,
+      alternateName: [PERSONAL.preferredName],
+      gender: 'Male',
+      nationality: 'Nepalese',
+      birthPlace: {
+        '@type': 'Place',
+        name: PERSONAL.hometown,
+      },
+      homeLocation: {
+        '@type': 'Place',
+        name: PERSONAL.hometown,
+      },
+      workLocation: {
+        '@type': 'Place',
+        name: 'Pokhara, Nepal',
+      },
+      alumniOf: EDUCATION.map((edu) => ({
+        '@type': 'EducationalOrganization',
+        name: edu.institution,
+        location: edu.location,
+      })),
+      jobTitle: 'Computer Engineering Student & NEPSE Market Analyst',
+      knowsAbout: [
+        'Computer Engineering',
+        'Python',
+        'Nepal Stock Exchange (NEPSE)',
+        'Financial Market Analysis',
+        'Autonomous Data Pipelines',
+        'Full-Stack Web Development',
+        'Agentic AI Development',
+      ],
+      url: SITE_URL,
+      image: {
+        '@type': 'ImageObject',
+        url: SITE_URL + '/images/profile.webp',
+        caption: PERSONAL.name,
+      },
+      sameAs: [
+        SOCIAL_LINKS.githubMain,
+        'https://github.com/DayaSah',
+        'https://github.com/Jagdishsah',
+        'https://github.com/Jagdish-sah',
+        'https://github.com/YourZara',
+        SOCIAL_LINKS.linkedin,
+        SOCIAL_LINKS.instagram,
+        SOCIAL_LINKS.facebook,
+        SOCIAL_LINKS.linksHub,
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': SITE_URL + '/#website',
+      url: SITE_URL + '/',
+      name: 'Jagdish Sah — Legacy Portfolio',
+      description: 'Portfolio, projects and official CV of Jagdish Sah',
+      publisher: {
+        '@id': SITE_URL + '/#person',
+      },
+    },
+  ],
 }
 
 export default function RootLayout({
@@ -59,15 +151,25 @@ export default function RootLayout({
         <RotationGuard />
       </head>
       <body className={`${inter.className} min-h-screen flex flex-col transition-colors`}>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        >
+          Skip to main content
+        </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
           enableSystem
         >
           <Navbar />
-          <main className="flex-grow">
+          <div id="main-content" className="flex-grow">
             {children}
-          </main>
+          </div>
           <Footer />
         </ThemeProvider>
         <Analytics />

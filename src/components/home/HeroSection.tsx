@@ -6,17 +6,21 @@ import Particles from '@tsparticles/react';
 import { loadSlim } from '@tsparticles/slim';
 import Link from 'next/link';
 import Image from 'next/image';
+import { PERSONAL } from '@/data/site';
 
 export default function HeroSection() {
   const [init, setInit] = useState(false);
   const [textIndex, setTextIndex] = useState(0);
 
-  const texts = [
-    'Full Stack Developer',
-    'NEPSE & Data Analyst',
-    'BCT Student @ TU WRC',
-    'Cosmic Explorer',
-  ];
+  const texts = useMemo(
+    () => [
+      'Computer Engineering Student',
+      'Full-Stack Developer',
+      'NEPSE Market Analyst',
+      'AI-Assisted Builder',
+    ],
+    []
+  );
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -83,7 +87,7 @@ export default function HeroSection() {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.2 },
+      transition: { staggerChildren: 0.15 },
     },
   };
 
@@ -97,7 +101,7 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="relative min-h-[90vh] py-16 flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-[85vh] py-16 flex items-center justify-center overflow-hidden">
       {init && (
         <Particles
           id="tsparticles"
@@ -132,22 +136,26 @@ export default function HeroSection() {
           </div>
         </motion.div>
 
+        {/* Location tag */}
+        <motion.p variants={itemVariants} className="text-xs sm:text-sm font-medium text-gray-500 dark:text-gray-400 mb-3">
+          Pokhara / Bishnupur, Siraha, Nepal
+        </motion.p>
+
         {/* Heading */}
         <motion.h1 variants={itemVariants} className="text-4xl sm:text-6xl md:text-7xl font-extrabold mb-4 tracking-tight">
           Hi, I&apos;m{' '}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500">
-            Jagdish Sah
+            {PERSONAL.name}
           </span>
         </motion.h1>
 
         {/* Typewriter Effect */}
-        <motion.div variants={itemVariants} className="text-xl sm:text-2xl md:text-3xl font-medium mb-6 h-10">
+        <motion.div variants={itemVariants} className="text-xl sm:text-2xl md:text-3xl font-medium mb-6 min-h-10">
           <span className="text-gray-700 dark:text-gray-300">I am a </span>
           <motion.span
             key={textIndex}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.5 }}
             className="text-blue-600 dark:text-blue-400 font-semibold inline-block"
           >
@@ -157,7 +165,7 @@ export default function HeroSection() {
 
         {/* Cosmic Philosophy Quote */}
         <motion.p variants={itemVariants} className="text-sm sm:text-base text-gray-600 dark:text-gray-400 italic max-w-2xl mx-auto mb-8">
-          &ldquo;I am a traveller in this vast cosmos, travelling and exploring everything this universe can provide.&rdquo;
+          &ldquo;{PERSONAL.motto}&rdquo;
         </motion.p>
 
         {/* CTA Buttons */}
@@ -186,8 +194,8 @@ export default function HeroSection() {
         <motion.div variants={itemVariants} className="grid grid-cols-3 gap-4 sm:gap-8 max-w-lg mx-auto bg-white/60 dark:bg-gray-800/60 backdrop-blur-md p-4 sm:p-6 rounded-2xl border border-gray-200/60 dark:border-gray-700/60 shadow-sm">
           {[
             { value: '5', label: 'GitHub Profiles' },
-            { value: '8+', label: 'Featured Projects' },
-            { value: '3rd', label: 'BCT Semester' },
+            { value: '8', label: 'Flagship Projects' },
+            { value: '3rd', label: 'BCT Semester · 0 Backlogs' },
           ].map((stat) => (
             <div key={stat.label} className="text-center">
               <div className="text-2xl sm:text-3xl font-extrabold text-blue-600 dark:text-blue-400 mb-0.5">

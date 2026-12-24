@@ -1,4 +1,9 @@
-export type SkillCategoryName = 'Programming' | 'Web & Frameworks' | 'Databases' | 'Tools & Data';
+export type SkillCategoryName =
+  | 'Programming Languages'
+  | 'Web & Full-Stack'
+  | 'Data Engineering'
+  | 'Databases & Cloud'
+  | 'AI & Workflow';
 
 export interface Skill {
   name: string;
@@ -13,45 +18,101 @@ export interface SkillCategory {
 
 export const skills: SkillCategory[] = [
   {
-    title: 'Programming',
+    title: 'Programming Languages',
     skills: [
-      { name: 'Python', icon: 'FileTerminal', usedIn: ['nepse-floorsheet-archive', 'MD_File_Reader', 'Floorsheet_cockroachlabs', 'Fast_API', 'Nepse_Data', 'My_Nepse_Diary', 'Google_Colab'] },
-      { name: 'TypeScript', icon: 'FileCode', usedIn: ['jagdishsah126', 'Canteen', 'Nepse-Diary-WebApp', 'Floorshet_Visual_By_retotal'] },
-      { name: 'JavaScript', icon: 'FileJson', usedIn: ['Insta_Analyzer_V1', 'Happy-Krishna-Janmashtami', 'Project-Zara', 'HomePage'] },
-      { name: 'C', icon: 'Code', usedIn: ['Nepal_Mobile_store'] },
-      { name: 'C++', icon: 'Code', usedIn: ['Nepal_Mobile_store', 'OOP'] },
-    ]
+      {
+        name: 'Python',
+        icon: 'FileTerminal',
+        usedIn: [
+          'nepse-floorsheet-archive',
+          'MD_File_Reader',
+          'Floorsheet_cockroachlabs',
+          'Fast_API',
+          'Nepse_Data',
+          'My_Nepse_Diary',
+          'Google_Colab',
+        ],
+      },
+      {
+        name: 'TypeScript',
+        icon: 'FileCode',
+        usedIn: ['jagdishsah126', 'Nepse-Diary-WebApp', 'Floorshet_Visual_By_retotal', 'HackNight_2026_By_Ices'],
+      },
+      {
+        name: 'JavaScript (ES6+)',
+        icon: 'FileJson',
+        usedIn: ['Canteen', 'Insta_Analyzer_V1', 'Happy-Krishna-Janmashtami', 'merge-conflict-with-love', 'HomePage'],
+      },
+      { name: 'C++', icon: 'Code', usedIn: ['Nepal_Mobile_store', 'Redesigned_Nepal_Mobile_store'] },
+      { name: 'C', icon: 'Code', usedIn: ['Nepal_Mobile_store', 'OOP coursework'] },
+      { name: 'SQL', icon: 'Table', usedIn: ['Nepse-Diary-WebApp', 'Floorsheet_cockroachlabs'] },
+    ],
   },
   {
-    title: 'Web & Frameworks',
+    title: 'Web & Full-Stack',
     skills: [
-      { name: 'React', icon: 'Globe', usedIn: ['Nepse-Diary-WebApp'] },
-      { name: 'Next.js', icon: 'Globe', usedIn: ['Nepse-Diary-WebApp', 'jagdishsah126'] },
-      { name: 'Node.js', icon: 'Server', usedIn: ['Nepse-Diary-WebApp', 'jagdishsah126'] },
-      { name: 'Express', icon: 'Cpu', usedIn: [] },
-      { name: 'Flask', icon: 'Feather', usedIn: [] },
-      { name: 'Tailwind CSS', icon: 'Wind', usedIn: ['Nepse-Diary-WebApp', 'jagdishsah126'] },
-    ]
+      { name: 'React / Next.js', icon: 'Globe', usedIn: ['jagdishsah126', 'Nepse-Diary-WebApp'] },
+      { name: 'Node.js & Express', icon: 'Server', usedIn: ['jagdishsah126', 'Nepse-Diary-WebApp'] },
+      { name: 'Tailwind CSS', icon: 'Wind', usedIn: ['jagdishsah126', 'Nepse-Diary-WebApp'] },
+      { name: 'Progressive Web Apps (PWA)', icon: 'Smartphone', usedIn: ['Canteen'] },
+      { name: 'FastAPI / Flask', icon: 'Feather', usedIn: ['Fast_API', 'My_Nepse_Diary'] },
+      {
+        name: 'HTML5 / CSS3 / Web Audio API',
+        icon: 'Monitor',
+        usedIn: ['Nepal_Mobile_store', 'merge-conflict-with-love', 'Happy-Krishna-Janmashtami'],
+      },
+    ],
   },
   {
-    title: 'Databases',
+    title: 'Data Engineering',
     skills: [
-      { name: 'MongoDB', icon: 'Database', usedIn: ['mongodb'] },
-      { name: 'Supabase', icon: 'Database', usedIn: ['My_Nepse_Diary'] },
-      { name: 'Neon DB', icon: 'Database', usedIn: ['Nepse-Diary-WebApp', 'Neon_Backend'] },
-      { name: 'Cockroach DB', icon: 'Database', usedIn: ['Floorsheet_cockroachlabs'] },
+      {
+        name: 'Pandas & NumPy',
+        icon: 'Table',
+        usedIn: ['nepse-floorsheet-archive', 'Nepse_Data', 'My_Nepse_Diary', 'Google_Colab'],
+      },
+      {
+        name: 'Web Scraping & Extraction',
+        icon: 'Globe',
+        usedIn: ['nepse-floorsheet-archive', 'Floorsheet_cockroachlabs'],
+      },
+      { name: 'Autonomous Pipelines', icon: 'Workflow', usedIn: ['nepse-floorsheet-archive', 'Nepse-AI-Intelligence'] },
+      {
+        name: 'NEPSE Floorsheet Analysis',
+        icon: 'LineChart',
+        usedIn: ['nepse-floorsheet-archive', 'Floorshet_Visual_By_retotal', 'My_Nepse_Diary'],
+      },
+      {
+        name: 'BeautifulSoup / Selenium',
+        icon: 'Layers',
+        usedIn: ['nepse-floorsheet-archive', 'Floorsheet_cockroachlabs'],
+      },
+    ],
+  },
+  {
+    title: 'Databases & Cloud',
+    skills: [
       { name: 'PostgreSQL', icon: 'Database', usedIn: ['Nepse-Diary-WebApp'] },
-      { name: 'MySQL', icon: 'Database', usedIn: [] },
-    ]
+      { name: 'CockroachDB', icon: 'Database', usedIn: ['Floorsheet_cockroachlabs'] },
+      { name: 'Supabase & Neon DB', icon: 'Database', usedIn: ['My_Nepse_Diary', 'Neon_Backend'] },
+      { name: 'MongoDB', icon: 'Database', usedIn: [] },
+      { name: 'SQLite', icon: 'Database', usedIn: ['My_Nepse_Diary'] },
+      { name: 'IndexedDB / LocalStorage', icon: 'Database', usedIn: ['Canteen'] },
+    ],
   },
   {
-    title: 'Tools & Data',
+    title: 'AI & Workflow',
     skills: [
-      { name: 'Git', icon: 'GitBranch', usedIn: ['All repositories'] },
-      { name: 'GitHub', icon: 'Github', usedIn: ['All 5 accounts'] },
-      { name: 'Vercel', icon: 'Cloud', usedIn: ['jagdishsah126', 'Canteen'] },
-      { name: 'Pandas', icon: 'Table', usedIn: ['nepse-floorsheet-archive', 'Nepse_Data', 'My_Nepse_Diary'] },
-      { name: 'BeautifulSoup', icon: 'Globe', usedIn: ['nepse-floorsheet-archive', 'Floorsheet_cockroachlabs'] },
-    ]
+      {
+        name: 'Agentic AI Pair-Programming',
+        icon: 'Bot',
+        usedIn: ['jagdishsah126', 'Nepse-AI-Intelligence'],
+      },
+      { name: 'Antigravity CLI / Cursor CLI', icon: 'Terminal', usedIn: ['All repositories'] },
+      { name: 'LLM System Architecture', icon: 'BrainCircuit', usedIn: ['Nepse-AI-Intelligence', 'Project-Zara'] },
+      { name: 'Git & GitHub Automation', icon: 'GitBranch', usedIn: ['All repositories'] },
+      { name: 'Linux OS Integration', icon: 'Cpu', usedIn: ['MD_File_Reader'] },
+      { name: 'Vercel Deployment', icon: 'Cloud', usedIn: ['jagdishsah126', 'Canteen', 'merge-conflict-with-love'] },
+    ],
   },
 ];
