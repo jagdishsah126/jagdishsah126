@@ -194,7 +194,7 @@ export default function HeroSection() {
         <motion.div variants={itemVariants} className="grid grid-cols-3 gap-4 sm:gap-8 max-w-lg mx-auto bg-white/60 dark:bg-gray-800/60 backdrop-blur-md p-4 sm:p-6 rounded-2xl border border-gray-200/60 dark:border-gray-700/60 shadow-sm">
           {[
             { value: '5', label: 'GitHub Profiles' },
-            { value: '8', label: 'Flagship Projects' },
+            { value: '27', label: 'Projects Built' },
             { value: '3rd', label: 'BCT Semester · 0 Backlogs' },
           ].map((stat) => (
             <div key={stat.label} className="text-center">

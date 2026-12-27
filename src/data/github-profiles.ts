@@ -37,11 +37,37 @@ export const githubProfiles: GitHubProfile[] = [
         liveUrl: 'https://github.com/Jagdishsah126/nepse-floorsheet-archive/tree/main/Floorsheet',
       },
       {
+        name: 'nepse-floorsheet-archive-Visual',
+        description: 'Backend-free dashboard for broker-wise NEPSE floorsheet summaries.',
+        language: 'JavaScript',
+        url: 'https://github.com/Jagdishsah126/nepse-floorsheet-archive-Visual',
+        liveUrl: 'https://jagdishsah126.github.io/nepse-floorsheet-archive-Visual/',
+      },
+      {
         name: 'Canteen',
         description: 'Zero-cloud, 100% client-side PWA for monthly canteen/bill management for WRC hostellers.',
         language: 'JavaScript',
         url: 'https://github.com/Jagdishsah126/Canteen',
         liveUrl: 'https://canteen-wrc.vercel.app/',
+      },
+      {
+        name: 'WRC_Canteen_AdminSide',
+        description: 'Single-device offline admin PWA for auto-meal marking and Bikram Sambat billing.',
+        language: 'TypeScript',
+        url: 'https://github.com/Jagdishsah126/WRC_Canteen_AdminSide',
+        liveUrl: 'https://wrc-canteen-admin.vercel.app/',
+      },
+      {
+        name: 'Linux_Data_Monitor',
+        description: 'Measurement-only XFCE panel monitor for daily network data usage with 30-day history.',
+        language: 'Python',
+        url: 'https://github.com/Jagdishsah126/Linux_Data_Monitor',
+      },
+      {
+        name: 'Vedetta',
+        description: 'Translucent Conky desktop watchtower for Linux disks, CPU, memory, and thermals.',
+        language: 'Bash',
+        url: 'https://github.com/Jagdishsah126/Vedetta',
       },
       {
         name: 'MD_File_Reader',
@@ -87,6 +113,13 @@ export const githubProfiles: GitHubProfile[] = [
     url: 'https://github.com/Jagdishsah',
     avatarUrl: 'https://avatars.githubusercontent.com/u/159542228?v=4',
     repos: [
+      {
+        name: 'The_Moon',
+        description: 'Interactive moonlit poetry site with a Kathmandu moon card and canvas starfield.',
+        language: 'JavaScript',
+        url: 'https://github.com/Jagdishsah/The_Moon',
+        liveUrl: 'https://moon.jagdishsah.com.np/',
+      },
       {
         name: 'Nepal_Mobile_store',
         description: 'Academic CS project from Grade 12 (Computer Project-02) at Prasadi Academy, Lalitpur.',
@@ -185,16 +218,25 @@ export const githubProfiles: GitHubProfile[] = [
     avatarUrl: 'https://avatars.githubusercontent.com/u/323277726?v=4',
     repos: [
       {
-        name: 'Nepse-AI-Intelligence',
-        description: 'High-throughput algorithmic market intelligence & quantitative analytics for NEPSE.',
+        name: 'nepse-smc-dashboard',
+        description: 'Auto-updating NEPSE Smart Money Concepts screener powered by broker-flow persistence.',
         language: 'Python',
-        url: 'https://github.com/YourZara/Nepse-AI-Intelligence',
+        url: 'https://github.com/YourZara/nepse-smc-dashboard',
+        liveUrl: 'https://yourzara.github.io/nepse-smc-dashboard/',
       },
       {
-        name: 'Project-Zara',
-        description: 'An interactive digital sanctuary & cosmic memory constellation.',
+        name: 'Nepse-AI-Intelligence',
+        description: 'Central index of NEPSE ingestion, storage, analysis, and visualization repositories.',
+        language: 'Python',
+        url: 'https://github.com/YourZara/Nepse-AI-Intelligence',
+        liveUrl: 'https://nepse.myzara.us.ci/',
+      },
+      {
+        name: 'Warp-Drive',
+        description: 'Flyable 3D warp-drive universe with black holes, galaxies, and 604 worlds.',
         language: 'JavaScript',
-        url: 'https://github.com/YourZara/Project-Zara',
+        url: 'https://github.com/YourZara/Warp-Drive',
+        liveUrl: 'https://warp-drive.myzara.us.ci/',
       },
       {
         name: 'The-Eternal-Memory',

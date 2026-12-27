@@ -50,9 +50,9 @@ const jagdish: DeveloperProfile = {
 
 ---
 
-## 🪐 The 8 Solar-System Planetary Projects
+## 🪐 The 11 Planetary Projects, 4 Moons & Halley's Comet
 
-Each project in my universe corresponds to an orbital body in our solar system, engineered with specific architectural intent:
+Each core project in my universe corresponds to an orbital body in our solar system, engineered with specific architectural intent. MD_File_Reader remains Earth on this branch; the newer systems join as additional planets, moons, and a wandering comet:
 
 | Planet | Project & Codename | Description | Tech Stack | Links |
 | :---: | :--- | :--- | :--- | :---: |
@@ -64,6 +64,19 @@ Each project in my universe corresponds to an orbital body in our solar system, 
 | ♄ **Saturn** | **[My_Nepse_Diary](https://github.com/DayaSah/My_Nepse_Diary)** <br/> *(Ring of Records)* | Granular trading journal tracking entry/exit psychology, risk-reward ratios, and tax/broker commission analytics. | `Python`, `FastAPI`, `SQLite`, `Analytics` | [Repo](https://github.com/DayaSah/My_Nepse_Diary) |
 | ♅ **Uranus** | **[Nepal_Mobile_store](https://github.com/Jagdishsah/Nepal_Mobile_store)** <br/> *(Academic Genesis)* | Class 12 Capstone e-commerce simulation built at Prasadi Academy, marking my formative foundation in web programming. | `HTML5`, `CSS3`, `JavaScript`, `GitHub Pages` | [Repo](https://github.com/Jagdishsah/Nepal_Mobile_store) • [Live Demo](https://jagdishsah.github.io/Nepal_Mobile_store/) |
 | ♆ **Neptune** | **[Ask Her](https://github.com/jagdishsah126/merge-conflict-with-love)** <br/> *(Creative Outer Horizon)* | Playful coder-themed interactive web experience with evasive physics buttons, Web Audio API chimes, and confetti. | `HTML5`, `CSS Animations`, `Web Audio API` | [Repo](https://github.com/jagdishsah126/merge-conflict-with-love) • [Live Site](https://askher.jagdishsah.com.np/) |
+| 🪐 **Planet IX** | **[Linux_Data_Monitor](https://github.com/jagdishsah126/Linux_Data_Monitor)** <br/> *(Panel Telemetry)* | Measurement-only XFCE panel monitor for daily network data usage with per-application breakdown and 30-day history. | `Python`, `XFCE Genmon`, `SQLite`, `nethogs` | [Repo](https://github.com/jagdishsah126/Linux_Data_Monitor) |
+| 🪐 **Planet X** | **[Vedetta](https://github.com/jagdishsah126/Vedetta)** <br/> *(Desktop Watchtower)* | Translucent Conky watchtower reporting mounted and unmounted Linux disks alongside CPU, memory, thermals, fan, battery, and network rates. | `Bash`, `Conky`, `lsblk`, `X11` | [Repo](https://github.com/jagdishsah126/Vedetta) |
+| 🪐 **Planet XI** | **[NEPSE SMC Dashboard](https://github.com/YourZara/nepse-smc-dashboard)** <br/> *(Smart Money Observatory)* | Auto-updating Smart Money Concepts screener blending broker-flow persistence with BOS/CHoCH, FVG, order-block, and liquidity structure. | `Python`, `GitHub Actions`, `Pandas`, `SMC` | [Repo](https://github.com/YourZara/nepse-smc-dashboard) • [Live](https://yourzara.github.io/nepse-smc-dashboard/) |
+
+### 🌙 Moons & ☄️ Halley's Comet
+
+| Body | Project & Codename | Description | Tech Stack | Links |
+| :---: | :--- | :--- | :--- | :---: |
+| 🌕 **Moon of Earth** | **[The_Moon](https://github.com/Jagdishsah/The_Moon)** <br/> *(Interactive Poetry Satellite)* | Phase-accurate Kathmandu moon card, interactive Moonwater poem, and The Lit Side — a six-movement poem with canvas starfield. | `HTML5`, `CSS3`, `Vanilla JS`, `Python`, `SVG`, `Canvas` | [Repo](https://github.com/Jagdishsah/The_Moon) • [Live](https://moon.jagdishsah.com.np/) |
+| 🌕 **Moon of Venus** | **[WRC Canteen Admin](https://github.com/jagdishsah126/WRC_Canteen_AdminSide)** <br/> *(Offline Canteen Manager)* | Single-device offline admin PWA for auto-meal marking, Bikram Sambat monthly bills, payments, and JSON backups. | `React 18`, `TypeScript`, `Vite`, `Tailwind CSS`, `PWA` | [Repo](https://github.com/jagdishsah126/WRC_Canteen_AdminSide) • [Live](https://wrc-canteen-admin.vercel.app/) |
+| 🌕 **Moon of Mercury** | **[NEPSE Floorsheet Archive Visual](https://github.com/jagdishsah126/nepse-floorsheet-archive-Visual)** <br/> *(Broker Flow Visualizer)* | Backend-free dashboard reading broker-wise summary CSVs to compare stock→broker flow, heatmaps, leaderboards and streaks. | `Vanilla JS`, `HTML5`, `CSS3`, `CSV`, `GitHub Pages` | [Repo](https://github.com/jagdishsah126/nepse-floorsheet-archive-Visual) • [Live](https://jagdishsah126.github.io/nepse-floorsheet-archive-Visual/) |
+| 🌕 **Moon of Planet XI** | **[NEPSE AI Intelligence](https://github.com/YourZara/Nepse-AI-Intelligence)** <br/> *(NEPSE Ecosystem Index)* | Central index mapping 12 NEPSE ingestion, storage, analysis, and visualization repositories across three GitHub accounts. | `HTML5`, `CSS3`, `JavaScript`, `GitHub Pages` | [Repo](https://github.com/YourZara/Nepse-AI-Intelligence) • [Live](https://nepse.myzara.us.ci/) |
+| ☄️ **Halley's Comet** | **[Warp-Drive](https://github.com/YourZara/Warp-Drive)** <br/> *(Stellar Voyage 3D)* | Dependency-free Canvas2D 3D universe simulator with 162 star systems, 391 worlds, black holes, and procedural audio. | `HTML5`, `CSS3`, `Vanilla JS`, `Canvas 2D`, `Procedural Audio` | [Repo](https://github.com/YourZara/Warp-Drive) • [Live](https://warp-drive.myzara.us.ci/) |
 
 ---
 
@@ -85,10 +98,10 @@ To keep projects logically separated across domains, I maintain four focused dim
 
 | Account | Dimension Role | Primary Focus | Featured Repositories |
 | :--- | :--- | :--- | :--- |
-| **[@jagdishsah126](https://github.com/jagdishsah126)** | 🏛️ **The Flagship Citadel** | Official portfolio, verified CV, production-ready applications | `nepse-floorsheet-archive`, `Canteen`, `MD_File_Reader`, `Insta_Analyzer_V1`, `merge-conflict-with-love` |
+| **[@jagdishsah126](https://github.com/jagdishsah126)** | 🏛️ **The Flagship Citadel** | Official portfolio, verified CV, production-ready applications | `nepse-floorsheet-archive`, `nepse-floorsheet-archive-Visual`, `Canteen`, `WRC_Canteen_AdminSide`, `Linux_Data_Monitor`, `Vedetta`, `MD_File_Reader`, `Insta_Analyzer_V1`, `merge-conflict-with-love` |
 | **[@DayaSah](https://github.com/DayaSah)** | 📈 **The Financial Observatory** | NEPSE market scraping, quantitative indicators, database pipelines | `Nepse_Data`, `My_Nepse_Diary`, `Floorsheet_cockroachlabs`, `Fast_API` |
-| **[@jagdishsah](https://github.com/jagdishsah)** | 💻 **The Personal Workshop** | Formative web projects, experiments, workflow automation | `Nepal_Mobile_store`, `HomePage`, Personal Scripts |
-| **[@YourZara](https://github.com/YourZara)** | 🤖 **The AI Agent Horizon** | Agentic AI co-pilot, autonomous git executions & automation | Autonomous Git Workflows, Agent Scripts, Multi-Agent Pairing |
+| **[@jagdishsah](https://github.com/jagdishsah)** | 💻 **The Personal Workshop** | Formative web projects, experiments, workflow automation | `The_Moon`, `Nepal_Mobile_store`, `HomePage`, Personal Scripts |
+| **[@YourZara](https://github.com/YourZara)** | 🤖 **The AI Agent Horizon** | Agentic AI co-pilot, autonomous git executions & automation | `nepse-smc-dashboard`, `Nepse-AI-Intelligence`, `Warp-Drive`, Agent Scripts |
 
 ---
 
