@@ -196,7 +196,7 @@ I operate as an active quantitative swing trader in the Nepal Stock Exchange (NE
 [![Email](https://img.shields.io/badge/📧_Email-jagdishsah126%40gmail.com-ea4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:jagdishsah126@gmail.com)
 [![Viber / Phone](https://img.shields.io/badge/📱_Viber_%2F_Phone-+977_9702406668-7360f2?style=for-the-badge&logo=viber&logoColor=white)](viber://chat?number=%2B9779702406668)
 [![LinkedIn](https://img.shields.io/badge/💼_LinkedIn-Jagdish_Sah-0077b5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/jagdish-sah6347482ba/)
-[![Facebook](https://img.shields.io/badge/📘_Facebook-kingdaya.happy-1877f2?style=for-the-badge&logo=facebook&logoColor=white)](https://www.facebook.com/kingdaya.happy)
+[![Facebook](https://img.shields.io/badge/📘_Facebook-jagdish.sah.king-1877f2?style=for-the-badge&logo=facebook&logoColor=white)](https://www.facebook.com/jagdish.sah.king/)
 [![Instagram](https://img.shields.io/badge/📷_Instagram-@jagdish___sah-e4405f?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/jagdish___sah/)
 
 <br/>

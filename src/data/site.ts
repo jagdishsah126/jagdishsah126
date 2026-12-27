@@ -53,7 +53,7 @@ export const SOCIAL_LINKS: SocialLinks = {
   githubMain: 'https://github.com/jagdishsah126',
   linkedin: 'https://www.linkedin.com/in/jagdishsah/',
   instagram: 'https://www.instagram.com/jagdish___sah/',
-  facebook: 'https://www.facebook.com/kingdaya.happy',
+  facebook: 'https://www.facebook.com/jagdish.sah.king/',
   whatsapp: 'https://wa.me/9779702406668',
   linksHub: 'https://url.jagdishsah.com.np/',
 };
