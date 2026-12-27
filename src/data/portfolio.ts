@@ -76,7 +76,7 @@ export const PROFILE = {
 
 export const STATS = [
   { value: "08", label: "Shipped Systems" },
-  { value: "05", label: "GitHub Spaces" },
+  { value: "04", label: "GitHub Spaces" },
   { value: "3.69", label: "+2 Science GPA" },
   { value: "00", label: "Backlogs" },
 ];
@@ -447,20 +447,6 @@ export const GITHUB_SPACES = [
       { name: "My_Nepse_Diary", language: "Python" },
       { name: "Floorsheet_cockroachlabs", language: "Python" },
       { name: "Fast_API", language: "Python" },
-    ],
-  },
-  {
-    id: "academic",
-    username: "Jagdish-sah",
-    role: "The Academic Sanctum",
-    focus: "BCT / IOE WRC College Coursework & Engineering Labs",
-    badge: "IOE Engineering",
-    bio: "Dedicated to academic coursework, laboratory assignments and theoretical engineering implementations at IOE Western Regional Campus, Pokhara.",
-    url: "https://github.com/Jagdish-sah",
-    repos: [
-      { name: "Nepse-Diary-WebApp", language: "TypeScript" },
-      { name: "HackNight_2026_By_Ices", language: "TypeScript" },
-      { name: "OOP", language: "HTML" },
     ],
   },
   {

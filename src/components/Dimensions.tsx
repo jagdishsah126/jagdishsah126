@@ -11,13 +11,13 @@ export default function Dimensions() {
       </div>
 
       <Reveal className="section-head" delay={40}>
-        <span className="section-kicker">The 5 GitHub Dimensions</span>
+        <span className="section-kicker">The 4 GitHub Dimensions</span>
         <h2 className="section-title">
-          One builder, <span className="metal">five focused orbits.</span>
+          One builder, <span className="metal">four focused orbits.</span>
         </h2>
         <p className="section-desc">
           Rather than mixing every prototype, college assignment, financial experiment
-          and AI script into one profile, my work is partitioned by purpose across five
+          and AI script into one profile, my work is partitioned by purpose across four
           accounts.
         </p>
       </Reveal>
