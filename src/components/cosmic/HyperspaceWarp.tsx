@@ -16,6 +16,8 @@ interface WarpStar {
   pz: number;
 }
 
+const WARP_COLORS = ["#38bdf8", "#c084fc", "#fef08a"];
+
 export default function HyperspaceWarp({
   isWarping,
   label,
@@ -33,8 +35,8 @@ export default function HyperspaceWarp({
     if (!ctx) return;
 
     let animId: number;
-    let width = window.innerWidth;
-    let height = window.innerHeight;
+    let width = 0;
+    let height = 0;
     let lastFrame = performance.now();
 
     const numStars = isInitialEntrance ? 550 : 400;
@@ -42,93 +44,143 @@ export default function HyperspaceWarp({
     const baseSpeed = isInitialEntrance ? 32 : 25;
 
     const setupCanvas = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
+      width = Math.max(1, canvas.clientWidth || window.innerWidth * 0.84);
+      height = Math.max(1, canvas.clientHeight || width);
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = "round";
     };
 
     setupCanvas();
 
-    const seedStar = (star?: WarpStar): WarpStar => ({
-      x: (Math.random() - 0.5) * width * 2,
-      y: (Math.random() - 0.5) * height * 2,
-      z: star ? width : Math.random() * width,
-      pz: star ? width : Math.random() * width,
-    });
+    const seedStar = (star?: WarpStar): WarpStar => {
+      const spread = Math.max(width, height);
+      return {
+        x: (Math.random() - 0.5) * spread * 2,
+        y: (Math.random() - 0.5) * spread * 2,
+        z: star ? spread : Math.random() * spread,
+        pz: star ? spread : Math.random() * spread,
+      };
+    };
 
     for (let i = 0; i < numStars; i++) {
-      stars.push({
-        x: (Math.random() - 0.5) * width * 2,
-        y: (Math.random() - 0.5) * height * 2,
-        z: Math.random() * width,
-        pz: Math.random() * width,
-      });
+      stars.push(seedStar());
     }
 
     const render = (now: number) => {
       const delta = Math.min(3, Math.max(0.25, (now - lastFrame) / 16.667));
       lastFrame = now;
 
-      ctx.fillStyle = isInitialEntrance ? "rgba(2, 4, 10, 0.45)" : "rgba(3, 5, 12, 0.4)";
-      ctx.fillRect(0, 0, width, height);
-
       const cx = width / 2;
       const cy = height / 2;
+      const radius = Math.min(width, height) / 2;
       const speed = baseSpeed * delta;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, Math.max(0, radius - 1), 0, Math.PI * 2);
+      ctx.clip();
+
+      // Deep-space floor plus a soft translucent trail for the warp streaks.
+      ctx.fillStyle = isInitialEntrance
+        ? "rgba(2, 4, 10, 0.34)"
+        : "rgba(3, 5, 12, 0.3)";
+      ctx.fillRect(0, 0, width, height);
 
       for (let i = 0; i < numStars; i++) {
         const star = stars[i];
         star.z -= speed;
 
-        if (star.z <= 0) {
-          star.x = (Math.random() - 0.5) * width * 2;
-          star.y = (Math.random() - 0.5) * height * 2;
-          star.z = width;
-          star.pz = width;
+        if (star.z <= 0.5) {
+          const fresh = seedStar();
+          star.x = fresh.x;
+          star.y = fresh.y;
+          star.z = fresh.z;
+          star.pz = fresh.pz;
         }
 
-        const k = 250 / star.z;
+        const k = 250 / Math.max(star.z, 0.5);
         const px = star.x * k + cx;
         const py = star.y * k + cy;
 
         if (px >= 0 && px <= width && py >= 0 && py <= height) {
-          const pk = 250 / star.pz;
+          const pk = 250 / Math.max(star.pz, 0.5);
           const ppx = star.x * pk + cx;
           const ppy = star.y * pk + cy;
+
+          const closeness = 1 - Math.min(1, star.z / Math.max(width, height));
+          const lineWidth = Math.max(0.6, Math.min(3.4, closeness * 4));
 
           ctx.beginPath();
           ctx.moveTo(ppx, ppy);
           ctx.lineTo(px, py);
 
-          // Alternating warp streak colors (cyan to violet to amber)
-          ctx.strokeStyle =
-            i % 3 === 0 ? "#38bdf8" : i % 3 === 1 ? "#c084fc" : "#fef08a";
-          ctx.lineWidth = Math.min(3.2, (1 - star.z / width) * 3.5);
+          // Additive blending gives the streaks a luminous, hyperspace glow.
+          ctx.globalCompositeOperation = "lighter";
+          ctx.strokeStyle = WARP_COLORS[i % WARP_COLORS.length];
+
+          // Soft halo around the brighter near-field streaks.
+          if (closeness > 0.55) {
+            ctx.globalAlpha = 0.18;
+            ctx.lineWidth = lineWidth * 3.2;
+            ctx.stroke();
+          }
+
+          ctx.globalAlpha = Math.min(0.95, 0.3 + closeness * 0.85);
+          ctx.lineWidth = lineWidth;
           ctx.stroke();
 
           star.pz = star.z;
         }
       }
 
+      // Warm central core at the far end of the tunnel.
+      ctx.globalCompositeOperation = "lighter";
+      ctx.globalAlpha = 1;
+      const core = ctx.createRadialGradient(
+        cx,
+        cy,
+        0,
+        cx,
+        cy,
+        Math.max(1, radius * 0.55)
+      );
+      core.addColorStop(0, "rgba(186, 230, 253, 0.28)");
+      core.addColorStop(0.28, "rgba(56, 189, 248, 0.14)");
+      core.addColorStop(0.62, "rgba(139, 92, 246, 0.07)");
+      core.addColorStop(1, "rgba(2, 4, 10, 0)");
+      ctx.fillStyle = core;
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.restore();
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = "source-over";
+
       animId = requestAnimationFrame(render);
     };
 
     const handleResize = () => {
       setupCanvas();
-      stars.forEach((star, i) => {
-        stars[i] = seedStar(star);
+      stars.forEach((_, i) => {
+        stars[i] = seedStar();
       });
     };
 
     animId = requestAnimationFrame(render);
     window.addEventListener("resize", handleResize);
 
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(handleResize)
+        : null;
+    resizeObserver?.observe(canvas);
+
     return () => {
       cancelAnimationFrame(animId);
       window.removeEventListener("resize", handleResize);
+      resizeObserver?.disconnect();
     };
   }, [isWarping, isInitialEntrance]);
 
@@ -140,19 +192,83 @@ export default function HyperspaceWarp({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, filter: "blur(10px)" }}
           transition={{ duration: isInitialEntrance ? 0.45 : 0.25, ease: "easeInOut" }}
-          className={`hyperspace-warp fixed inset-0 pointer-events-none z-[60] flex items-center justify-center overflow-hidden ${
-            isInitialEntrance ? "bg-[#02040a]" : "bg-black/60 backdrop-blur-sm"
-          }`}
+          className="hyperspace-warp fixed inset-0 pointer-events-none z-[60] flex items-center justify-center overflow-hidden"
         >
-          <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 w-full h-full" />
-
-          {/* Central Warp Pulse Ring */}
-          <motion.div
-            initial={{ scale: 0.2, opacity: 0.9 }}
-            animate={{ scale: isInitialEntrance ? 5.5 : 3.5, opacity: 0 }}
-            transition={{ duration: isInitialEntrance ? 1.8 : 0.5, ease: "easeOut" }}
-            className="w-48 h-48 rounded-full border-2 border-cyan-400 shadow-[0_0_50px_#38bdf8]"
+          {/* Soft radial vignette keeps the transition circular with no rectangular edges. */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0"
+            style={{
+              background: isInitialEntrance
+                ? "radial-gradient(circle at center, rgba(2,4,10,0.96) 0%, rgba(2,4,10,0.86) 45%, rgba(2,4,10,0.42) 76%, rgba(2,4,10,0) 100%)"
+                : "radial-gradient(circle at center, rgba(2,4,10,0.88) 0%, rgba(2,4,10,0.65) 48%, rgba(2,4,10,0.2) 80%, rgba(2,4,10,0) 100%)",
+            }}
           />
+
+          {/* Circular warp portal */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.84 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 1.12 }}
+            transition={{ duration: isInitialEntrance ? 0.45 : 0.25, ease: "easeOut" }}
+            className="relative z-10 aspect-square w-[min(84vmin,720px)]"
+          >
+            {/* Ambient halo */}
+            <div
+              aria-hidden="true"
+              className="absolute -inset-8 rounded-full blur-3xl opacity-80"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(56,189,248,0.35) 0%, rgba(139,92,246,0.22) 45%, transparent 72%)",
+              }}
+            />
+
+            {/* Slow counter-rotating orbital rings */}
+            <motion.div
+              aria-hidden="true"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 14, repeat: Infinity, ease: "linear" }}
+              className="absolute -inset-3 rounded-full border border-dashed border-cyan-400/35"
+            />
+            <motion.div
+              aria-hidden="true"
+              animate={{ rotate: -360 }}
+              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              className="absolute -inset-6 rounded-full border border-violet-400/20"
+            >
+              <span className="absolute left-1/2 top-0 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-300 shadow-[0_0_12px_#38bdf8]" />
+              <span className="absolute bottom-0 left-1/2 h-1 w-1 -translate-x-1/2 translate-y-1/2 rounded-full bg-violet-300 shadow-[0_0_10px_#c084fc]" />
+            </motion.div>
+
+            {/* Clipped tunnel viewport */}
+            <div className="absolute inset-0 overflow-hidden rounded-full border border-cyan-300/60 bg-[#02040a] shadow-[0_0_55px_rgba(56,189,248,0.45),0_0_130px_rgba(139,92,246,0.28),inset_0_0_70px_rgba(56,189,248,0.16)]">
+              <canvas
+                ref={canvasRef}
+                aria-hidden="true"
+                className="absolute inset-0 h-full w-full"
+              />
+
+              {/* Inner lens glow and edge shading */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-full"
+                style={{
+                  background:
+                    "radial-gradient(circle at center, rgba(125,211,252,0.12) 0%, rgba(2,4,10,0) 42%, rgba(2,4,10,0.28) 78%, rgba(2,4,10,0.72) 100%)",
+                }}
+              />
+
+              {/* Central warp pulse ring */}
+              <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                <motion.div
+                  initial={{ scale: 0.2, opacity: 0.9 }}
+                  animate={{ scale: isInitialEntrance ? 3.2 : 2.4, opacity: 0 }}
+                  transition={{ duration: isInitialEntrance ? 1.8 : 0.5, ease: "easeOut" }}
+                  className="h-36 w-36 rounded-full border-2 border-cyan-300 shadow-[0_0_45px_rgba(56,189,248,0.8)]"
+                />
+              </div>
+            </div>
+          </motion.div>
 
           {/* Entrance HUD Text Label */}
           {label && (
@@ -161,7 +277,7 @@ export default function HyperspaceWarp({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -15, scale: 1.05 }}
               transition={{ duration: 0.35, ease: "easeOut" }}
-              className="absolute bottom-16 sm:bottom-24 z-20 flex flex-col items-center gap-2 pointer-events-none"
+              className="absolute bottom-6 sm:bottom-10 z-20 flex flex-col items-center gap-2 pointer-events-none"
             >
               <div className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-black/80 border border-cyan-400/50 backdrop-blur-md shadow-[0_0_25px_rgba(56,189,248,0.45)]">
                 <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
