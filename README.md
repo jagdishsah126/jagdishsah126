@@ -102,6 +102,14 @@ I distribute my repositories across dedicated GitHub accounts to keep projects o
 | 🤖 **AI Chat Interface** | Streaming conversational AI app with markdown rendering and persistent sessions. | `Next.js`, `TypeScript`, `Tailwind CSS`, `OpenAI API` | [@jagdishsah](https://github.com/jagdishsah) |
 | 📋 **Task Management App** | Kanban-style responsive task manager with real-time sync and category tracking. | `React`, `Node.js`, `MongoDB`, `Socket.io` | [@jagdish-sah](https://github.com/jagdish-sah) |
 | 💼 **NEPSE Portfolio Tracker** | Personal financial dashboard for calculating real-time P/L and dividend yield. | `React`, `Python`, `Flask`, `MySQL` | [@DayaSah](https://github.com/DayaSah) |
+| 🖥️ **[Linux_Data_Monitor](https://github.com/jagdishsah126/Linux_Data_Monitor)** | Measurement-only XFCE panel monitor for daily network usage, per-app breakdown, and 30-day history. | `Python`, `XFCE Genmon`, `SQLite`, `nethogs` | [@jagdishsah126](https://github.com/jagdishsah126) |
+| 🛰️ **[Vedetta](https://github.com/jagdishsah126/Vedetta)** | Translucent Conky desktop watchtower for Linux disks, CPU, memory, thermals, battery, and network rates. | `Bash`, `Conky`, `lsblk`, `X11` | [@jagdishsah126](https://github.com/jagdishsah126) |
+| 📊 **[NEPSE SMC Dashboard](https://github.com/YourZara/nepse-smc-dashboard)** | Auto-updating Smart Money Concepts screener blending broker-flow persistence with SMC market structure. | `Python`, `GitHub Actions`, `Pandas`, `GitHub Pages` | [@YourZara](https://github.com/YourZara) |
+| 🌙 **[The_Moon](https://github.com/Jagdishsah/The_Moon)** | Interactive moonlit poetry collection with a Kathmandu moon card and six-movement canvas poem. | `HTML5`, `CSS3`, `Vanilla JS`, `Python`, `Canvas` | [@jagdishsah](https://github.com/jagdishsah) |
+| 🍱 **[WRC Canteen Admin](https://github.com/jagdishsah126/WRC_Canteen_AdminSide)** | Offline-first manager PWA for auto-marked meals, Bikram Sambat bills, payments, and backups. | `React 18`, `TypeScript`, `Vite`, `Tailwind CSS`, `PWA` | [@jagdishsah126](https://github.com/jagdishsah126) |
+| 🧮 **[NEPSE Floorsheet Archive Visual](https://github.com/jagdishsah126/nepse-floorsheet-archive-Visual)** | Backend-free dashboard for broker-wise floorsheet flow comparisons, heatmaps, and streaks. | `Vanilla JS`, `HTML5`, `CSV`, `GitHub Pages` | [@jagdishsah126](https://github.com/jagdishsah126) |
+| 🧠 **[NEPSE AI Intelligence](https://github.com/YourZara/Nepse-AI-Intelligence)** | Central index mapping NEPSE ingestion, storage, analysis, and visualization repositories. | `HTML5`, `CSS3`, `JavaScript`, `GitHub Pages` | [@YourZara](https://github.com/YourZara) |
+| ☄️ **[Warp-Drive](https://github.com/YourZara/Warp-Drive)** | Dependency-free Canvas2D 3D universe simulator with 162 star systems, black holes, and procedural audio. | `HTML5`, `Canvas 2D`, `Vanilla JS`, `Procedural Audio` | [@YourZara](https://github.com/YourZara) |
 
 ---
 

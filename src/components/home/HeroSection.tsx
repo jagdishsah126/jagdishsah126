@@ -188,9 +188,9 @@ export default function HeroSection() {
         {/* Glass Stats Grid */}
         <motion.div variants={itemVariants} className="grid grid-cols-3 gap-4 sm:gap-6 max-w-xl mx-auto p-4 sm:p-6 rounded-3xl glass-panel shadow-lg border border-white/60 dark:border-white/10">
           {[
-            { value: '25+', label: 'Repositories' },
+            { value: '40+', label: 'Repositories' },
             { value: '5', label: 'GitHub Profiles' },
-            { value: '12+', label: 'Featured Apps' },
+            { value: '20', label: 'Projects Built' },
           ].map((stat) => (
             <div key={stat.label} className="text-center p-2 rounded-2xl hover:bg-white/40 dark:hover:bg-white/5 transition-colors">
               <div className="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400 mb-0.5">

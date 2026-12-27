@@ -124,7 +124,87 @@ export default function CVPage() {
                     <span className="text-blue-600 dark:text-blue-400 font-bold text-xs">Next.js 14, TypeScript, Tailwind</span>
                   </div>
                   <p className="text-gray-700 dark:text-gray-300 print:text-black text-xs sm:text-sm">
-                    Interactive multi-page web application featuring 3D particle physics, dynamic theme switcher, printable CV, and 4-account GitHub showcase.
+                    Interactive multi-page web application featuring 3D particle physics, dynamic theme switcher, printable CV, and multi-account GitHub showcase.
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-2xl glass-card">
+                  <div className="flex justify-between items-baseline mb-1">
+                    <h4 className="font-bold text-gray-900 dark:text-white print:text-black">Linux_Data_Monitor</h4>
+                    <span className="text-blue-600 dark:text-blue-400 font-bold text-xs">Python, XFCE Genmon, SQLite, nethogs</span>
+                  </div>
+                  <p className="text-gray-700 dark:text-gray-300 print:text-black text-xs sm:text-sm">
+                    Measurement-only XFCE panel monitor for daily network usage with per-application breakdown and 30-day history (<a href="https://github.com/jagdishsah126/Linux_Data_Monitor" className="text-blue-500 underline" target="_blank" rel="noopener noreferrer">github.com/jagdishsah126/Linux_Data_Monitor</a>).
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-2xl glass-card">
+                  <div className="flex justify-between items-baseline mb-1">
+                    <h4 className="font-bold text-gray-900 dark:text-white print:text-black">Vedetta</h4>
+                    <span className="text-blue-600 dark:text-blue-400 font-bold text-xs">Bash, Conky, lsblk, X11</span>
+                  </div>
+                  <p className="text-gray-700 dark:text-gray-300 print:text-black text-xs sm:text-sm">
+                    Translucent Linux desktop watchtower reporting mounted and unmounted disks alongside CPU, memory, swap, thermals, fan, battery, and network rates (<a href="https://github.com/jagdishsah126/Vedetta" className="text-blue-500 underline" target="_blank" rel="noopener noreferrer">github.com/jagdishsah126/Vedetta</a>).
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-2xl glass-card">
+                  <div className="flex justify-between items-baseline mb-1">
+                    <h4 className="font-bold text-gray-900 dark:text-white print:text-black">NEPSE SMC Dashboard</h4>
+                    <span className="text-blue-600 dark:text-blue-400 font-bold text-xs">Python, GitHub Actions, Pandas</span>
+                  </div>
+                  <p className="text-gray-700 dark:text-gray-300 print:text-black text-xs sm:text-sm">
+                    Auto-updating Smart Money Concepts screener blending broker-flow persistence with BOS/CHoCH, FVG, order-block, and liquidity structure (<a href="https://yourzara.github.io/nepse-smc-dashboard/" className="text-blue-500 underline" target="_blank" rel="noopener noreferrer">yourzara.github.io/nepse-smc-dashboard</a>).
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-2xl glass-card">
+                  <div className="flex justify-between items-baseline mb-1">
+                    <h4 className="font-bold text-gray-900 dark:text-white print:text-black">The_Moon</h4>
+                    <span className="text-blue-600 dark:text-blue-400 font-bold text-xs">HTML5, CSS3, Vanilla JS, Canvas</span>
+                  </div>
+                  <p className="text-gray-700 dark:text-gray-300 print:text-black text-xs sm:text-sm">
+                    Interactive moonlit poetry collection with a phase-accurate Kathmandu moon card and The Lit Side six-movement poem (<a href="https://moon.jagdishsah.com.np/" className="text-blue-500 underline" target="_blank" rel="noopener noreferrer">moon.jagdishsah.com.np</a>).
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-2xl glass-card">
+                  <div className="flex justify-between items-baseline mb-1">
+                    <h4 className="font-bold text-gray-900 dark:text-white print:text-black">WRC Canteen Admin</h4>
+                    <span className="text-blue-600 dark:text-blue-400 font-bold text-xs">React 18, TypeScript, Vite, PWA</span>
+                  </div>
+                  <p className="text-gray-700 dark:text-gray-300 print:text-black text-xs sm:text-sm">
+                    Offline-first manager PWA for auto-marked meals, Bikram Sambat monthly bills, payments, guests, and JSON backups (<a href="https://wrc-canteen-admin.vercel.app/" className="text-blue-500 underline" target="_blank" rel="noopener noreferrer">wrc-canteen-admin.vercel.app</a>).
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-2xl glass-card">
+                  <div className="flex justify-between items-baseline mb-1">
+                    <h4 className="font-bold text-gray-900 dark:text-white print:text-black">NEPSE Floorsheet Archive Visual</h4>
+                    <span className="text-blue-600 dark:text-blue-400 font-bold text-xs">Vanilla JS, CSV, GitHub Pages</span>
+                  </div>
+                  <p className="text-gray-700 dark:text-gray-300 print:text-black text-xs sm:text-sm">
+                    Backend-free dashboard turning broker-wise NEPSE floorsheet summary CSVs into flow comparisons, heatmaps, leaderboards, and streaks (<a href="https://jagdishsah126.github.io/nepse-floorsheet-archive-Visual/" className="text-blue-500 underline" target="_blank" rel="noopener noreferrer">jagdishsah126.github.io/nepse-floorsheet-archive-Visual</a>).
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-2xl glass-card">
+                  <div className="flex justify-between items-baseline mb-1">
+                    <h4 className="font-bold text-gray-900 dark:text-white print:text-black">NEPSE AI Intelligence</h4>
+                    <span className="text-blue-600 dark:text-blue-400 font-bold text-xs">HTML5, CSS3, JavaScript, GitHub Pages</span>
+                  </div>
+                  <p className="text-gray-700 dark:text-gray-300 print:text-black text-xs sm:text-sm">
+                    Central index mapping NEPSE ingestion, storage, analysis, and visualization repositories across three GitHub accounts (<a href="https://nepse.myzara.us.ci/" className="text-blue-500 underline" target="_blank" rel="noopener noreferrer">nepse.myzara.us.ci</a>).
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-2xl glass-card">
+                  <div className="flex justify-between items-baseline mb-1">
+                    <h4 className="font-bold text-gray-900 dark:text-white print:text-black">Warp-Drive</h4>
+                    <span className="text-blue-600 dark:text-blue-400 font-bold text-xs">HTML5, Canvas 2D, Vanilla JS</span>
+                  </div>
+                  <p className="text-gray-700 dark:text-gray-300 print:text-black text-xs sm:text-sm">
+                    Dependency-free 3D universe simulator with 162 star systems, 391 worlds, black holes, procedural audio, and offline support (<a href="https://warp-drive.myzara.us.ci/" className="text-blue-500 underline" target="_blank" rel="noopener noreferrer">warp-drive.myzara.us.ci</a>).
                   </p>
                 </div>
               </div>

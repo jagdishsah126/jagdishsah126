@@ -90,6 +90,7 @@ export const cvData: CVData = {
         'Developed "My NEPSE Diary" (https://github.com/DayaSah/My_Nepse_Diary) for logging trades, technical analysis, and tracking Nepal Stock Exchange performance.',
         'Engineered an interactive multi-page Next.js 14 Portfolio & CV hub with 3D particle physics and theme switching.',
         'Created Python-based web scrapers and data tools for automated financial analysis.',
+        'Built Linux telemetry tools (Linux_Data_Monitor, Vedetta), the WRC Canteen Admin PWA, NEPSE analytics dashboards, and creative experiments such as The_Moon and Warp-Drive.',
       ],
     },
   ],
