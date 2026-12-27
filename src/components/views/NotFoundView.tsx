@@ -4,11 +4,11 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import CosmicCanvas from "../cosmic/CosmicCanvas";
 import ProjectModal from "../ui/ProjectModal";
-import { ProjectPlanet } from "../../types";
+import { ProjectBody } from "../../types";
 import { Compass, FileText, FolderGit2, Home } from "lucide-react";
 
 export default function NotFoundView() {
-  const [selectedProject, setSelectedProject] = useState<ProjectPlanet | null>(null);
+  const [selectedProject, setSelectedProject] = useState<ProjectBody | null>(null);
 
   // The 404 is a fixed full-viewport sandbox; avoid scrolling the hidden page behind it.
   useEffect(() => {

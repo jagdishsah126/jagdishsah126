@@ -1,12 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
-import { ProjectPlanet } from "../../types";
+import { ProjectBody } from "../../types";
 import ProjectsTab from "../tabs/ProjectsTab";
 import ProjectModal from "../ui/ProjectModal";
 
 export default function ProjectsView() {
-  const [selectedProject, setSelectedProject] = useState<ProjectPlanet | null>(null);
+  const [selectedProject, setSelectedProject] = useState<ProjectBody | null>(null);
 
   return (
     <>

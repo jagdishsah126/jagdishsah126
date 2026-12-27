@@ -2,7 +2,15 @@
 
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import Image from "next/image";
-import { ProjectPlanet } from "../../types";
+import {
+  ProjectPlanet,
+  ProjectMoon,
+  ProjectComet,
+  ProjectBody,
+  isProjectPlanet,
+  isProjectMoon,
+  isProjectComet,
+} from "../../types";
 import { PORTFOLIO_DATA } from "../../data/portfolioData";
 import { playPlanetHoverSound, playClickSound } from "../../utils/audio";
 import {
@@ -21,7 +29,7 @@ import {
 } from "lucide-react";
 
 interface CosmicCanvasProps {
-  onSelectProject: (project: ProjectPlanet) => void;
+  onSelectProject: (project: ProjectBody) => void;
   isAlwaysFullscreen?: boolean;
 }
 
@@ -85,9 +93,25 @@ interface CosmicHeart {
   speed: number;
 }
 
+interface ProjectedPoint {
+  px: number;
+  py: number;
+  pz: number;
+  scale: number;
+  perspective: number;
+}
+
+interface PlanetFrame {
+  world: { x: number; y: number; z: number };
+  proj: ProjectedPoint;
+}
+
 interface ProjectedBody {
-  type: "planet" | "sun";
+  type: "planet" | "moon" | "comet" | "sun";
   planet?: ProjectPlanet;
+  moon?: ProjectMoon;
+  comet?: ProjectComet;
+  world?: { x: number; y: number; z: number };
   x: number;
   y: number;
   z: number;
@@ -109,6 +133,27 @@ function getBaseScale(width: number, height: number, isFullscreen: boolean): num
   return Math.max(0.25, Math.min(maxScaleLimit, availableRadius / baseMaxRadius));
 }
 
+function getMoonOffset(moon: ProjectMoon, angle: number) {
+  const radius = moon.orbitRadius;
+  const localX = radius * Math.cos(angle);
+  const localZ = radius * Math.sin(angle);
+  const cosInc = Math.cos(moon.orbitInclination);
+  const sinInc = Math.sin(moon.orbitInclination);
+  return {
+    x: localX,
+    y: localZ * sinInc,
+    z: localZ * cosInc,
+  };
+}
+
+function getCometKeplerParams(comet: ProjectComet) {
+  return {
+    eccentricity: comet.orbitEccentricity,
+    inclination: comet.orbitInclination,
+    node: comet.orbitNode,
+  };
+}
+
 export default function CosmicCanvas({
   onSelectProject,
   isAlwaysFullscreen = false,
@@ -125,8 +170,8 @@ export default function CosmicCanvas({
 
   // 3D Orbit Camera UI State (camera angles/zoom live in refs at 60fps)
   const [isPaused, setIsPaused] = useState<boolean>(false);
-  const [hoveredPlanet, setHoveredPlanet] = useState<ProjectPlanet | null>(null);
-  const [pinnedPlanet, setPinnedPlanet] = useState<ProjectPlanet | null>(null);
+  const [hoveredBody, setHoveredBody] = useState<ProjectBody | null>(null);
+  const [pinnedBody, setPinnedBody] = useState<ProjectBody | null>(null);
   const [isFacingBackState, setIsFacingBackState] = useState<boolean>(false);
   // Tracks whether any planet is in front of the central sun (medallion should go behind)
   const [medallionBehind, setMedallionBehind] = useState<boolean>(false);
@@ -146,7 +191,7 @@ export default function CosmicCanvas({
   const isDraggingRef = useRef<boolean>(false);
   const lastMousePosRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
   const hoveredRef = useRef<string | null>(null);
-  const pinnedPlanetRef = useRef<ProjectPlanet | null>(null);
+  const pinnedBodyRef = useRef<ProjectBody | null>(null);
   const isFacingBackRef = useRef<boolean>(false);
   const isPausedRef = useRef<boolean>(false);
   const isOverTooltipRef = useRef<boolean>(false);
@@ -164,6 +209,16 @@ export default function CosmicCanvas({
   // Initial angles of all planets spaced around the ellipse
   const anglesRef = useRef<number[]>(
     PORTFOLIO_DATA.planets.map((_, i) => (i * (Math.PI * 2)) / PORTFOLIO_DATA.planets.length)
+  );
+  const moonAnglesRef = useRef<number[]>(
+    PORTFOLIO_DATA.moons.map(
+      (_, i) => (i * (Math.PI * 2)) / Math.max(1, PORTFOLIO_DATA.moons.length) + 0.65
+    )
+  );
+  const cometAnglesRef = useRef<number[]>(
+    PORTFOLIO_DATA.comets.map(
+      (_, i) => (i * (Math.PI * 2)) / Math.max(1, PORTFOLIO_DATA.comets.length) + 0.9
+    )
   );
 
   // Distinct 3D Keplerian Elliptical Orbital Parameters for the planets
@@ -425,20 +480,26 @@ export default function CosmicCanvas({
     anglesRef.current = PORTFOLIO_DATA.planets.map(
       (_, i) => (i * (Math.PI * 2)) / PORTFOLIO_DATA.planets.length
     );
+    moonAnglesRef.current = PORTFOLIO_DATA.moons.map(
+      (_, i) => (i * (Math.PI * 2)) / Math.max(1, PORTFOLIO_DATA.moons.length) + 0.65
+    );
+    cometAnglesRef.current = PORTFOLIO_DATA.comets.map(
+      (_, i) => (i * (Math.PI * 2)) / Math.max(1, PORTFOLIO_DATA.comets.length) + 0.9
+    );
     hoveredRef.current = null;
-    pinnedPlanetRef.current = null;
-    setHoveredPlanet(null);
-    setPinnedPlanet(null);
+    pinnedBodyRef.current = null;
+    setHoveredBody(null);
+    setPinnedBody(null);
   };
 
-  const updatePinnedPlanet = (planet: ProjectPlanet | null) => {
-    pinnedPlanetRef.current = planet;
-    setPinnedPlanet(planet);
+  const updatePinnedBody = (body: ProjectBody | null) => {
+    pinnedBodyRef.current = body;
+    setPinnedBody(body);
   };
 
   const closeInspection = () => {
-    setHoveredPlanetById(null);
-    updatePinnedPlanet(null);
+    setHoveredBodyById(null);
+    updatePinnedBody(null);
   };
 
   // Honour reduced-motion preferences by starting paused (the user can resume).
@@ -824,7 +885,7 @@ export default function CosmicCanvas({
       // ----------------------------------------------------------------------
       PORTFOLIO_DATA.planets.forEach((planet, index) => {
         const isHovered =
-          hoveredRef.current === planet.id || pinnedPlanetRef.current?.id === planet.id;
+          hoveredRef.current === planet.id || pinnedBodyRef.current?.id === planet.id;
         const radius = planet.orbitRadius;
         const kParams = getPlanetKeplerParams(index);
         const segments = 64;
@@ -852,10 +913,41 @@ export default function CosmicCanvas({
         ctx.setLineDash([]);
       });
 
+      // Wandering Halley-type comet orbit trail
+      PORTFOLIO_DATA.comets.forEach((comet) => {
+        const isHovered =
+          hoveredRef.current === comet.id || pinnedBodyRef.current?.id === comet.id;
+        const kParams = getCometKeplerParams(comet);
+        const segments = 96;
+
+        ctx.beginPath();
+        for (let i = 0; i <= segments; i++) {
+          const theta = (i / segments) * Math.PI * 2;
+          const pt = getKeplerPoint(comet.orbitRadius, theta, kParams);
+          const proj = project3D(pt.x, pt.y, pt.z, cx, cy, baseScale);
+          if (!proj) continue;
+
+          if (i === 0) {
+            ctx.moveTo(proj.px, proj.py);
+          } else {
+            ctx.lineTo(proj.px, proj.py);
+          }
+        }
+
+        ctx.strokeStyle = isHovered
+          ? comet.color
+          : "rgba(148, 163, 184, 0.16)";
+        ctx.lineWidth = isHovered ? 2 : 1;
+        ctx.setLineDash(isHovered ? [] : [3, 8]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      });
+
       // ----------------------------------------------------------------------
-      // PASS H: 3D Foreground Solar System Project Planets (Sorted by Depth)
+      // PASS H: 3D Foreground Bodies — Planets, Moons & Comet (Sorted by Depth)
       // ----------------------------------------------------------------------
       const bodies: ProjectedBody[] = [];
+      const planetFrames = new Map<string, PlanetFrame>();
 
       // Add Central Sun
       if (sunProj) {
@@ -873,9 +965,10 @@ export default function CosmicCanvas({
       // Update angles & add planets on their Keplerian ellipses
       PORTFOLIO_DATA.planets.forEach((planet, index) => {
         const isHovered = hoveredRef.current === planet.id;
+        const isPinned = pinnedBodyRef.current?.id === planet.id;
 
         // If not paused and not hovered, advance planetary angle
-        if (!isPausedRef.current && !isHovered && pinnedPlanetRef.current?.id !== planet.id) {
+        if (!isPausedRef.current && !isHovered && !isPinned) {
           anglesRef.current[index] += planet.orbitSpeed * 0.8;
         }
 
@@ -887,12 +980,15 @@ export default function CosmicCanvas({
         const proj = project3D(pt.x, pt.y, pt.z, cx, cy, baseScale);
         if (!proj) return;
 
+        planetFrames.set(planet.id, { world: pt, proj });
+
         const depthFactor = (proj.pz + 450) / 900;
         const alpha = Math.max(0.4, Math.min(1.0, 0.5 + depthFactor * 0.5));
 
         bodies.push({
           type: "planet",
           planet,
+          world: pt,
           x: proj.px,
           y: proj.py,
           z: proj.pz,
@@ -902,22 +998,134 @@ export default function CosmicCanvas({
         });
       });
 
+      // Draw local lunar orbit rings only when a moon or its parent is active
+      PORTFOLIO_DATA.moons.forEach((moon) => {
+        const parentFrame = planetFrames.get(moon.parentPlanetId);
+        if (!parentFrame) return;
+
+        const isMoonHovered =
+          hoveredRef.current === moon.id || pinnedBodyRef.current?.id === moon.id;
+        const isParentHovered =
+          hoveredRef.current === moon.parentPlanetId ||
+          pinnedBodyRef.current?.id === moon.parentPlanetId;
+        if (!isMoonHovered && !isParentHovered) return;
+
+        const segments = 48;
+        ctx.beginPath();
+        for (let i = 0; i <= segments; i++) {
+          const theta = (i / segments) * Math.PI * 2;
+          const offset = getMoonOffset(moon, theta);
+          const world = {
+            x: parentFrame.world.x + offset.x,
+            y: parentFrame.world.y + offset.y,
+            z: parentFrame.world.z + offset.z,
+          };
+          const proj = project3D(world.x, world.y, world.z, cx, cy, baseScale);
+          if (!proj) continue;
+          if (i === 0) {
+            ctx.moveTo(proj.px, proj.py);
+          } else {
+            ctx.lineTo(proj.px, proj.py);
+          }
+        }
+
+        ctx.strokeStyle = isMoonHovered
+          ? "rgba(186, 230, 253, 0.62)"
+          : "rgba(226, 232, 240, 0.28)";
+        ctx.lineWidth = isMoonHovered ? 1.6 : 1;
+        ctx.setLineDash([3, 4]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      });
+
+      // Add moons orbiting their parent planets in 3D
+      PORTFOLIO_DATA.moons.forEach((moon, index) => {
+        const parentFrame = planetFrames.get(moon.parentPlanetId);
+        if (!parentFrame) return;
+
+        const isHovered =
+          hoveredRef.current === moon.id ||
+          hoveredRef.current === moon.parentPlanetId;
+        const isPinned =
+          pinnedBodyRef.current?.id === moon.id ||
+          pinnedBodyRef.current?.id === moon.parentPlanetId;
+        if (!isPausedRef.current && !isHovered && !isPinned) {
+          moonAnglesRef.current[index] += moon.orbitSpeed * 0.8;
+        }
+
+        const offset = getMoonOffset(moon, moonAnglesRef.current[index]);
+        const world = {
+          x: parentFrame.world.x + offset.x,
+          y: parentFrame.world.y + offset.y,
+          z: parentFrame.world.z + offset.z,
+        };
+        const proj = project3D(world.x, world.y, world.z, cx, cy, baseScale);
+        if (!proj) return;
+
+        const depthFactor = (proj.pz + 450) / 900;
+        const alpha = Math.max(0.4, Math.min(1.0, 0.5 + depthFactor * 0.5));
+
+        bodies.push({
+          type: "moon",
+          moon,
+          world,
+          x: proj.px,
+          y: proj.py,
+          z: proj.pz,
+          size: moon.size * proj.scale,
+          scale: proj.scale,
+          alpha,
+        });
+      });
+
+      // Add Halley-type comet body (Warp-Drive) on its eccentric orbit
+      PORTFOLIO_DATA.comets.forEach((comet, index) => {
+        const isHovered = hoveredRef.current === comet.id;
+        const isPinned = pinnedBodyRef.current?.id === comet.id;
+        if (!isPausedRef.current && !isHovered && !isPinned) {
+          cometAnglesRef.current[index] += comet.orbitSpeed * 0.8;
+        }
+
+        const pt = getKeplerPoint(
+          comet.orbitRadius,
+          cometAnglesRef.current[index],
+          getCometKeplerParams(comet)
+        );
+        const proj = project3D(pt.x, pt.y, pt.z, cx, cy, baseScale);
+        if (!proj) return;
+
+        const depthFactor = (proj.pz + 450) / 900;
+        const alpha = Math.max(0.4, Math.min(1.0, 0.5 + depthFactor * 0.5));
+
+        bodies.push({
+          type: "comet",
+          comet,
+          world: pt,
+          x: proj.px,
+          y: proj.py,
+          z: proj.pz,
+          size: comet.size * proj.scale,
+          scale: proj.scale,
+          alpha,
+        });
+      });
+
       // Sort bodies from back (lowest z) to front (highest z)
       bodies.sort((a, b) => a.z - b.z);
 
-      // Determine if any planet is in front of the sun (higher pz = closer to camera)
+      // Determine if any orbiting body is in front of the sun (higher pz = closer to camera)
       // Throttled: only evaluate every 6 frames to avoid hammering React state
       depthCheckCounterRef.current += 1;
       if (depthCheckCounterRef.current >= 6) {
         depthCheckCounterRef.current = 0;
         const sunBody = bodies.find((b) => b.type === "sun");
         const sunPz = sunBody ? sunBody.z : 0;
-        const anyPlanetInFront = bodies.some(
-          (b) => b.type === "planet" && b.z > sunPz
+        const anyBodyInFront = bodies.some(
+          (b) => b.type !== "sun" && b.z > sunPz
         );
-        if (anyPlanetInFront !== medallionBehindRef.current) {
-          medallionBehindRef.current = anyPlanetInFront;
-          setMedallionBehind(anyPlanetInFront);
+        if (anyBodyInFront !== medallionBehindRef.current) {
+          medallionBehindRef.current = anyBodyInFront;
+          setMedallionBehind(anyBodyInFront);
         }
       }
 
@@ -943,10 +1151,10 @@ export default function CosmicCanvas({
             ctx.restore();
           }
           // When photo is on top (default), draw nothing — photo covers this area
-        } else if (body.planet) {
+        } else if (body.type === "planet" && body.planet) {
           const planet = body.planet;
           const isHovered =
-            hoveredRef.current === planet.id || pinnedPlanetRef.current?.id === planet.id;
+            hoveredRef.current === planet.id || pinnedBodyRef.current?.id === planet.id;
           const radius = (planet.size + (isHovered ? 4 : 0)) * body.scale;
 
           ctx.save();
@@ -1000,6 +1208,148 @@ export default function CosmicCanvas({
           ctx.fillStyle = isHovered ? "#38bdf8" : `rgba(226, 232, 240, ${body.alpha * 0.85})`;
           ctx.textAlign = "center";
           ctx.fillText(planet.name, body.x, body.y + radius + 15 * body.scale);
+
+          ctx.restore();
+        } else if (body.type === "moon" && body.moon) {
+          const moon = body.moon;
+          const isHovered =
+            hoveredRef.current === moon.id || pinnedBodyRef.current?.id === moon.id;
+          const parentHighlighted =
+            hoveredRef.current === moon.parentPlanetId ||
+            pinnedBodyRef.current?.id === moon.parentPlanetId;
+          const radius = Math.max(2.6, (moon.size + (isHovered ? 2 : 0)) * body.scale);
+
+          ctx.save();
+
+          // Soft lunar halo
+          ctx.beginPath();
+          ctx.arc(body.x, body.y, radius * 2.5, 0, Math.PI * 2);
+          ctx.fillStyle = moon.color;
+          ctx.shadowBlur = isHovered ? 24 : 10;
+          ctx.shadowColor = moon.glowColor;
+          ctx.globalAlpha = isHovered ? 0.55 : body.alpha * 0.3;
+          ctx.fill();
+
+          // Moon sphere with day/night lighting
+          ctx.beginPath();
+          ctx.arc(body.x, body.y, radius, 0, Math.PI * 2);
+          const moonGrad = ctx.createRadialGradient(
+            body.x - radius * 0.35,
+            body.y - radius * 0.35,
+            0.5,
+            body.x,
+            body.y,
+            radius
+          );
+          moonGrad.addColorStop(0, "#ffffff");
+          moonGrad.addColorStop(0.38, moon.color);
+          moonGrad.addColorStop(1, "#02040a");
+          ctx.fillStyle = moonGrad;
+          ctx.globalAlpha = 1;
+          ctx.fill();
+
+          // The_Moon gets a phase-like crescent shadow
+          if (moon.id === "the-moon") {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(body.x, body.y, radius, 0, Math.PI * 2);
+            ctx.clip();
+            ctx.beginPath();
+            ctx.arc(body.x + radius * 0.55, body.y - radius * 0.15, radius * 0.95, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(2, 4, 10, 0.72)";
+            ctx.fill();
+            ctx.restore();
+          }
+
+          // Labels appear only when the moon or its parent is active
+          if (isHovered || parentHighlighted) {
+            ctx.font = `600 ${Math.max(8, Math.round(10 * body.scale))}px 'Fira Code', monospace`;
+            ctx.fillStyle = isHovered
+              ? moon.color
+              : `rgba(226, 232, 240, ${Math.min(0.9, 0.45 + body.alpha * 0.35)})`;
+            ctx.textAlign = "center";
+            ctx.fillText(moon.name, body.x, body.y - radius - 8 * body.scale);
+          }
+
+          ctx.restore();
+        } else if (body.type === "comet" && body.comet) {
+          const comet = body.comet;
+          const isHovered =
+            hoveredRef.current === comet.id || pinnedBodyRef.current?.id === comet.id;
+          const radius = Math.max(3, (comet.size + (isHovered ? 2.5 : 0)) * body.scale);
+          const world = body.world ?? { x: 0, y: 0, z: 0 };
+          const tailWorld = {
+            x: world.x * 1.28,
+            y: world.y * 1.28,
+            z: world.z * 1.28,
+          };
+          const tailProj = project3D(tailWorld.x, tailWorld.y, tailWorld.z, cx, cy, baseScale);
+
+          ctx.save();
+
+          // Luminous comet tail streaming away from the sun
+          if (tailProj) {
+            const tailGrad = ctx.createLinearGradient(body.x, body.y, tailProj.px, tailProj.py);
+            tailGrad.addColorStop(0, "rgba(224, 242, 254, 0.85)");
+            tailGrad.addColorStop(0.25, "rgba(125, 211, 252, 0.5)");
+            tailGrad.addColorStop(0.65, "rgba(167, 139, 250, 0.22)");
+            tailGrad.addColorStop(1, "rgba(167, 139, 250, 0)");
+
+            ctx.beginPath();
+            ctx.moveTo(body.x, body.y);
+            ctx.lineTo(tailProj.px, tailProj.py);
+            ctx.strokeStyle = tailGrad;
+            ctx.lineWidth = Math.max(2, 7 * body.scale);
+            ctx.lineCap = "round";
+            ctx.shadowBlur = isHovered ? 26 : 16;
+            ctx.shadowColor = comet.glowColor;
+            ctx.globalAlpha = isHovered ? 1 : body.alpha * 0.85;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(body.x, body.y);
+            ctx.lineTo(
+              body.x + (tailProj.px - body.x) * 0.82,
+              body.y + (tailProj.py - body.y) * 0.82
+            );
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+            ctx.lineWidth = Math.max(1, 2.4 * body.scale);
+            ctx.stroke();
+          }
+
+          // Coma and bright nucleus
+          ctx.globalAlpha = isHovered ? 0.45 : body.alpha * 0.28;
+          ctx.beginPath();
+          ctx.arc(body.x, body.y, radius * 3.4, 0, Math.PI * 2);
+          ctx.fillStyle = comet.color;
+          ctx.shadowBlur = isHovered ? 32 : 20;
+          ctx.shadowColor = comet.glowColor;
+          ctx.fill();
+
+          ctx.globalAlpha = 1;
+          ctx.beginPath();
+          ctx.arc(body.x, body.y, radius, 0, Math.PI * 2);
+          const cometGrad = ctx.createRadialGradient(
+            body.x - radius * 0.35,
+            body.y - radius * 0.35,
+            0.5,
+            body.x,
+            body.y,
+            radius
+          );
+          cometGrad.addColorStop(0, "#ffffff");
+          cometGrad.addColorStop(0.4, comet.color);
+          cometGrad.addColorStop(1, "#02040a");
+          ctx.fillStyle = cometGrad;
+          ctx.fill();
+
+          const cometLabel = isHovered
+            ? `${comet.cometName} · ${comet.name}`
+            : comet.cometName;
+          ctx.font = `600 ${Math.max(9, Math.round(11 * body.scale))}px 'Fira Code', monospace`;
+          ctx.fillStyle = isHovered ? comet.color : `rgba(226, 232, 240, ${body.alpha * 0.85})`;
+          ctx.textAlign = "center";
+          ctx.fillText(cometLabel, body.x, body.y + radius + 15 * body.scale);
 
           ctx.restore();
         }
@@ -1079,18 +1429,24 @@ export default function CosmicCanvas({
     isDraggingRef.current = false;
   };
 
-  const setHoveredPlanetById = (planet: ProjectPlanet | null) => {
-    const nextId = planet?.id ?? null;
+  const setHoveredBodyById = (body: ProjectBody | null) => {
+    const nextId = body?.id ?? null;
     if (hoveredRef.current === nextId) return;
     hoveredRef.current = nextId;
-    setHoveredPlanet(planet);
-    if (planet) {
-      playPlanetHoverSound(300 + planet.solarIndex * 60);
+    setHoveredBody(body);
+    if (body) {
+      if (isProjectPlanet(body)) {
+        playPlanetHoverSound(300 + body.solarIndex * 45);
+      } else if (isProjectMoon(body)) {
+        playPlanetHoverSound(520);
+      } else {
+        playPlanetHoverSound(410);
+      }
     }
   };
 
-  // Hit-test the 3D projected planets. Mirrors the render loop's scale calculation.
-  const findPlanetAt = (clientX: number, clientY: number): ProjectPlanet | null => {
+  // Hit-test 3D projected planets, moons, and the comet. Mirrors the render loop.
+  const findBodyAt = (clientX: number, clientY: number): ProjectBody | null => {
     const canvas = canvasRef.current;
     if (!canvas) return null;
     const rect = canvas.getBoundingClientRect();
@@ -1102,7 +1458,20 @@ export default function CosmicCanvas({
     const cy = height / 2;
     const baseScale = getBaseScale(width, height, isFullscreenRef.current);
 
-    let hit: ProjectPlanet | null = null;
+    let bestBody: ProjectBody | null = null;
+    let bestScore = Infinity;
+
+    const consider = (body: ProjectBody, px: number, py: number, hitRadius: number) => {
+      const dist = Math.hypot(mouseX - px, mouseY - py);
+      if (dist > hitRadius) return;
+      const score = dist / hitRadius;
+      if (score < bestScore) {
+        bestScore = score;
+        bestBody = body;
+      }
+    };
+
+    const parentFrames = new Map<string, { x: number; y: number; z: number }>();
 
     PORTFOLIO_DATA.planets.forEach((planet, index) => {
       const angle = anglesRef.current[index];
@@ -1112,15 +1481,51 @@ export default function CosmicCanvas({
       const proj = project3D(pt.x, pt.y, pt.z, cx, cy, baseScale);
       if (!proj) return;
 
-      const dist = Math.hypot(mouseX - proj.px, mouseY - proj.py);
-      const hitRadius = Math.max(planet.size * proj.scale + 16, 26);
-
-      if (dist <= hitRadius) {
-        hit = planet;
-      }
+      parentFrames.set(planet.id, pt);
+      consider(
+        planet,
+        proj.px,
+        proj.py,
+        Math.max(planet.size * proj.scale + 16, 26)
+      );
     });
 
-    return hit;
+    PORTFOLIO_DATA.moons.forEach((moon, index) => {
+      const parentWorld = parentFrames.get(moon.parentPlanetId);
+      if (!parentWorld) return;
+      const offset = getMoonOffset(moon, moonAnglesRef.current[index]);
+      const world = {
+        x: parentWorld.x + offset.x,
+        y: parentWorld.y + offset.y,
+        z: parentWorld.z + offset.z,
+      };
+      const proj = project3D(world.x, world.y, world.z, cx, cy, baseScale);
+      if (!proj) return;
+      consider(
+        moon,
+        proj.px,
+        proj.py,
+        Math.max(moon.size * proj.scale + 14, 19)
+      );
+    });
+
+    PORTFOLIO_DATA.comets.forEach((comet, index) => {
+      const pt = getKeplerPoint(
+        comet.orbitRadius,
+        cometAnglesRef.current[index],
+        getCometKeplerParams(comet)
+      );
+      const proj = project3D(pt.x, pt.y, pt.z, cx, cy, baseScale);
+      if (!proj) return;
+      consider(
+        comet,
+        proj.px,
+        proj.py,
+        Math.max(comet.size * proj.scale + 16, 22)
+      );
+    });
+
+    return bestBody;
   };
 
   // 3D drag tracking shared by mouse, touch and the central medallion.
@@ -1130,11 +1535,11 @@ export default function CosmicCanvas({
   const handleClickCanvas = (e: React.MouseEvent<HTMLCanvasElement>) => {
     // A drag should rotate the camera, not pin a planet; touch taps are handled above.
     if (dragDistanceRef.current > 6 || Date.now() - lastTouchEndRef.current < 500) return;
-    const hit = findPlanetAt(e.clientX, e.clientY);
+    const hit = findBodyAt(e.clientX, e.clientY);
     if (hit) {
       playClickSound();
-      setHoveredPlanetById(hit);
-      updatePinnedPlanet(hit);
+      setHoveredBodyById(hit);
+      updatePinnedBody(hit);
     }
   };
 
@@ -1176,11 +1581,11 @@ export default function CosmicCanvas({
     }
 
     // Hit-testing for planet hover in 3D projection
-    const hit = findPlanetAt(e.clientX, e.clientY);
+    const hit = findBodyAt(e.clientX, e.clientY);
     if (hit) {
-      setHoveredPlanetById(hit);
+      setHoveredBodyById(hit);
     } else if (!isOverTooltipRef.current) {
-      setHoveredPlanetById(null);
+      setHoveredBodyById(null);
     }
   };
 
@@ -1191,7 +1596,7 @@ export default function CosmicCanvas({
   const handleMouseLeave = () => {
     isDraggingRef.current = false;
     if (!isOverTooltipRef.current) {
-      setHoveredPlanetById(null);
+      setHoveredBodyById(null);
     }
   };
 
@@ -1282,18 +1687,23 @@ export default function CosmicCanvas({
     lastTouchEndRef.current = Date.now();
     if (!touchStartRef.current.moved && e.changedTouches.length === 1) {
       const touch = e.changedTouches[0];
-      const hit = findPlanetAt(touch.clientX, touch.clientY);
+      const hit = findBodyAt(touch.clientX, touch.clientY);
       if (hit) {
         playClickSound();
-        setHoveredPlanetById(hit);
-        updatePinnedPlanet(hit);
+        setHoveredBodyById(hit);
+        updatePinnedBody(hit);
       }
     }
     touchStartRef.current = { x: 0, y: 0 };
   };
 
-  // Determine active project to display (either hovered or pinned)
-  const activeDisplayPlanet = pinnedPlanet || hoveredPlanet;
+  // Determine active body to display (either hovered or pinned)
+  const activeDisplayBody = pinnedBody || hoveredBody;
+  const activeParentPlanet =
+    activeDisplayBody && isProjectMoon(activeDisplayBody)
+      ? PORTFOLIO_DATA.planets.find((planet) => planet.id === activeDisplayBody.parentPlanetId) ??
+        null
+      : null;
 
   return (
     <div
@@ -1319,7 +1729,10 @@ export default function CosmicCanvas({
             <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
             <Sparkles className="w-4 h-4 text-cyan-400" />
             <span className="hidden sm:inline font-semibold">COSMIC OBSERVATORY</span>
-            <span className="text-slate-400">• 8 Keplerian Systems</span>
+            <span className="text-slate-400">
+              • {PORTFOLIO_DATA.planets.length} Planets • {PORTFOLIO_DATA.moons.length} Moons •{" "}
+              {PORTFOLIO_DATA.comets.length} Comet
+            </span>
           </div>
 
           <button
@@ -1340,7 +1753,7 @@ export default function CosmicCanvas({
       <canvas
         ref={canvasRef}
         tabIndex={0}
-        aria-label="Interactive 3D solar system of eight engineering projects. Drag or use arrow keys to rotate, scroll or plus and minus keys to zoom, space to pause, or use the controls below."
+        aria-label={`Interactive 3D solar system of ${PORTFOLIO_DATA.planets.length} engineering projects, ${PORTFOLIO_DATA.moons.length} moons, and Halley's Comet. Drag or use arrow keys to rotate, scroll or plus and minus keys to zoom, space to pause, or use the controls below.`}
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
@@ -1620,16 +2033,16 @@ export default function CosmicCanvas({
         );
       })()}
 
-      {/* Stable, Zero-Flicker Planetary Inspection Card */}
-      {activeDisplayPlanet && (
+      {/* Stable, Zero-Flicker Celestial Body Inspection Card */}
+      {activeDisplayBody && (
         <div
           onMouseEnter={() => {
             isOverTooltipRef.current = true;
           }}
           onMouseLeave={() => {
             isOverTooltipRef.current = false;
-            if (!pinnedPlanetRef.current) {
-              setHoveredPlanetById(null);
+            if (!pinnedBodyRef.current) {
+              setHoveredBodyById(null);
             }
           }}
           className={`absolute z-30 ${isFullscreen ? "top-20" : "top-6"} right-3 left-3 sm:left-auto sm:right-6 sm:w-80 max-w-[calc(100vw-1.5rem)] p-5 cosmic-glass shadow-2xl border-cyan-400/40 backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150`}
@@ -1637,22 +2050,22 @@ export default function CosmicCanvas({
           {/* Card Header */}
           <div className="flex items-center justify-between gap-2 mb-2">
             <span
-              style={{ color: activeDisplayPlanet.color }}
+              style={{ color: activeDisplayBody.color }}
               className="text-xs font-mono font-semibold uppercase tracking-wider flex items-center gap-1.5"
             >
               <Sparkles className="w-3.5 h-3.5" />
-              {activeDisplayPlanet.codename}
+              {activeDisplayBody.codename}
             </span>
 
             <div className="flex items-center gap-1.5">
               <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/10 text-slate-300">
-                {activeDisplayPlanet.status}
+                {activeDisplayBody.status}
               </span>
-              {pinnedPlanet && (
+              {pinnedBody && (
                 <button
                   type="button"
                   onClick={closeInspection}
-                  aria-label="Close planet inspection"
+                  aria-label="Close body inspection"
                   className="p-1 rounded-full hover:bg-white/10 text-slate-400 hover:text-white"
                   title="Close inspection"
                 >
@@ -1663,14 +2076,24 @@ export default function CosmicCanvas({
           </div>
 
           <h4 className="text-base font-bold text-white mb-1 leading-snug">
-            {activeDisplayPlanet.name}
+            {activeDisplayBody.name}
           </h4>
+          {activeParentPlanet && (
+            <p className="text-[10px] font-mono text-cyan-300/80 mb-1.5">
+              Moon of {activeParentPlanet.name}
+            </p>
+          )}
+          {isProjectComet(activeDisplayBody) && (
+            <p className="text-[10px] font-mono text-sky-300/80 mb-1.5">
+              {activeDisplayBody.cometName} • Comet Orbit
+            </p>
+          )}
           <p className="text-xs text-slate-300 mb-3 leading-relaxed">
-            {activeDisplayPlanet.tagline}
+            {activeDisplayBody.tagline}
           </p>
 
           <div className="flex flex-wrap gap-1.5 mb-4">
-            {activeDisplayPlanet.techStack.map((tech) => (
+            {activeDisplayBody.techStack.map((tech) => (
               <span
                 key={tech}
                 className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-cyan-300"
@@ -1683,30 +2106,30 @@ export default function CosmicCanvas({
           <div className="flex items-center gap-2 pt-3 border-t border-white/10">
             <button
               type="button"
-              onClick={() => onSelectProject(activeDisplayPlanet)}
+              onClick={() => onSelectProject(activeDisplayBody)}
               className="flex-1 py-2 px-3 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-300 text-xs font-mono font-semibold transition-all flex items-center justify-center gap-1.5"
             >
               <Layers className="w-3.5 h-3.5" />
               <span>Full Architecture</span>
             </button>
-            {activeDisplayPlanet.liveUrl && (
+            {activeDisplayBody.liveUrl && (
               <a
-                href={activeDisplayPlanet.liveUrl}
+                href={activeDisplayBody.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Open live app for ${activeDisplayPlanet.name}`}
+                aria-label={`Open live app for ${activeDisplayBody.name}`}
                 className="p-2 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 hover:text-white transition-all"
                 title="Launch Live App"
               >
                 <ExternalLink className="w-4 h-4" />
               </a>
             )}
-            {activeDisplayPlanet.githubUrl && (
+            {activeDisplayBody.githubUrl && (
               <a
-                href={activeDisplayPlanet.githubUrl}
+                href={activeDisplayBody.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`View GitHub repository for ${activeDisplayPlanet.name}`}
+                aria-label={`View GitHub repository for ${activeDisplayBody.name}`}
                 className="p-2 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 hover:text-white transition-all"
                 title="View GitHub"
               >
@@ -1794,7 +2217,7 @@ export default function CosmicCanvas({
       {/* Interactive 3D Instruction Tag (Bottom Right) */}
       <div className="absolute bottom-5 right-5 z-20 hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-space-card/90 border border-white/10 text-[11px] font-mono text-slate-400 backdrop-blur-md">
         <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
-        <span>Drag to Rotate • Scroll or Pinch to Zoom • Tap a Planet</span>
+        <span>Drag to Rotate • Scroll or Pinch to Zoom • Tap a Planet, Moon or Comet</span>
       </div>
     </div>
   );

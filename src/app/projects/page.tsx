@@ -4,13 +4,12 @@ import ProjectsView from "../../components/views/ProjectsView";
 import JsonLd from "../../components/seo/JsonLd";
 import PageTopBar from "../../components/navigation/PageTopBar";
 import { breadcrumb, ogImage, projectItemList } from "../../utils/schema";
-import { PORTFOLIO_DATA } from "../../data/portfolioData";
+import { ALL_PROJECT_BODIES, PORTFOLIO_DATA } from "../../data/portfolioData";
 import { ArrowUpRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Projects — Jagdish Sah | 8 Engineering Systems",
-  description:
-    "Eight projects by Jagdish Sah: autonomous NEPSE data pipelines, offline PWA tools, Linux utilities and agentic AI systems.",
+  title: `Projects — Jagdish Sah | ${PORTFOLIO_DATA.planets.length} Planets, ${PORTFOLIO_DATA.moons.length} Moons & Halley's Comet`,
+  description: `${ALL_PROJECT_BODIES.length} celestial projects by Jagdish Sah: autonomous NEPSE data pipelines, offline PWA tools, Linux utilities, lunar poetry, and a 3D warp-drive universe.`,
   alternates: { canonical: "https://jagdishsah.com.np/projects/" },
   openGraph: {
     title: "Projects — Jagdish Sah",
@@ -25,7 +24,7 @@ export default function ProjectsPage() {
   return (
     <div className="w-full flex flex-col items-center pt-4">
       <JsonLd data={breadcrumb([{ name: "Hub", path: "/" }, { name: "Projects", path: "/projects/" }])} />
-      <JsonLd data={projectItemList(PORTFOLIO_DATA.planets)} />
+      <JsonLd data={projectItemList(ALL_PROJECT_BODIES)} />
 
       <PageTopBar path="jagdishsah.com.np/projects" accentClass="text-cyan-400" />
 

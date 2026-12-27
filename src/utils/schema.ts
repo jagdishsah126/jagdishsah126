@@ -1,4 +1,4 @@
-import { ProjectPlanet } from "../types";
+import { ProjectBody } from "../types";
 
 export const SITE_URL = "https://jagdishsah.com.np";
 export const PERSON_ID = SITE_URL + "/#person";
@@ -84,7 +84,7 @@ export function topicItemList(topics: { title: string; slug: string; description
 }
 
 /** ItemList gives search engines an explicit list of the projects on /projects/. */
-export function projectItemList(projects: ProjectPlanet[]) {
+export function projectItemList(projects: ProjectBody[]) {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",

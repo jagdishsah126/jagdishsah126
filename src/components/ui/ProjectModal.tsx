@@ -1,13 +1,19 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { ProjectPlanet } from "../../types";
+import {
+  ProjectBody,
+  isProjectComet,
+  isProjectMoon,
+  isProjectPlanet,
+} from "../../types";
+import { PORTFOLIO_DATA } from "../../data/portfolioData";
 import { playClickSound } from "../../utils/audio";
 import { X, ExternalLink, Github, Sparkles, CheckCircle2, Layers } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface ProjectModalProps {
-  project: ProjectPlanet | null;
+  project: ProjectBody | null;
   onClose: () => void;
 }
 
@@ -96,6 +102,21 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
     onClose();
   };
 
+  const parentPlanet =
+    project && isProjectMoon(project)
+      ? PORTFOLIO_DATA.planets.find((planet) => planet.id === project.parentPlanetId) ?? null
+      : null;
+
+  const relationshipLabel = !project
+    ? ""
+    : isProjectPlanet(project)
+      ? `Solar Orbit #${project.solarIndex}`
+      : isProjectMoon(project)
+        ? `Moon of ${parentPlanet?.name ?? "Planet"}`
+        : isProjectComet(project)
+          ? `${project.cometName} • Comet Orbit`
+          : "";
+
   return (
     <AnimatePresence>
       {project && (
@@ -143,7 +164,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 className="text-xs font-mono font-semibold uppercase tracking-wider flex items-center gap-1.5"
               >
                 <Sparkles className="w-4 h-4 shrink-0" />
-                {project.codename} • Solar Orbit #{project.solarIndex}
+                {project.codename} • {relationshipLabel}
               </span>
               <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300 whitespace-nowrap">
                 {project.status}
@@ -156,7 +177,25 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             >
               {project.name}
             </h2>
-            <p className="text-sm md:text-base text-cyan-300 font-mono mb-6">{project.tagline}</p>
+            <p
+              className={`text-sm md:text-base text-cyan-300 font-mono ${
+                isProjectMoon(project) || isProjectComet(project) ? "mb-2" : "mb-6"
+              }`}
+            >
+              {project.tagline}
+            </p>
+            {isProjectMoon(project) && parentPlanet && (
+              <p className="text-[11px] font-mono text-slate-400 mb-6">
+                Orbiting parent:{" "}
+                <span style={{ color: parentPlanet.color }}>{parentPlanet.name}</span>
+              </p>
+            )}
+            {isProjectComet(project) && (
+              <p className="text-[11px] font-mono text-slate-400 mb-6">
+                Wandering comet body:{" "}
+                <span style={{ color: project.color }}>Halley&apos;s Comet orbit</span>
+              </p>
+            )}
 
             {/* Body Description */}
             <div className="mb-6 space-y-2">

@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ProjectPlanet } from "../../types";
+import { ProjectBody } from "../../types";
 import { PORTFOLIO_DATA } from "../../data/portfolioData";
 import { playWarpSound } from "../../utils/audio";
 import HyperspaceWarp from "../cosmic/HyperspaceWarp";
@@ -15,7 +15,7 @@ export default function HomeView() {
   const [isWarping, setIsWarping] = useState<boolean>(true);
   const [warpLabel, setWarpLabel] = useState<string>("WARPING INTO JAGDISH UNIVERSE");
   const [isInitialEntrance, setIsInitialEntrance] = useState<boolean>(true);
-  const [selectedProject, setSelectedProject] = useState<ProjectPlanet | null>(null);
+  const [selectedProject, setSelectedProject] = useState<ProjectBody | null>(null);
 
   // Initial entrance hyperspace sequence, skipped when the visitor asks for less motion.
   useEffect(() => {

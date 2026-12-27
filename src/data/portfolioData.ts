@@ -2,6 +2,7 @@ import {
   ProjectPlanet,
   ProjectMoon,
   ProjectComet,
+  ProjectBody,
   JourneyMilestone,
   GitHubSpace,
   EducationItem,
@@ -734,3 +735,9 @@ export const PORTFOLIO_DATA = {
     },
   ] as SkillCategory[],
 };
+
+export const ALL_PROJECT_BODIES = [
+  ...PORTFOLIO_DATA.planets,
+  ...PORTFOLIO_DATA.moons,
+  ...PORTFOLIO_DATA.comets,
+] as ProjectBody[];

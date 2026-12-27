@@ -2,8 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
-import { ProjectPlanet } from "../../types";
-import { PORTFOLIO_DATA } from "../../data/portfolioData";
+import { ProjectBody } from "../../types";
+import { ALL_PROJECT_BODIES, PORTFOLIO_DATA } from "../../data/portfolioData";
 import CosmicCanvas from "../cosmic/CosmicCanvas";
 import { playClickSound } from "../../utils/audio";
 import {
@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 
 interface HomeTabProps {
-  onSelectProject: (project: ProjectPlanet) => void;
+  onSelectProject: (project: ProjectBody) => void;
 }
 
 export default function HomeTab({ onSelectProject }: HomeTabProps) {
@@ -70,7 +70,7 @@ export default function HomeTab({ onSelectProject }: HomeTabProps) {
             className="py-2.5 px-5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold text-xs md:text-sm shadow-[0_4px_20px_rgba(56,189,248,0.35)] transition-all flex items-center gap-2 group"
           >
             <FolderGit2 className="w-4 h-4" />
-            <span>Explore 8 Projects</span>
+            <span>Explore {ALL_PROJECT_BODIES.length} Projects</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
           </Link>
 
@@ -103,11 +103,11 @@ export default function HomeTab({ onSelectProject }: HomeTabProps) {
         </div>
       </section>
 
-      {/* The 8-Planet Project Solar System Canvas (Full-Bleed Across Viewport) */}
+      {/* The Project Solar System Canvas (Full-Bleed Across Viewport) */}
       <section className="w-full relative my-3">
         <div className="text-center mb-1">
           <span className="text-[11px] font-mono tracking-widest text-slate-400 uppercase">
-            ✦ Interactive Planetary Orbital Canvas • Hover to inspect or click to view ✦
+            ✦ Interactive Orbital Canvas • {PORTFOLIO_DATA.planets.length} Planets • {PORTFOLIO_DATA.moons.length} Moons • Halley&apos;s Comet ✦
           </span>
         </div>
         <CosmicCanvas onSelectProject={onSelectProject} />

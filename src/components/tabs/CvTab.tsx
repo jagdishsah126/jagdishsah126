@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { PORTFOLIO_DATA } from "../../data/portfolioData";
+import { ALL_PROJECT_BODIES, PORTFOLIO_DATA } from "../../data/portfolioData";
 import { playClickSound } from "../../utils/audio";
 import {
   Printer,
@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 
 export default function CvTab() {
-  const { personal, education, skills, planets } = PORTFOLIO_DATA;
+  const { personal, education, skills } = PORTFOLIO_DATA;
   const [paperMode, setPaperMode] = useState(false);
 
   const handlePrint = () => {
@@ -29,7 +29,7 @@ export default function CvTab() {
     }
   };
 
-  const flagshipProjects = planets.filter((p) => p.isFlagship);
+  const flagshipProjects = ALL_PROJECT_BODIES.filter((project) => project.isFlagship);
 
   return (
     <div className="cv-page-content w-full max-w-4xl mx-auto px-4 py-8">
