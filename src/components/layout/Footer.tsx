@@ -46,7 +46,6 @@ export default function Footer() {
               <li><a href="https://github.com/jagdishsah126" target="_blank" rel="me noopener noreferrer" className="text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-500 transition-colors">@jagdishsah126 (Flagship Citadel)</a></li>
               <li><a href="https://github.com/DayaSah" target="_blank" rel="me noopener noreferrer" className="text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-500 transition-colors">@DayaSah (Financial Observatory)</a></li>
               <li><a href="https://github.com/jagdishsah" target="_blank" rel="me noopener noreferrer" className="text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-500 transition-colors">@jagdishsah (Personal Workshop)</a></li>
-              <li><a href="https://github.com/jagdish-sah" target="_blank" rel="me noopener noreferrer" className="text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-500 transition-colors">@jagdish-sah (Academic Sanctum)</a></li>
               <li><a href="https://github.com/YourZara" target="_blank" rel="me noopener noreferrer" className="text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-500 transition-colors">@YourZara (AI Agent Horizon)</a></li>
             </ul>
           </div>

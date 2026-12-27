@@ -55,16 +55,20 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
           <p className="text-xs font-medium text-blue-600 dark:text-blue-400 mb-2">{project.codename}</p>
         )}
 
-        <div className="flex items-center gap-2 mb-3">
-          <span className="text-xs px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded">
-            @{project.githubAccount}
-          </span>
-          {project.featured && (
-            <span className="text-xs px-2 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded">
-              Flagship
-            </span>
-          )}
-        </div>
+        {(project.githubAccount || project.featured) && (
+          <div className="flex items-center gap-2 mb-3">
+            {project.githubAccount && (
+              <span className="text-xs px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded">
+                @{project.githubAccount}
+              </span>
+            )}
+            {project.featured && (
+              <span className="text-xs px-2 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded">
+                Flagship
+              </span>
+            )}
+          </div>
+        )}
 
         <p className="text-gray-600 dark:text-gray-400 mb-5 line-clamp-3 text-sm flex-grow">
           {project.description}
@@ -85,10 +89,12 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
               Live / Data
             </a>
           )}
-          <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-            <GithubIcon className="w-4 h-4" />
-            Source Code
-          </a>
+          {project.githubUrl && (
+            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+              <GithubIcon className="w-4 h-4" />
+              Source Code
+            </a>
+          )}
         </div>
       </div>
     </motion.article>

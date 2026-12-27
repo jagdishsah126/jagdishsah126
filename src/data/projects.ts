@@ -7,8 +7,8 @@ export interface Project {
   description: string;
   highlights?: string[];
   techStack: string[];
-  githubAccount: string;
-  githubUrl: string;
+  githubAccount?: string;
+  githubUrl?: string;
   liveUrl?: string;
   image?: string;
   category: ProjectCategory;
@@ -187,8 +187,6 @@ export const projects: Project[] = [
     description:
       'Enterprise NEPSE stock trading terminal built with Next.js, React, TypeScript, Neon PostgreSQL and Prisma — featuring a FIFO WACC engine, broker TMS ledger, live market sync, AI analyst and risk journal.',
     techStack: ['Next.js', 'React', 'TypeScript', 'Neon DB', 'Prisma', 'Tailwind CSS'],
-    githubAccount: 'Jagdish-sah',
-    githubUrl: 'https://github.com/Jagdish-sah/Nepse-Diary-WebApp',
     image: '/images/projects/9.svg',
     category: 'web',
     featured: false,
@@ -285,8 +283,6 @@ export const projects: Project[] = [
     title: 'HackNight_2026_By_Ices',
     description: 'Hackathon project built for HackNight 2026 by ICES.',
     techStack: ['TypeScript'],
-    githubAccount: 'Jagdish-sah',
-    githubUrl: 'https://github.com/Jagdish-sah/HackNight_2026_By_Ices',
     image: '/images/projects/17.svg',
     category: 'web',
     featured: false,

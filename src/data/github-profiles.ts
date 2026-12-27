@@ -175,36 +175,6 @@ export const githubProfiles: GitHubProfile[] = [
     ],
   },
   {
-    username: 'Jagdish-sah',
-    displayName: 'Jagdish-sah — The Academic Sanctum',
-    role: 'The Academic Sanctum',
-    focus: 'BCT / IOE WRC College Coursework & Engineering Labs',
-    badge: 'IOE Engineering',
-    bio: 'Dedicated to academic coursework, laboratory assignments and theoretical engineering implementations at IOE Western Regional Campus, Pokhara.',
-    url: 'https://github.com/Jagdish-sah',
-    avatarUrl: 'https://avatars.githubusercontent.com/u/311089177?v=4',
-    repos: [
-      {
-        name: 'Nepse-Diary-WebApp',
-        description: 'Enterprise NEPSE trading terminal — Next.js, React, TypeScript, Neon PostgreSQL, Prisma, FIFO WACC engine, live market sync and AI analyst.',
-        language: 'TypeScript',
-        url: 'https://github.com/Jagdish-sah/Nepse-Diary-WebApp',
-      },
-      {
-        name: 'HackNight_2026_By_Ices',
-        description: 'Hackathon project built for HackNight 2026 by ICES.',
-        language: 'TypeScript',
-        url: 'https://github.com/Jagdish-sah/HackNight_2026_By_Ices',
-      },
-      {
-        name: 'OOP',
-        description: 'Object-Oriented Programming study materials and coursework.',
-        language: 'HTML',
-        url: 'https://github.com/Jagdish-sah/OOP',
-      },
-    ],
-  },
-  {
     username: 'YourZara',
     displayName: 'YourZara — The AI Agent Horizon',
     role: 'The AI Agent Horizon',

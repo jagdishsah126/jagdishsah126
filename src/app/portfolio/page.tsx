@@ -19,7 +19,7 @@ export default function PortfolioPage() {
       <div className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">My Portfolio</h1>
         <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-          Flagship products, NEPSE data tools, web applications and experiments across five GitHub dimensions.
+          Flagship products, NEPSE data tools, web applications and experiments across four GitHub dimensions.
         </p>
       </div>
 

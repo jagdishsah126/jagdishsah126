@@ -119,7 +119,6 @@ const jsonLd = {
         SOCIAL_LINKS.githubMain,
         'https://github.com/DayaSah',
         'https://github.com/Jagdishsah',
-        'https://github.com/Jagdish-sah',
         'https://github.com/YourZara',
         SOCIAL_LINKS.linkedin,
         SOCIAL_LINKS.instagram,

@@ -81,9 +81,11 @@ export default function Highlights() {
                     <p className="text-xs font-medium text-blue-600 dark:text-blue-400 mt-0.5">{project.codename}</p>
                   )}
                 </div>
-                <span className="text-xs px-2 py-1 rounded bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 whitespace-nowrap">
-                  @{project.githubAccount}
-                </span>
+                {project.githubAccount && (
+                  <span className="text-xs px-2 py-1 rounded bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 whitespace-nowrap">
+                    @{project.githubAccount}
+                  </span>
+                )}
               </div>
               <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-4 flex-grow">
                 {project.description}
@@ -101,9 +103,11 @@ export default function Highlights() {
                     <ExternalLink className="w-4 h-4" /> Live / Data
                   </a>
                 )}
-                <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 inline-flex items-center gap-1.5">
-                  <BookOpen className="w-4 h-4" /> Source
-                </a>
+                {project.githubUrl && (
+                  <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 inline-flex items-center gap-1.5">
+                    <BookOpen className="w-4 h-4" /> Source
+                  </a>
+                )}
               </div>
             </article>
           ))}
@@ -114,14 +118,14 @@ export default function Highlights() {
       <section>
         <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
           <div>
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">The 5 GitHub dimensions</h2>
-            <p className="text-gray-600 dark:text-gray-400 mt-1">Work is intentionally separated by purpose across five focused accounts.</p>
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">The 4 GitHub dimensions</h2>
+            <p className="text-gray-600 dark:text-gray-400 mt-1">Work is intentionally separated by purpose across four focused accounts.</p>
           </div>
           <Link href="/github" className="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1">
             Explore accounts <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {githubProfiles.map((profile) => (
             <a
               key={profile.username}
