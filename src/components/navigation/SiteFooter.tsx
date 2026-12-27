@@ -52,7 +52,7 @@ export default function SiteFooter() {
                 Instagram
               </a>
               <a
-                href="https://www.facebook.com/kingdaya.happy"
+                href="https://www.facebook.com/jagdish.sah.king/"
                 rel="me noopener"
                 className="text-xs font-mono text-slate-400 hover:text-cyan-300 transition-colors"
               >

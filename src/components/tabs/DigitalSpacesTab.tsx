@@ -11,7 +11,7 @@ export default function DigitalSpacesTab() {
   const socialProfiles = [
     { name: "LinkedIn", url: "https://www.linkedin.com/in/jagdishsah/", handle: "in/jagdishsah" },
     { name: "Instagram", url: "https://www.instagram.com/jagdish___sah/", handle: "@jagdish___sah" },
-    { name: "Facebook", url: "https://www.facebook.com/kingdaya.happy", handle: "@kingdaya" },
+    { name: "Facebook", url: "https://www.facebook.com/jagdish.sah.king/", handle: "@jagdish.sah.king" },
   ];
 
   return (

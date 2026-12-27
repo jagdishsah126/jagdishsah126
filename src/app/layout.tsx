@@ -166,7 +166,7 @@ const jsonLd = {
         "https://github.com/YourZara",
         "https://www.linkedin.com/in/jagdishsah/",
         "https://www.instagram.com/jagdish___sah/",
-        "https://www.facebook.com/kingdaya.happy",
+        "https://www.facebook.com/jagdish.sah.king/",
         "https://url.jagdishsah.com.np/",
       ],
     },

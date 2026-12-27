@@ -239,14 +239,14 @@ export default function ContactTab() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             {/* Facebook */}
             <a
-              href="https://www.facebook.com/kingdaya.happy"
+              href="https://www.facebook.com/jagdish.sah.king/"
               target="_blank"
               rel="noopener noreferrer"
               className="cosmic-glass p-3 text-center hover:border-blue-400/50 hover:bg-blue-500/10 transition-all group flex flex-col items-center justify-center gap-1"
             >
               <span className="text-sm font-bold text-blue-400">Facebook</span>
               <span className="text-[10px] font-mono text-slate-400 group-hover:text-slate-200 flex items-center justify-center gap-1 break-all">
-                <span>@kingdaya</span>
+                <span>@jagdish.sah.king</span>
                 <ExternalLink className="w-2.5 h-2.5 shrink-0" />
               </span>
             </a>
