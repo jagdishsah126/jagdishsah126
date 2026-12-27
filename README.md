@@ -45,7 +45,7 @@ npm start           # serve the production build on :3000
 | Hero | Name, role, portrait, capability cards, headline stats |
 | About | Origin story, motto, principles, father tribute, AI philosophy, living status, education and credentials, languages |
 | Systems | Flagship pipeline with a four-layer anatomy explorer, plus two product cards |
-| Matrix | All eight projects, filterable by category with counts, highlights and source/live links |
+| Matrix | All sixteen projects, filterable by category with counts, highlights and source/live links |
 | NEPSE | Market methodology — trading horizon, four principles and the V2 engine vision |
 | Spaces | The four GitHub dimensions and social links, styled uniformly |
 | Contact | Email with copy-to-clipboard, mailto, social links and coordinates |
@@ -80,7 +80,7 @@ public/
 
 Almost everything visible is data, not markup. `src/data/portfolio.ts` holds the
 profile block, social links, stats, principles, now status, credentials,
-education, NEPSE methodology, all eight projects, the four GitHub spaces and the
+education, NEPSE methodology, all sixteen projects, the four GitHub spaces and the
 filter groups. Add a project by appending to `PROJECTS`; it appears in the Matrix
 grid and, if it carries a category already in `FILTERS`, under that filter too.
 

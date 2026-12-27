@@ -73,7 +73,7 @@ export default function Flagships() {
         </h2>
         <p className="section-desc">
           Three systems in production use: one autonomous data pipeline, one offline
-          product, one native utility. All eight planets live in the matrix below.
+          product, one native utility. All sixteen systems live in the matrix below.
         </p>
       </Reveal>
 

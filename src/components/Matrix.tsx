@@ -24,11 +24,11 @@ export default function Matrix() {
       <Reveal className="section-head" delay={40}>
         <span className="section-kicker">Engineering Index</span>
         <h2 className="section-title">
-          Eight systems, <span className="metal">one orbit.</span>
+          Sixteen systems, <span className="metal">one orbit.</span>
         </h2>
         <p className="section-desc">
-          Data pipelines, offline apps, native tools, and experiments — each named after
-          a planet in the order it was built.
+          Data pipelines, offline apps, native tools, and experiments — each built to
+          solve a real problem and mapped to its own place in the system.
         </p>
       </Reveal>
 
