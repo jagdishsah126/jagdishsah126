@@ -37,7 +37,7 @@ export const PROFILE = {
   github: "https://github.com/jagdishsah126",
   linkedin: "https://www.linkedin.com/in/jagdishsah/",
   instagram: "https://www.instagram.com/jagdish___sah/",
-  facebook: "https://www.facebook.com/kingdaya.happy",
+  facebook: "https://www.facebook.com/jagdish.sah.king/",
   whatsapp: "https://wa.me/9779702406668",
   avatar: "/media/avatar-256.webp",
   portrait: "/media/hero-portrait.webp",

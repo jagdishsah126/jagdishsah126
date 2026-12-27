@@ -72,7 +72,7 @@ const personSchema = {
     "https://github.com/jagdishsah126",
     "https://www.linkedin.com/in/jagdishsah/",
     "https://www.instagram.com/jagdish___sah/",
-    "https://www.facebook.com/kingdaya.happy",
+    "https://www.facebook.com/jagdish.sah.king/",
     "https://url.jagdishsah.com.np/",
     "https://jagdishsah.com.np",
   ],
