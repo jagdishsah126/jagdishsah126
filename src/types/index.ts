@@ -7,26 +7,75 @@ export type TabType =
   | "cv" 
   | "contact";
 
-export interface ProjectPlanet {
+export type ProjectCategory =
+  | "data"
+  | "web"
+  | "system"
+  | "extension"
+  | "academic"
+  | "creative";
+
+export type ProjectStatus = "Active" | "Completed" | "Experiment" | "Archived";
+
+export interface ProjectBase {
   id: string;
   name: string;
   codename: string;
-  solarIndex: number; // 1 to 8 matching Solar System
   planetType: string;
-  orbitRadius: number; // orbital distance in px
-  orbitSpeed: number; // orbital velocity factor
-  size: number; // planet radius in px
-  color: string; // primary color
-  glowColor: string; // box shadow glow
-  category: "data" | "web" | "system" | "extension" | "academic" | "creative";
+  category: ProjectCategory;
   tagline: string;
   description: string;
   highlights: string[];
   techStack: string[];
   githubUrl?: string;
   liveUrl?: string;
-  status: "Active" | "Completed" | "Experiment" | "Archived";
+  status: ProjectStatus;
   isFlagship?: boolean;
+}
+
+export interface ProjectPlanet extends ProjectBase {
+  solarIndex: number; // 1+ matching the solar-system ordering
+  orbitRadius: number; // orbital distance in px
+  orbitSpeed: number; // orbital velocity factor
+  size: number; // planet radius in px
+  color: string; // primary color
+  glowColor: string; // box shadow glow
+}
+
+export interface ProjectMoon extends ProjectBase {
+  parentPlanetId: string; // id of the planet this moon orbits
+  orbitRadius: number; // orbital distance from parent in world units
+  orbitSpeed: number; // orbital velocity factor
+  orbitInclination: number; // tilt of the local lunar orbit
+  size: number; // moon radius in px
+  color: string;
+  glowColor: string;
+}
+
+export interface ProjectComet extends ProjectBase {
+  cometName: string;
+  orbitRadius: number; // semi-major axis of the comet orbit in px
+  orbitSpeed: number; // orbital velocity factor
+  orbitEccentricity: number; // high-eccentricity Halley-type orbit
+  orbitInclination: number;
+  orbitNode: number;
+  size: number;
+  color: string;
+  glowColor: string;
+}
+
+export type ProjectBody = ProjectPlanet | ProjectMoon | ProjectComet;
+
+export function isProjectPlanet(body: ProjectBody): body is ProjectPlanet {
+  return "solarIndex" in body;
+}
+
+export function isProjectMoon(body: ProjectBody): body is ProjectMoon {
+  return "parentPlanetId" in body;
+}
+
+export function isProjectComet(body: ProjectBody): body is ProjectComet {
+  return "cometName" in body;
 }
 
 export interface JourneyMilestone {

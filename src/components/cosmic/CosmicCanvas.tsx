@@ -96,6 +96,19 @@ interface ProjectedBody {
   alpha: number;
 }
 
+const SYSTEM_OUTER_RADIUS = Math.max(
+  450,
+  ...PORTFOLIO_DATA.planets.map((planet) => planet.orbitRadius),
+  ...PORTFOLIO_DATA.comets.map((comet) => comet.orbitRadius)
+);
+
+function getBaseScale(width: number, height: number, isFullscreen: boolean): number {
+  const baseMaxRadius = SYSTEM_OUTER_RADIUS + 30;
+  const availableRadius = Math.min(width, height) / 2 - 24;
+  const maxScaleLimit = isFullscreen ? 1.25 : 1.05;
+  return Math.max(0.25, Math.min(maxScaleLimit, availableRadius / baseMaxRadius));
+}
+
 export default function CosmicCanvas({
   onSelectProject,
   isAlwaysFullscreen = false,
@@ -148,24 +161,38 @@ export default function CosmicCanvas({
   const cometsRef = useRef<CosmicComet[]>([]);
   const heartsRef = useRef<CosmicHeart[]>([]);
 
-  // Initial angles of 8 planets spaced around the ellipse
+  // Initial angles of all planets spaced around the ellipse
   const anglesRef = useRef<number[]>(
-    PORTFOLIO_DATA.planets.map((_, i) => (i * (Math.PI * 2)) / 8)
+    PORTFOLIO_DATA.planets.map((_, i) => (i * (Math.PI * 2)) / PORTFOLIO_DATA.planets.length)
   );
 
-  // Distinct 3D Keplerian Elliptical Orbital Parameters for all 8 Planets
+  // Distinct 3D Keplerian Elliptical Orbital Parameters for the planets
   const keplerParamsRef = useRef<
     { eccentricity: number; inclination: number; node: number }[]
   >([
     { eccentricity: 0.24, inclination: 0.24, node: 0.5 },  // Mercury / Floorsheet Archive
     { eccentricity: 0.15, inclination: -0.18, node: 1.3 }, // Venus / Canteen
-    { eccentricity: 0.17, inclination: 0.08, node: 2.2 },  // Earth / MD Reader
+    { eccentricity: 0.17, inclination: 0.08, node: 2.2 },  // Earth / Project-Zara
     { eccentricity: 0.27, inclination: -0.28, node: 3.1 }, // Mars / Insta Analyzer
     { eccentricity: 0.18, inclination: 0.32, node: 4.0 },  // Jupiter / Nepse Data
     { eccentricity: 0.22, inclination: -0.25, node: 4.8 }, // Saturn / Nepse Diary
     { eccentricity: 0.21, inclination: 0.35, node: 5.6 },  // Uranus / Mobile Store
     { eccentricity: 0.25, inclination: -0.32, node: 0.2 }, // Neptune / Ask Her
+    { eccentricity: 0.23, inclination: 0.29, node: 0.9 },  // Planet IX / Linux Data Monitor
+    { eccentricity: 0.19, inclination: -0.3, node: 3.8 },  // Planet X / Vedetta
+    { eccentricity: 0.24, inclination: 0.22, node: 5.2 },  // Planet XI / NEPSE SMC Dashboard
   ]);
+
+  const getPlanetKeplerParams = useCallback((index: number) => {
+    const explicit = keplerParamsRef.current[index];
+    if (explicit) return explicit;
+    const seed = index + 1;
+    return {
+      eccentricity: 0.19 + (seed % 3) * 0.015,
+      inclination: (seed % 2 === 0 ? 1 : -1) * (0.2 + (seed % 4) * 0.03),
+      node: (seed * 1.17) % (Math.PI * 2),
+    };
+  }, []);
 
   // Compute 3D coordinate on an inclined Keplerian ellipse (Sun at one focus)
   const getKeplerPoint = useCallback(
@@ -395,7 +422,9 @@ export default function CosmicCanvas({
     targetRotXRef.current = 0.95;
     targetRotYRef.current = 0.25;
     targetZoomRef.current = 1.0;
-    anglesRef.current = PORTFOLIO_DATA.planets.map((_, i) => (i * (Math.PI * 2)) / 8);
+    anglesRef.current = PORTFOLIO_DATA.planets.map(
+      (_, i) => (i * (Math.PI * 2)) / PORTFOLIO_DATA.planets.length
+    );
     hoveredRef.current = null;
     pinnedPlanetRef.current = null;
     setHoveredPlanet(null);
@@ -530,11 +559,8 @@ export default function CosmicCanvas({
 
       ctx.clearRect(0, 0, width, height);
 
-      // Base responsive scale factor (allows expansion in fullscreen for immersive view)
-      const baseMaxRadius = 450;
-      const availableRadius = Math.min(width, height) / 2 - 30;
-      const maxScaleLimit = isFullscreenRef.current ? 1.25 : 1.05;
-      const baseScale = Math.max(0.48, Math.min(maxScaleLimit, availableRadius / baseMaxRadius));
+      // Base responsive scale factor derived from the outermost orbit
+      const baseScale = getBaseScale(width, height, isFullscreenRef.current);
 
       // ----------------------------------------------------------------------
       // PASS A: 3D Volumetric Background Stars (Twinkling & 3D Drag Rotation)
@@ -794,13 +820,13 @@ export default function CosmicCanvas({
       }
 
       // ----------------------------------------------------------------------
-      // PASS G: 3D Inclined Keplerian Elliptical Orbit Trails (8 Planets)
+      // PASS G: 3D Inclined Keplerian Elliptical Orbit Trails
       // ----------------------------------------------------------------------
       PORTFOLIO_DATA.planets.forEach((planet, index) => {
         const isHovered =
           hoveredRef.current === planet.id || pinnedPlanetRef.current?.id === planet.id;
         const radius = planet.orbitRadius;
-        const kParams = keplerParamsRef.current[index];
+        const kParams = getPlanetKeplerParams(index);
         const segments = 64;
 
         ctx.beginPath();
@@ -855,7 +881,7 @@ export default function CosmicCanvas({
 
         const angle = anglesRef.current[index];
         const radius = planet.orbitRadius;
-        const kParams = keplerParamsRef.current[index];
+        const kParams = getPlanetKeplerParams(index);
         const pt = getKeplerPoint(radius, angle, kParams);
 
         const proj = project3D(pt.x, pt.y, pt.z, cx, cy, baseScale);
@@ -988,7 +1014,7 @@ export default function CosmicCanvas({
       window.removeEventListener("resize", handleResize);
       cancelAnimationFrame(animId);
     };
-  }, [project3D, getKeplerPoint]);
+  }, [project3D, getKeplerPoint, getPlanetKeplerParams]);
 
   // Mouse wheel Zoom event listener (with passive: false to prevent outer page scroll)
   useEffect(() => {
@@ -1074,17 +1100,14 @@ export default function CosmicCanvas({
     const height = rect.height;
     const cx = width / 2;
     const cy = height / 2;
-    const baseMaxRadius = 450;
-    const availableRadius = Math.min(width, height) / 2 - 30;
-    const maxScaleLimit = isFullscreenRef.current ? 1.25 : 1.05;
-    const baseScale = Math.max(0.48, Math.min(maxScaleLimit, availableRadius / baseMaxRadius));
+    const baseScale = getBaseScale(width, height, isFullscreenRef.current);
 
     let hit: ProjectPlanet | null = null;
 
     PORTFOLIO_DATA.planets.forEach((planet, index) => {
       const angle = anglesRef.current[index];
       const radius = planet.orbitRadius;
-      const kParams = keplerParamsRef.current[index];
+      const kParams = getPlanetKeplerParams(index);
       const pt = getKeplerPoint(radius, angle, kParams);
       const proj = project3D(pt.x, pt.y, pt.z, cx, cy, baseScale);
       if (!proj) return;
