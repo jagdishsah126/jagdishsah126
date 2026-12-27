@@ -32,7 +32,7 @@ export default function CvTab() {
   const flagshipProjects = planets.filter((p) => p.isFlagship);
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-4 py-8">
+    <div className="cv-page-content w-full max-w-4xl mx-auto px-4 py-8">
       {/* CV Actions Bar (No Print) */}
       <div className="no-print flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-space-card/80 border border-white/10 backdrop-blur-md mb-8">
         <div>
@@ -43,10 +43,12 @@ export default function CvTab() {
         <div className="flex items-center gap-2">
           {/* Toggle Screen Paper Mode */}
           <button
+            type="button"
             onClick={() => {
               playClickSound();
               setPaperMode(!paperMode);
             }}
+            aria-pressed={paperMode}
             className="py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-slate-300 transition-all flex items-center gap-1.5"
             title="Toggle Paper Preview"
           >
@@ -56,6 +58,7 @@ export default function CvTab() {
 
           {/* Print / Save PDF Button */}
           <button
+            type="button"
             onClick={handlePrint}
             className="py-2 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white text-xs font-mono font-bold shadow-[0_4px_16px_rgba(56,189,248,0.35)] transition-all flex items-center gap-2"
           >
@@ -69,7 +72,7 @@ export default function CvTab() {
       <div
         className={`cv-printable-area transition-colors duration-200 rounded-3xl p-6 md:p-10 border ${
           paperMode
-            ? "bg-white text-slate-900 border-slate-300 shadow-2xl"
+            ? "cv-paper bg-white text-slate-900 border-slate-300 shadow-2xl"
             : "cosmic-glass text-slate-100 border-white/15 shadow-2xl"
         }`}
       >
@@ -104,7 +107,7 @@ export default function CvTab() {
               <a
                 href={`https://${personal.domain}`}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="flex items-center gap-1.5 hover:underline"
               >
                 <Globe className="w-3.5 h-3.5 shrink-0" />
@@ -113,7 +116,7 @@ export default function CvTab() {
               <a
                 href={personal.githubMain}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="flex items-center gap-1.5 hover:underline"
               >
                 <Github className="w-3.5 h-3.5 shrink-0" />
@@ -167,12 +170,20 @@ export default function CvTab() {
                     {edu.institution} • {edu.location}
                   </span>
                   {edu.score && (
-                    <span className="font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                    <span
+                      className={`font-bold px-2 py-0.5 rounded border ${
+                        paperMode
+                          ? "bg-emerald-50 text-emerald-700 border-emerald-600/40"
+                          : "bg-emerald-500/20 text-emerald-400 border-emerald-500/30"
+                      }`}
+                    >
                       Score: {edu.score}
                     </span>
                   )}
                   {edu.status && (
-                    <span className="font-semibold text-cyan-400">{edu.status}</span>
+                    <span className={paperMode ? "text-cyan-700" : "text-cyan-400"}>
+                      {edu.status}
+                    </span>
                   )}
                 </div>
 
@@ -237,12 +248,22 @@ export default function CvTab() {
                   </div>
                   <div className="flex items-center gap-2 text-xs font-mono opacity-80">
                     {p.liveUrl && (
-                      <a href={p.liveUrl} target="_blank" rel="noreferrer" className="hover:underline">
+                      <a
+                        href={p.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={paperMode ? "text-blue-700 hover:underline" : "hover:underline"}
+                      >
                         Live Demo
                       </a>
                     )}
                     {p.githubUrl && (
-                      <a href={p.githubUrl} target="_blank" rel="noreferrer" className="hover:underline">
+                      <a
+                        href={p.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={paperMode ? "text-blue-700 hover:underline" : "hover:underline"}
+                      >
                         GitHub
                       </a>
                     )}
@@ -267,7 +288,11 @@ export default function CvTab() {
                 <ul className="space-y-1 text-xs opacity-80">
                   {p.highlights.map((h, i) => (
                     <li key={i} className="flex items-start gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-0.5 text-emerald-400" />
+                      <CheckCircle2
+                        className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${
+                          paperMode ? "text-emerald-700" : "text-emerald-400"
+                        }`}
+                      />
                       <span>{h}</span>
                     </li>
                   ))}

@@ -1,11 +1,11 @@
 import React from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import ProjectsView from "../../components/views/ProjectsView";
 import JsonLd from "../../components/seo/JsonLd";
+import PageTopBar from "../../components/navigation/PageTopBar";
 import { breadcrumb, ogImage, projectItemList } from "../../utils/schema";
 import { PORTFOLIO_DATA } from "../../data/portfolioData";
-import { ArrowLeft, Sparkles, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Projects — Jagdish Sah | 8 Engineering Systems",
@@ -27,25 +27,14 @@ export default function ProjectsPage() {
       <JsonLd data={breadcrumb([{ name: "Hub", path: "/" }, { name: "Projects", path: "/projects/" }])} />
       <JsonLd data={projectItemList(PORTFOLIO_DATA.planets)} />
 
-      <div className="w-full max-w-4xl px-4 mb-4 flex items-center justify-between">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-cyan-300 transition-all group shadow-sm"
-        >
-          <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
-          <span>Return to Jagdish Universe Hub</span>
-        </Link>
-
-        <span className="text-[11px] font-mono text-slate-400 flex items-center gap-1.5">
-          <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-          <span>jagdishsah.com.np/projects</span>
-        </span>
-      </div>
+      <PageTopBar path="jagdishsah.com.np/projects" accentClass="text-cyan-400" />
 
       <div className="w-full max-w-4xl px-4 mb-4">
         <a
           href="https://url.jagdishsah.com.np/"
-          className="group flex items-center justify-between gap-3 rounded-2xl bg-space-card/70 backdrop-blur-md border border-white/10 px-5 py-3 transition-colors hover:bg-space-card-hover"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-space-card/70 backdrop-blur-md border border-white/10 px-5 py-3 transition-colors hover:bg-space-card-hover"
         >
           <span className="text-xs text-slate-300">
             <span className="font-mono text-[10px] uppercase tracking-widest text-slate-400 block mb-0.5">

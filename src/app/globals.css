@@ -33,6 +33,9 @@ html {
   scroll-behavior: smooth;
   background-color: var(--bg-space);
   color: #f1f5f9;
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -41,9 +44,19 @@ body {
   font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
   min-height: 100vh;
   overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* Keep keyboard focus clearly visible on the dark canvas everywhere. */
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid rgba(56, 189, 248, 0.9) !important;
+  outline-offset: 2px;
 }
 
 /* Custom Scrollbar */
+html {
+  scrollbar-color: rgba(56, 189, 248, 0.3) #03050c;
+}
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -62,48 +75,134 @@ body {
   background: rgba(56, 189, 248, 0.55);
 }
 
-/* Cosmic Glass Utilities */
-.cosmic-glass {
-  background: var(--bg-surface);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-subtle);
-  border-radius: 18px;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+/* Cosmic Glass & Gradient Utilities
+   Kept in the components layer so Tailwind utility classes (borders,
+   shadows, radii) on the same element can still override them. */
+@layer components {
+  .cosmic-glass {
+    background: var(--bg-surface);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+    transition:
+      border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .cosmic-glass:hover {
+    border-color: rgba(56, 189, 248, 0.4);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(56, 189, 248, 0.15);
+  }
+
+  .cosmic-gradient-text {
+    background: linear-gradient(135deg, #ffffff 30%, #c7d2fe 70%, var(--accent-cyan) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .aurora-gradient-text {
+    background: linear-gradient(135deg, #ffffff 20%, #6ee7b7 60%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .fire-gradient-text {
+    background: linear-gradient(135deg, #ffffff 20%, #fde047 60%, #f97316 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
 }
 
-.cosmic-glass:hover {
-  border-color: rgba(56, 189, 248, 0.4);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(56, 189, 248, 0.15);
+/* Tiny, dependency-free entrance animation used by floating HUD cards. */
+@keyframes ui-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
-.cosmic-gradient-text {
-  background: linear-gradient(135deg, #ffffff 30%, #c7d2fe 70%, var(--accent-cyan) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.animate-in {
+  animation: ui-enter 200ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
-.aurora-gradient-text {
-  background: linear-gradient(135deg, #ffffff 20%, #6ee7b7 60%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+html {
+  scroll-padding-bottom: 6rem;
 }
 
-.fire-gradient-text {
-  background: linear-gradient(135deg, #ffffff 20%, #fde047 60%, #f97316 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Slightly stronger secondary text on the white paper preview. */
+.cv-paper .opacity-60 {
+  opacity: 0.72;
+}
+
+.cv-paper .opacity-50 {
+  opacity: 0.65;
+}
+
+/* Avoid a subtle horizontal jitter when the vertical scrollbar locks. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .starfield-canvas,
+  .hyperspace-warp {
+    display: none !important;
+  }
 }
 
 /* PRINT STYLES FOR CV */
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
 @media print {
+  html,
   body {
     background: #ffffff !important;
     color: #111827 !important;
     padding: 0 !important;
     margin: 0 !important;
+  }
+
+  body {
     font-size: 11pt !important;
     line-height: 1.4 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .site-shell {
+    padding-bottom: 0 !important;
+    min-height: 0 !important;
+    display: block !important;
+  }
+
+  .cv-page,
+  .cv-page-content {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   .no-print,
@@ -119,11 +218,12 @@ body {
   .cv-printable-area {
     max-width: 100% !important;
     margin: 0 !important;
-    padding: 15mm !important;
+    padding: 0 !important;
     background: #ffffff !important;
     color: #111827 !important;
     box-shadow: none !important;
     border: none !important;
+    border-radius: 0 !important;
   }
 
   .cv-printable-area * {
@@ -131,23 +231,40 @@ body {
     border-color: #e5e7eb !important;
     box-shadow: none !important;
     background-color: transparent !important;
+    text-shadow: none !important;
   }
 
-  .cv-card {
+  .cv-printable-area .cv-card {
     background: #ffffff !important;
     border: 1px solid #d1d5db !important;
     box-shadow: none !important;
+    break-inside: avoid;
     page-break-inside: avoid;
   }
 
-  .cv-badge {
+  .cv-printable-area .cv-badge {
     border: 1px solid #9ca3af !important;
     color: #374151 !important;
     background: #f3f4f6 !important;
   }
 
-  a {
+  .cv-printable-area a {
     text-decoration: underline !important;
     color: #1d4ed8 !important;
+  }
+
+  .cv-printable-area .cv-accent-cyan {
+    color: #0e7490 !important;
+  }
+
+  .cv-printable-area .cv-accent-emerald {
+    color: #047857 !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
   }
 }

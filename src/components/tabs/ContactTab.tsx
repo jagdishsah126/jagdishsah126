@@ -1,17 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { PORTFOLIO_DATA } from "../../data/portfolioData";
 import { playClickSound } from "../../utils/audio";
 import {
   Mail,
   Phone,
   MapPin,
-  Github,
   Send,
   Copy,
   Check,
-  Globe,
   Sparkles,
   ExternalLink,
   MessageSquare,
@@ -23,15 +21,59 @@ export default function ContactTab() {
   const [senderName, setSenderName] = useState("");
   const [senderEmail, setSenderEmail] = useState("");
   const [message, setMessage] = useState("");
+  const copyTimerRef = useRef<number | null>(null);
 
-  const handleCopy = (text: string, field: string) => {
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleCopy = async (text: string, field: string) => {
     playClickSound();
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(text);
-      setCopiedField(field);
-      setTimeout(() => setCopiedField(null), 2000);
+    let copied = false;
+
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      }
+    } catch {
+      // Fall through to the legacy copy path below.
     }
+
+    if (!copied) {
+      try {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        copied = document.execCommand("copy");
+        document.body.removeChild(textarea);
+      } catch {
+        copied = false;
+      }
+    }
+
+    if (!copied) return;
+
+    setCopiedField(field);
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopiedField(null);
+      copyTimerRef.current = null;
+    }, 2000);
   };
+
+  const copyLabel = (field: string, label: string) =>
+    copiedField === field ? `${label} copied` : `Copy ${label}`;
 
   const handleSend = (e: React.FormEvent) => {
     e.preventDefault();
@@ -68,17 +110,17 @@ export default function ContactTab() {
 
           {/* Email */}
           <div className="cosmic-glass p-3.5 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 shrink-0">
                 <Mail className="w-4 h-4" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <span className="text-[10px] font-mono text-slate-400 block uppercase">
                   Email Address
                 </span>
                 <a
                   href={`mailto:${personal.email}`}
-                  className="text-xs md:text-sm font-mono text-slate-200 hover:text-cyan-300 hover:underline"
+                  className="text-xs md:text-sm font-mono text-slate-200 hover:text-cyan-300 hover:underline break-all"
                 >
                   {personal.email}
                 </a>
@@ -86,8 +128,10 @@ export default function ContactTab() {
             </div>
 
             <button
+              type="button"
               onClick={() => handleCopy(personal.email, "email")}
-              className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-all"
+              aria-label={copyLabel("email", "email address")}
+              className="shrink-0 p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-all"
               title="Copy Email"
             >
               {copiedField === "email" ? (
@@ -100,11 +144,11 @@ export default function ContactTab() {
 
           {/* Phone & WhatsApp */}
           <div className="cosmic-glass p-3.5 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-violet-500/10 text-violet-300 border border-violet-500/20">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="p-2 rounded-xl bg-violet-500/10 text-violet-300 border border-violet-500/20 shrink-0">
                 <Phone className="w-4 h-4" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <span className="text-[10px] font-mono text-slate-400 block uppercase">
                   Phone / WhatsApp
                 </span>
@@ -118,8 +162,10 @@ export default function ContactTab() {
             </div>
 
             <button
+              type="button"
               onClick={() => handleCopy(personal.phone, "phone")}
-              className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-all"
+              aria-label={copyLabel("phone", "phone number")}
+              className="shrink-0 p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-all"
               title="Copy Phone"
             >
               {copiedField === "phone" ? (
@@ -132,11 +178,11 @@ export default function ContactTab() {
 
           {/* Viber */}
           <div className="cosmic-glass p-3.5 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-purple-500/10 text-purple-300 border border-purple-500/20">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="p-2 rounded-xl bg-purple-500/10 text-purple-300 border border-purple-500/20 shrink-0">
                 <MessageSquare className="w-4 h-4" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <span className="text-[10px] font-mono text-slate-400 block uppercase">
                   Viber
                 </span>
@@ -150,8 +196,10 @@ export default function ContactTab() {
             </div>
 
             <button
+              type="button"
               onClick={() => handleCopy("+977 9702406668", "viber")}
-              className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-all"
+              aria-label={copyLabel("viber", "Viber number")}
+              className="shrink-0 p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-all"
               title="Copy Viber Number"
             >
               {copiedField === "viber" ? (
@@ -164,11 +212,11 @@ export default function ContactTab() {
 
           {/* Current Coordinates */}
           <div className="cosmic-glass p-3.5 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 shrink-0">
                 <MapPin className="w-4 h-4" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <span className="text-[10px] font-mono text-slate-400 block uppercase">
                   Current Coordinates
                 </span>
@@ -179,23 +227,27 @@ export default function ContactTab() {
             </div>
           </div>
 
+          <p className="sr-only" role="status" aria-live="polite">
+            {copiedField ? `${copiedField} copied to clipboard.` : ""}
+          </p>
+
           {/* Social Profiles Grid */}
           <h2 className="text-xs font-mono uppercase tracking-wider text-slate-400 pt-2 mb-1">
             Social & Developer Networks
           </h2>
 
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             {/* Facebook */}
             <a
               href="https://www.facebook.com/kingdaya.happy"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="cosmic-glass p-3 text-center hover:border-blue-400/50 hover:bg-blue-500/10 transition-all group flex flex-col items-center justify-center gap-1"
             >
               <span className="text-sm font-bold text-blue-400">Facebook</span>
-              <span className="text-[10px] font-mono text-slate-400 group-hover:text-slate-200 flex items-center gap-1">
+              <span className="text-[10px] font-mono text-slate-400 group-hover:text-slate-200 flex items-center justify-center gap-1 break-all">
                 <span>@kingdaya</span>
-                <ExternalLink className="w-2.5 h-2.5" />
+                <ExternalLink className="w-2.5 h-2.5 shrink-0" />
               </span>
             </a>
 
@@ -203,13 +255,13 @@ export default function ContactTab() {
             <a
               href="https://www.instagram.com/jagdish___sah/"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="cosmic-glass p-3 text-center hover:border-pink-400/50 hover:bg-pink-500/10 transition-all group flex flex-col items-center justify-center gap-1"
             >
               <span className="text-sm font-bold text-pink-400">Instagram</span>
-              <span className="text-[10px] font-mono text-slate-400 group-hover:text-slate-200 flex items-center gap-1">
+              <span className="text-[10px] font-mono text-slate-400 group-hover:text-slate-200 flex items-center justify-center gap-1 break-all">
                 <span>@jagdish___sah</span>
-                <ExternalLink className="w-2.5 h-2.5" />
+                <ExternalLink className="w-2.5 h-2.5 shrink-0" />
               </span>
             </a>
 
@@ -217,13 +269,13 @@ export default function ContactTab() {
             <a
               href="https://github.com/jagdishsah126"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="cosmic-glass p-3 text-center hover:border-amber-400/50 hover:bg-amber-500/10 transition-all group flex flex-col items-center justify-center gap-1"
             >
               <span className="text-sm font-bold text-amber-300">GitHub</span>
-              <span className="text-[10px] font-mono text-slate-400 group-hover:text-slate-200 flex items-center gap-1">
+              <span className="text-[10px] font-mono text-slate-400 group-hover:text-slate-200 flex items-center justify-center gap-1 break-all">
                 <span>@jagdishsah126</span>
-                <ExternalLink className="w-2.5 h-2.5" />
+                <ExternalLink className="w-2.5 h-2.5 shrink-0" />
               </span>
             </a>
           </div>
@@ -248,12 +300,14 @@ export default function ContactTab() {
               </label>
               <input
                 id="contact-name"
+                name="name"
                 type="text"
+                autoComplete="name"
                 required
                 value={senderName}
                 onChange={(e) => setSenderName(e.target.value)}
                 placeholder="e.g. Alex Mercer"
-                className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400/50"
+                className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
               />
             </div>
 
@@ -266,12 +320,15 @@ export default function ContactTab() {
               </label>
               <input
                 id="contact-email"
+                name="email"
                 type="email"
+                autoComplete="email"
+                inputMode="email"
                 required
                 value={senderEmail}
                 onChange={(e) => setSenderEmail(e.target.value)}
                 placeholder="name@domain.com"
-                className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400/50"
+                className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
               />
             </div>
 
@@ -284,12 +341,13 @@ export default function ContactTab() {
               </label>
               <textarea
                 id="contact-message"
+                name="message"
                 required
                 rows={4}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Write your project inquiry, trading question, or note here..."
-                className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400/50 resize-none"
+                className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20 resize-y min-h-[7rem]"
               />
             </div>
 

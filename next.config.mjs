@@ -1,11 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  // `output: "export"` was removed so middleware can run: it decides between
-  // the desktop and legacy site on the first visit and shields crawlers from
-  // the rotation redirects. That also unblocked `next/image` optimisation,
-  // which is why `unoptimized` is gone: images now get responsive srcset and
-  // AVIF/WebP instead of the raw file at full size.
+  // Runtime security headers below require a server (so this is not a static
+  // `output: "export"` build). `next/image` optimisation is enabled as well,
+  // giving images responsive srcset and AVIF/WebP instead of raw full-size files.
   trailingSlash: true,
   async headers() {
     return [

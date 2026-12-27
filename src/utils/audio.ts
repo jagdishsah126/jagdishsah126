@@ -6,22 +6,30 @@ let soundEnabled = true;
 function getAudioContext(): AudioContext | null {
   if (typeof window === "undefined") return null;
   if (!audioCtx) {
-    const AudioContextClass = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    const AudioContextClass =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     if (AudioContextClass) {
       audioCtx = new AudioContextClass();
     }
   }
   if (audioCtx && audioCtx.state === "suspended") {
-    audioCtx.resume();
+    void audioCtx.resume().catch(() => {
+      // Autoplay policies can reject resume() before the first user gesture.
+    });
   }
   return audioCtx;
 }
 
 export function isAudioEnabled(): boolean {
   if (typeof window !== "undefined") {
-    const saved = localStorage.getItem("zara_sound_enabled");
-    if (saved !== null) {
-      soundEnabled = saved === "true";
+    try {
+      const saved = localStorage.getItem("zara_sound_enabled");
+      if (saved !== null) {
+        soundEnabled = saved === "true";
+      }
+    } catch {
+      // Storage can be unavailable in privacy modes; keep the in-memory value.
     }
   }
   return soundEnabled;
@@ -30,7 +38,11 @@ export function isAudioEnabled(): boolean {
 export function setAudioEnabled(enabled: boolean): void {
   soundEnabled = enabled;
   if (typeof window !== "undefined") {
-    localStorage.setItem("zara_sound_enabled", String(enabled));
+    try {
+      localStorage.setItem("zara_sound_enabled", String(enabled));
+    } catch {
+      // Ignore storage quota / privacy mode errors.
+    }
   }
 }
 

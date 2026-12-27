@@ -3,9 +3,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "../../../components/seo/JsonLd";
+import PageTopBar from "../../../components/navigation/PageTopBar";
 import { breadcrumb, ogImage } from "../../../utils/schema";
 import { TOPICS, getTopic } from "../../../data/topics";
-import { ArrowLeft, ArrowRight, Sparkles, ExternalLink } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
 
 /** Every topic page is prerendered; an unknown slug is a 404, not a runtime render. */
 export const dynamicParams = false;
@@ -66,20 +67,13 @@ export default async function TopicPage({
         ])}
       />
 
-      <div className="w-full max-w-3xl px-4 mb-4 flex items-center justify-between">
-        <Link
-          href="/topics/"
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-cyan-300 transition-all group shadow-sm"
-        >
-          <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
-          <span>All topics</span>
-        </Link>
-
-        <span className="text-[11px] font-mono text-slate-400 flex items-center gap-1.5">
-          <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-          <span>jagdishsah.com.np/topics/{topic.slug}</span>
-        </span>
-      </div>
+      <PageTopBar
+        backHref="/topics/"
+        backLabel="All topics"
+        path={`jagdishsah.com.np/topics/${topic.slug}`}
+        accentClass="text-cyan-400"
+        maxWidthClass="max-w-3xl"
+      />
 
       <article className="w-full max-w-3xl px-4">
         <h1 className={`text-3xl sm:text-4xl font-extrabold mb-2 tracking-tight ${accent}`}>
@@ -87,27 +81,29 @@ export default async function TopicPage({
         </h1>
         <p className="text-sm text-slate-400 font-mono mb-6">{topic.tagline}</p>
 
-        <div className="space-y-4 text-sm text-slate-200 leading-relaxed">
-          {topic.intro.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+        <div className="rounded-3xl border border-white/10 bg-space-card/50 backdrop-blur-md p-5 sm:p-7 mb-8">
+          <div className="space-y-4 text-sm md:text-[15px] text-slate-200 leading-relaxed">
+            {topic.intro.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
         </div>
 
-        <section className="mt-8 rounded-2xl bg-space-card/70 backdrop-blur-md border border-white/10 p-5">
+        <section className="rounded-2xl bg-space-card/70 backdrop-blur-md border border-white/10 p-5">
           <h2 className="text-[11px] font-mono uppercase tracking-widest text-slate-400 mb-3">
             Start here
           </h2>
-          <ul className="space-y-2">
+          <ul className="space-y-2.5">
             {topic.links.map((link) =>
               link.external ? (
                 <li key={link.href}>
                   <a
                     href={link.href}
                     target="_blank"
-                    rel="noopener"
-                    className="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-cyan-300 transition-colors"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-start gap-1.5 text-xs text-slate-300 hover:text-cyan-300 transition-colors"
                   >
-                    <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0 mt-0.5" />
                     <span>{link.label}</span>
                   </a>
                 </li>
@@ -115,9 +111,9 @@ export default async function TopicPage({
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-cyan-300 transition-colors"
+                    className="inline-flex items-start gap-1.5 text-xs text-slate-300 hover:text-cyan-300 transition-colors"
                   >
-                    <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0 mt-0.5" />
                     <span>{link.label}</span>
                   </Link>
                 </li>
@@ -136,7 +132,7 @@ export default async function TopicPage({
                 <li key={post.slug}>
                   <Link
                     href={`/topics/${topic.slug}/${post.slug}/`}
-                    className="block rounded-2xl bg-space-card/70 backdrop-blur-md border border-white/10 p-5 hover:bg-space-card-hover transition-colors"
+                    className="block rounded-2xl bg-space-card/70 backdrop-blur-md border border-white/10 p-5 transition-all hover:-translate-y-0.5 hover:bg-space-card-hover hover:border-cyan-400/30"
                   >
                     <h3 className="text-base font-bold text-white mb-1">{post.title}</h3>
                     <p className="text-xs text-slate-300 leading-relaxed">{post.summary}</p>

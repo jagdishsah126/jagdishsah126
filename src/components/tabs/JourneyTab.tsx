@@ -60,7 +60,7 @@ export default function JourneyTab() {
         {journey.map((step, idx) => (
           <div key={idx} className="relative group">
             {/* Timeline Orbital Node */}
-            <div className="absolute -left-[31px] md:-left-[47px] top-1.5 w-6 h-6 rounded-full bg-space-void border-2 border-cyan-400 flex items-center justify-center shadow-[0_0_12px_rgba(56,189,248,0.5)]">
+            <div className="absolute -left-[37px] md:-left-[53px] top-1.5 w-6 h-6 rounded-full bg-space-void border-2 border-cyan-400 flex items-center justify-center shadow-[0_0_12px_rgba(56,189,248,0.5)]">
               <div className="w-2 h-2 rounded-full bg-cyan-300 group-hover:scale-150 transition-transform" />
             </div>
 

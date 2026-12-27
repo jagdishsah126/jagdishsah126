@@ -8,7 +8,6 @@ import {
   Database,
   ShieldAlert,
   ArrowUpRight,
-  ExternalLink,
   Github,
   Zap,
 } from "lucide-react";
@@ -125,9 +124,11 @@ export default function NepseTab() {
           {nepseTools.map((tool, idx) => (
             <div key={idx} className="cosmic-glass p-5 flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <h3 className="text-base font-bold text-white font-mono">{tool.name}</h3>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/10 text-emerald-300 border border-emerald-500/20">
+                <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
+                  <h3 className="text-base font-bold text-white font-mono break-all">
+                    {tool.name}
+                  </h3>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/10 text-emerald-300 border border-emerald-500/20 shrink-0">
                     {tool.status}
                   </span>
                 </div>
@@ -140,7 +141,7 @@ export default function NepseTab() {
                   <a
                     href={tool.github}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-lg border border-white/10 transition-all"
                   >
                     <Github className="w-3.5 h-3.5" />
@@ -151,7 +152,7 @@ export default function NepseTab() {
                   <a
                     href={tool.dataDir}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-xs font-mono text-cyan-300 hover:text-cyan-200 bg-cyan-500/10 hover:bg-cyan-500/20 px-3 py-1.5 rounded-lg border border-cyan-400/30 transition-all"
                   >
                     <span>View CSV Archive</span>

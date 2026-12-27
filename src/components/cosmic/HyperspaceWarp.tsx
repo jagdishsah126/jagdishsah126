@@ -25,6 +25,7 @@ export default function HyperspaceWarp({
 
   useEffect(() => {
     if (!isWarping) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -32,45 +33,68 @@ export default function HyperspaceWarp({
     if (!ctx) return;
 
     let animId: number;
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let lastFrame = performance.now();
 
     const numStars = isInitialEntrance ? 550 : 400;
     const stars: WarpStar[] = [];
-    const speed = isInitialEntrance ? 32 : 25;
+    const baseSpeed = isInitialEntrance ? 32 : 25;
+
+    const setupCanvas = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    setupCanvas();
+
+    const seedStar = (star?: WarpStar): WarpStar => ({
+      x: (Math.random() - 0.5) * width * 2,
+      y: (Math.random() - 0.5) * height * 2,
+      z: star ? width : Math.random() * width,
+      pz: star ? width : Math.random() * width,
+    });
 
     for (let i = 0; i < numStars; i++) {
       stars.push({
-        x: (Math.random() - 0.5) * canvas.width * 2,
-        y: (Math.random() - 0.5) * canvas.height * 2,
-        z: Math.random() * canvas.width,
-        pz: Math.random() * canvas.width,
+        x: (Math.random() - 0.5) * width * 2,
+        y: (Math.random() - 0.5) * height * 2,
+        z: Math.random() * width,
+        pz: Math.random() * width,
       });
     }
 
-    const render = () => {
-      ctx.fillStyle = isInitialEntrance ? "rgba(2, 4, 10, 0.45)" : "rgba(3, 5, 12, 0.4)";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const render = (now: number) => {
+      const delta = Math.min(3, Math.max(0.25, (now - lastFrame) / 16.667));
+      lastFrame = now;
 
-      const cx = canvas.width / 2;
-      const cy = canvas.height / 2;
+      ctx.fillStyle = isInitialEntrance ? "rgba(2, 4, 10, 0.45)" : "rgba(3, 5, 12, 0.4)";
+      ctx.fillRect(0, 0, width, height);
+
+      const cx = width / 2;
+      const cy = height / 2;
+      const speed = baseSpeed * delta;
 
       for (let i = 0; i < numStars; i++) {
         const star = stars[i];
         star.z -= speed;
 
         if (star.z <= 0) {
-          star.x = (Math.random() - 0.5) * canvas.width * 2;
-          star.y = (Math.random() - 0.5) * canvas.height * 2;
-          star.z = canvas.width;
-          star.pz = canvas.width;
+          star.x = (Math.random() - 0.5) * width * 2;
+          star.y = (Math.random() - 0.5) * height * 2;
+          star.z = width;
+          star.pz = width;
         }
 
         const k = 250 / star.z;
         const px = star.x * k + cx;
         const py = star.y * k + cy;
 
-        if (px >= 0 && px <= canvas.width && py >= 0 && py <= canvas.height) {
+        if (px >= 0 && px <= width && py >= 0 && py <= height) {
           const pk = 250 / star.pz;
           const ppx = star.x * pk + cx;
           const ppy = star.y * pk + cy;
@@ -82,7 +106,7 @@ export default function HyperspaceWarp({
           // Alternating warp streak colors (cyan to violet to amber)
           ctx.strokeStyle =
             i % 3 === 0 ? "#38bdf8" : i % 3 === 1 ? "#c084fc" : "#fef08a";
-          ctx.lineWidth = Math.min(3.2, (1 - star.z / canvas.width) * 3.5);
+          ctx.lineWidth = Math.min(3.2, (1 - star.z / width) * 3.5);
           ctx.stroke();
 
           star.pz = star.z;
@@ -92,10 +116,19 @@ export default function HyperspaceWarp({
       animId = requestAnimationFrame(render);
     };
 
-    render();
+    const handleResize = () => {
+      setupCanvas();
+      stars.forEach((star, i) => {
+        stars[i] = seedStar(star);
+      });
+    };
+
+    animId = requestAnimationFrame(render);
+    window.addEventListener("resize", handleResize);
 
     return () => {
       cancelAnimationFrame(animId);
+      window.removeEventListener("resize", handleResize);
     };
   }, [isWarping, isInitialEntrance]);
 
@@ -111,7 +144,7 @@ export default function HyperspaceWarp({
             isInitialEntrance ? "bg-[#02040a]" : "bg-black/60 backdrop-blur-sm"
           }`}
         >
-          <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
+          <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 w-full h-full" />
 
           {/* Central Warp Pulse Ring */}
           <motion.div

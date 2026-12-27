@@ -2,9 +2,10 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "../../components/seo/JsonLd";
+import PageTopBar from "../../components/navigation/PageTopBar";
 import { breadcrumb, ogImage, topicItemList } from "../../utils/schema";
 import { TOPICS } from "../../data/topics";
-import { ArrowLeft, Sparkles, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Topics — Jagdish Sah | NEPSE, Code and Life",
@@ -35,26 +36,13 @@ export default function TopicsPage() {
       <JsonLd data={breadcrumb([{ name: "Hub", path: "/" }, { name: "Topics", path: "/topics/" }])} />
       <JsonLd data={topicItemList(TOPICS)} />
 
-      <div className="w-full max-w-4xl px-4 mb-4 flex items-center justify-between">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-cyan-300 transition-all group shadow-sm"
-        >
-          <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
-          <span>Return to Jagdish Universe Hub</span>
-        </Link>
-
-        <span className="text-[11px] font-mono text-slate-400 flex items-center gap-1.5">
-          <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-          <span>jagdishsah.com.np/topics</span>
-        </span>
-      </div>
+      <PageTopBar path="jagdishsah.com.np/topics" accentClass="text-cyan-400" />
 
       <div className="w-full max-w-4xl px-4">
         <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-3 tracking-tight">
           Topics
         </h1>
-        <p className="text-sm text-slate-300 leading-relaxed max-w-2xl mb-8">
+        <p className="text-sm md:text-base text-slate-300 leading-relaxed max-w-2xl mb-8">
           Five sections: the tooling behind my NEPSE work, how I read the market,
           the rules I trade by, where I come from, and what I am building toward.
           Written from Pokhara, Nepal.
@@ -67,7 +55,7 @@ export default function TopicsPage() {
               <li key={topic.slug}>
                 <Link
                   href={`/topics/${topic.slug}/`}
-                  className={`group flex h-full flex-col justify-between rounded-2xl bg-space-card/70 backdrop-blur-md border ${accent.border} p-5 transition-all hover:bg-space-card-hover ${accent.glow}`}
+                  className={`group flex h-full flex-col justify-between rounded-2xl bg-space-card/70 backdrop-blur-md border ${accent.border} p-5 transition-all hover:-translate-y-0.5 hover:bg-space-card-hover ${accent.glow}`}
                 >
                   <div>
                     <h2 className={`text-lg font-bold mb-1.5 ${accent.text}`}>

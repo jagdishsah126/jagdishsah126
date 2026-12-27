@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import CosmicCanvas from "../cosmic/CosmicCanvas";
 import ProjectModal from "../ui/ProjectModal";
@@ -9,6 +9,15 @@ import { Compass, FileText, FolderGit2, Home } from "lucide-react";
 
 export default function NotFoundView() {
   const [selectedProject, setSelectedProject] = useState<ProjectPlanet | null>(null);
+
+  // The 404 is a fixed full-viewport sandbox; avoid scrolling the hidden page behind it.
+  useEffect(() => {
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = originalOverflow;
+    };
+  }, []);
 
   return (
     <div className="fixed inset-0 w-screen h-screen z-50 bg-[#02040a] overflow-hidden select-none">

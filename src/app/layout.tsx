@@ -1,11 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Fira_Code, Caveat } from "next/font/google";
 import "./globals.css";
 import Starfield from "../components/cosmic/Starfield";
 import AuroraGlow from "../components/cosmic/AuroraGlow";
 import GlassDock from "../components/navigation/GlassDock";
 import SiteFooter from "../components/navigation/SiteFooter";
-import RotationGuard from "../components/system/RotationGuard";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
@@ -82,6 +81,14 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#03050c",
+  colorScheme: "dark",
+};
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -156,7 +163,6 @@ const jsonLd = {
         "https://github.com/jagdishsah126",
         "https://github.com/DayaSah",
         "https://github.com/Jagdishsah",
-        "https://github.com/Jagdish-sah",
         "https://github.com/YourZara",
         "https://www.linkedin.com/in/jagdishsah/",
         "https://www.instagram.com/jagdish___sah/",
@@ -187,20 +193,25 @@ export default function RootLayout({
       lang="en"
       className={`${jakarta.variable} ${fira.variable} ${caveat.variable}`}
     >
-      <head>
-        <RotationGuard />
-      </head>
       <body className="antialiased min-h-screen bg-space-void text-slate-100 relative selection:bg-cyan-500/30 selection:text-cyan-200">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-cyan-500 focus:text-slate-950 focus:font-mono focus:text-xs focus:font-bold focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
         <Starfield />
         <AuroraGlow />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <main className="relative z-10 flex flex-col min-h-screen pb-28">
-          {children}
+        <div className="site-shell relative z-10 flex min-h-screen flex-col pb-28">
+          <main id="main-content" className="flex flex-1 flex-col">
+            {children}
+          </main>
           <SiteFooter />
-        </main>
+        </div>
         <GlassDock />
         <Analytics />
         <SpeedInsights />

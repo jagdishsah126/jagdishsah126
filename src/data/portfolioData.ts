@@ -245,7 +245,7 @@ export const PORTFOLIO_DATA = {
     },
   ] as ProjectPlanet[],
 
-  // 5 GitHub Dimensions
+  // 4 GitHub Dimensions
   spaces: [
     {
       id: "official",
@@ -279,17 +279,6 @@ export const PORTFOLIO_DATA = {
       color: "border-cosmic-emerald text-cosmic-emerald bg-cosmic-emerald/10",
       notableRepos: ["Nepse_Data", "My_Nepse_Diary", "Floorsheet_cockroachlabs", "Fast_API"],
       description: "Experimental research workshop focused on the Nepal Stock Exchange (NEPSE), distributed databases (CockroachDB), APIs, and algorithmic market intelligence.",
-    },
-    {
-      id: "academic",
-      account: "Jagdish-sah",
-      role: "The Academic Sanctum",
-      focus: "BCT / IOE WRC College Coursework & Engineering Labs",
-      url: "https://github.com/Jagdish-sah",
-      badge: "IOE Engineering",
-      color: "border-cosmic-violet text-cosmic-violet bg-cosmic-violet/10",
-      notableRepos: ["BCT Coursework", "Microprocessor Labs", "C++ System Algorithms"],
-      description: "Dedicated to academic coursework, laboratory assignments, and theoretical engineering implementations at IOE Western Regional Campus, Pokhara.",
     },
     {
       id: "ai-agent",

@@ -67,20 +67,20 @@ Each project in my universe corresponds to an orbital body in our solar system, 
 
 ---
 
-## 🌌 The 5 GitHub Dimensions Constellation
+## 🌌 The 4 GitHub Dimensions Constellation
 
-To keep projects logically separated across domains, I maintain five focused dimensions:
+To keep projects logically separated across domains, I maintain four focused dimensions:
 
 ```
-                                  🌌 JAGDISH SAH GITHUB ECOSYSTEM 🌌
-                                                   │
-         ┌───────────────────┬─────────────────────┼─────────────────────┬───────────────────┐
-         ▼                   ▼                     ▼                     ▼                   ▼
-🏛️ @jagdishsah126      📈 @DayaSah           💻 @jagdishsah        🎓 @jagdish-sah      🤖 @YourZara
-  The Flagship Citadel  Financial Observatory  Personal Workshop     Academic Sanctum     AI Agent Co-Pilot
-  • Official Hub        • NEPSE Trading        • Web Utilities       • IOE WRC Labs       • Automated Commits
-  • CV & Core Systems   • Floorsheet Scrapers  • Formative Projects  • C/C++ Coursework   • Agentic Workflows
-  • Production Apps     • CockroachDB / APIs   • Experiments         • Microprocessors    • AI Pairing
+                                 🌌 JAGDISH SAH GITHUB ECOSYSTEM 🌌
+                                                  │
+         ┌───────────────────┬────────────────────┼────────────────────┐
+         ▼                   ▼                    ▼                    ▼
+🏛️ @jagdishsah126      📈 @DayaSah          💻 @jagdishsah       🤖 @YourZara
+  The Flagship Citadel  Financial Observatory  Personal Workshop    AI Agent Co-Pilot
+  • Official Hub        • NEPSE Trading        • Web Utilities      • Automated Commits
+  • CV & Core Systems   • Floorsheet Scrapers  • Formative Projects • Agentic Workflows
+  • Production Apps     • CockroachDB / APIs   • Experiments        • AI Pairing
 ```
 
 | Account | Dimension Role | Primary Focus | Featured Repositories |
@@ -88,7 +88,6 @@ To keep projects logically separated across domains, I maintain five focused dim
 | **[@jagdishsah126](https://github.com/jagdishsah126)** | 🏛️ **The Flagship Citadel** | Official portfolio, verified CV, production-ready applications | `nepse-floorsheet-archive`, `Canteen`, `MD_File_Reader`, `Insta_Analyzer_V1`, `merge-conflict-with-love` |
 | **[@DayaSah](https://github.com/DayaSah)** | 📈 **The Financial Observatory** | NEPSE market scraping, quantitative indicators, database pipelines | `Nepse_Data`, `My_Nepse_Diary`, `Floorsheet_cockroachlabs`, `Fast_API` |
 | **[@jagdishsah](https://github.com/jagdishsah)** | 💻 **The Personal Workshop** | Formative web projects, experiments, workflow automation | `Nepal_Mobile_store`, `HomePage`, Personal Scripts |
-| **[@jagdish-sah](https://github.com/jagdish-sah)** | 🎓 **The Academic Sanctum** | IOE WRC computer engineering labs, coursework & theory | BCT Labs, Microprocessor Systems, Data Structures & Algorithms |
 | **[@YourZara](https://github.com/YourZara)** | 🤖 **The AI Agent Horizon** | Agentic AI co-pilot, autonomous git executions & automation | Autonomous Git Workflows, Agent Scripts, Multi-Agent Pairing |
 
 ---

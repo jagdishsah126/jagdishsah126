@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "../../../../components/seo/JsonLd";
 import InlineText from "../../../../components/topics/InlineText";
+import PageTopBar from "../../../../components/navigation/PageTopBar";
 import { article, breadcrumb, ogImage } from "../../../../utils/schema";
 import { TOPICS, getPost, getTopic } from "../../../../data/topics";
 import { ArrowLeft, CalendarDays, Clock } from "lucide-react";
@@ -94,15 +95,13 @@ export default async function TopicPostPage({
         })}
       />
 
-      <div className="w-full max-w-3xl px-4 mb-5">
-        <Link
-          href={`/topics/${topic.slug}/`}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-cyan-300 transition-all group shadow-sm"
-        >
-          <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
-          <span>{topic.title}</span>
-        </Link>
-      </div>
+      <PageTopBar
+        backHref={`/topics/${topic.slug}/`}
+        backLabel={topic.title}
+        path={`jagdishsah.com.np/topics/${topic.slug}/${post.slug}`}
+        accentClass="text-cyan-400"
+        maxWidthClass="max-w-3xl"
+      />
 
       <article className="w-full max-w-3xl px-4">
         <header className="rounded-3xl border border-white/10 bg-space-card/60 backdrop-blur-md p-6 sm:p-8 mb-8">

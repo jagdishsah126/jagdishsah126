@@ -23,7 +23,7 @@ export default function DigitalSpacesTab() {
           <span>Intentional Architectural Separation</span>
         </div>
         <h1 className="text-3xl md:text-5xl font-extrabold text-white mb-3">
-          The 5 Digital <span className="cosmic-gradient-text">GitHub Dimensions</span>
+          The 4 Digital <span className="cosmic-gradient-text">GitHub Dimensions</span>
         </h1>
         <p className="text-sm md:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
           Rather than dumping every prototype, college assignment, financial experiment, and AI script
@@ -40,16 +40,16 @@ export default function DigitalSpacesTab() {
           >
             <div>
               <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="text-xs font-mono font-semibold uppercase tracking-wider text-cyan-300 flex items-center gap-1">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  {space.role}
+                <span className="text-xs font-mono font-semibold uppercase tracking-wider text-cyan-300 flex items-center gap-1 min-w-0">
+                  <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                  <span className="break-words">{space.role}</span>
                 </span>
-                <span className={`text-[10px] font-mono px-2.5 py-0.5 rounded-full border ${space.color}`}>
+                <span className={`text-[10px] font-mono px-2.5 py-0.5 rounded-full border shrink-0 ${space.color}`}>
                   {space.badge}
                 </span>
               </div>
 
-              <h2 className="text-xl font-bold text-white mb-1 font-mono">
+              <h2 className="text-xl font-bold text-white mb-1 font-mono break-all">
                 @{space.account}
               </h2>
               <p className="text-xs font-mono text-slate-400 mb-3">{space.focus}</p>
@@ -82,12 +82,12 @@ export default function DigitalSpacesTab() {
               <a
                 href={space.url}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs font-mono font-semibold transition-all flex items-center justify-center gap-2 group"
               >
-                <Github className="w-4 h-4 text-slate-300 group-hover:text-white" />
-                <span>Explore github.com/{space.account}</span>
-                <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-cyan-300" />
+                <Github className="w-4 h-4 text-slate-300 group-hover:text-white shrink-0" />
+                <span className="break-all">Explore github.com/{space.account}</span>
+                <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-cyan-300 shrink-0" />
               </a>
             </div>
           </div>
@@ -109,7 +109,7 @@ export default function DigitalSpacesTab() {
               key={profile.name}
               href={profile.url}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="cosmic-glass p-4 flex items-center justify-between hover:border-cyan-400/40 transition-all hover:-translate-y-1 group"
             >
               <div>

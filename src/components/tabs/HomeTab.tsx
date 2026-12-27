@@ -199,7 +199,7 @@ export default function HomeTab({ onSelectProject }: HomeTabProps) {
 
                 <div className="p-3 rounded-xl bg-white/5 border border-white/5">
                   <span className="text-[10px] font-mono text-slate-400 block">GitHub Dimensions</span>
-                  <span className="text-lg font-bold text-amber-300">5 Spaces</span>
+                  <span className="text-lg font-bold text-amber-300">4 Spaces</span>
                   <span className="text-[11px] text-slate-400 block">Targeted Separation</span>
                 </div>
               </div>

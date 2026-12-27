@@ -110,13 +110,9 @@ export default function CosmicCanvas({
   const backGlintRef = useRef<HTMLDivElement | null>(null);
   const coreMouseDownPosRef = useRef<{ x: number; y: number } | null>(null);
 
-  // 3D Orbit Camera State
-  const [rotX, setRotX] = useState<number>(0.95); // Pitch angle (tilt)
-  const [rotY, setRotY] = useState<number>(0.25); // Yaw angle (rotation)
-  const [zoomLevel, setZoomLevel] = useState<number>(1.0); // Zoom level
+  // 3D Orbit Camera UI State (camera angles/zoom live in refs at 60fps)
   const [isPaused, setIsPaused] = useState<boolean>(false);
   const [hoveredPlanet, setHoveredPlanet] = useState<ProjectPlanet | null>(null);
-  const [tooltipPos, setTooltipPos] = useState<{ x: number; y: number } | null>(null);
   const [pinnedPlanet, setPinnedPlanet] = useState<ProjectPlanet | null>(null);
   const [isFacingBackState, setIsFacingBackState] = useState<boolean>(false);
   // Tracks whether any planet is in front of the central sun (medallion should go behind)
@@ -137,6 +133,9 @@ export default function CosmicCanvas({
   const isDraggingRef = useRef<boolean>(false);
   const lastMousePosRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
   const hoveredRef = useRef<string | null>(null);
+  const pinnedPlanetRef = useRef<ProjectPlanet | null>(null);
+  const isFacingBackRef = useRef<boolean>(false);
+  const isPausedRef = useRef<boolean>(false);
   const isOverTooltipRef = useRef<boolean>(false);
   // Throttle depth-check state updates — only set state every N frames
   const depthCheckCounterRef = useRef<number>(0);
@@ -384,13 +383,11 @@ export default function CosmicCanvas({
   const handleZoomIn = () => {
     playClickSound();
     targetZoomRef.current = Math.min(2.5, targetZoomRef.current + 0.25);
-    setZoomLevel(targetZoomRef.current);
   };
 
   const handleZoomOut = () => {
     playClickSound();
     targetZoomRef.current = Math.max(0.45, targetZoomRef.current - 0.25);
-    setZoomLevel(targetZoomRef.current);
   };
 
   const handleResetView = () => {
@@ -398,13 +395,34 @@ export default function CosmicCanvas({
     targetRotXRef.current = 0.95;
     targetRotYRef.current = 0.25;
     targetZoomRef.current = 1.0;
-    setRotX(0.95);
-    setRotY(0.25);
-    setZoomLevel(1.0);
     anglesRef.current = PORTFOLIO_DATA.planets.map((_, i) => (i * (Math.PI * 2)) / 8);
+    hoveredRef.current = null;
+    pinnedPlanetRef.current = null;
     setHoveredPlanet(null);
     setPinnedPlanet(null);
   };
+
+  const updatePinnedPlanet = (planet: ProjectPlanet | null) => {
+    pinnedPlanetRef.current = planet;
+    setPinnedPlanet(planet);
+  };
+
+  const closeInspection = () => {
+    setHoveredPlanetById(null);
+    updatePinnedPlanet(null);
+  };
+
+  // Honour reduced-motion preferences by starting paused (the user can resume).
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      isPausedRef.current = true;
+      setIsPaused(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    isPausedRef.current = isPaused;
+  }, [isPaused]);
 
   const toggleFullscreen = () => {
     playClickSound();
@@ -448,13 +466,17 @@ export default function CosmicCanvas({
     if (!ctx) return;
 
     let animId: number;
+    let viewWidth = 0;
+    let viewHeight = 0;
 
     const handleResize = () => {
       const rect = container.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      ctx.scale(dpr, dpr);
+      viewWidth = rect.width;
+      viewHeight = rect.height;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.round(rect.width * dpr));
+      canvas.height = Math.max(1, Math.round(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
     handleResize();
@@ -462,8 +484,8 @@ export default function CosmicCanvas({
 
     const render = () => {
       const time = performance.now();
-      const width = canvas.width / (window.devicePixelRatio || 1);
-      const height = canvas.height / (window.devicePixelRatio || 1);
+      const width = viewWidth;
+      const height = viewHeight;
       const cx = width / 2;
       const cy = height / 2;
 
@@ -472,7 +494,7 @@ export default function CosmicCanvas({
       rotYRef.current += (targetRotYRef.current - rotYRef.current) * 0.1;
       zoomRef.current += (targetZoomRef.current - zoomRef.current) * 0.1;
 
-      if (!isDraggingRef.current && !isPaused) {
+      if (!isDraggingRef.current && !isPausedRef.current) {
         targetRotYRef.current += 0.0006;
       }
 
@@ -500,7 +522,8 @@ export default function CosmicCanvas({
         }
 
         const isBack = Math.cos(rotYRef.current) < 0;
-        if (isBack !== isFacingBackState) {
+        if (isBack !== isFacingBackRef.current) {
+          isFacingBackRef.current = isBack;
           setIsFacingBackState(isBack);
         }
       }
@@ -775,7 +798,7 @@ export default function CosmicCanvas({
       // ----------------------------------------------------------------------
       PORTFOLIO_DATA.planets.forEach((planet, index) => {
         const isHovered =
-          hoveredPlanet?.id === planet.id || pinnedPlanet?.id === planet.id;
+          hoveredRef.current === planet.id || pinnedPlanetRef.current?.id === planet.id;
         const radius = planet.orbitRadius;
         const kParams = keplerParamsRef.current[index];
         const segments = 64;
@@ -826,7 +849,7 @@ export default function CosmicCanvas({
         const isHovered = hoveredRef.current === planet.id;
 
         // If not paused and not hovered, advance planetary angle
-        if (!isPaused && !isHovered && (!pinnedPlanet || pinnedPlanet.id !== planet.id)) {
+        if (!isPausedRef.current && !isHovered && pinnedPlanetRef.current?.id !== planet.id) {
           anglesRef.current[index] += planet.orbitSpeed * 0.8;
         }
 
@@ -897,7 +920,7 @@ export default function CosmicCanvas({
         } else if (body.planet) {
           const planet = body.planet;
           const isHovered =
-            (hoveredPlanet?.id === planet.id) || (pinnedPlanet?.id === planet.id);
+            hoveredRef.current === planet.id || pinnedPlanetRef.current?.id === planet.id;
           const radius = (planet.size + (isHovered ? 4 : 0)) * body.scale;
 
           ctx.save();
@@ -965,7 +988,7 @@ export default function CosmicCanvas({
       window.removeEventListener("resize", handleResize);
       cancelAnimationFrame(animId);
     };
-  }, [project3D, isPaused, hoveredPlanet, pinnedPlanet]);
+  }, [project3D, getKeplerPoint]);
 
   // Mouse wheel Zoom event listener (with passive: false to prevent outer page scroll)
   useEffect(() => {
@@ -976,7 +999,6 @@ export default function CosmicCanvas({
       e.preventDefault();
       const zoomDelta = -e.deltaY * 0.0015;
       targetZoomRef.current = Math.max(0.45, Math.min(2.5, targetZoomRef.current + zoomDelta));
-      setZoomLevel(targetZoomRef.current);
     };
 
     canvas.addEventListener("wheel", handleWheel, { passive: false });
@@ -1031,50 +1053,39 @@ export default function CosmicCanvas({
     isDraggingRef.current = false;
   };
 
-  // 3D Drag Rotation Handlers
-  const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
-    isDraggingRef.current = true;
-    lastMousePosRef.current = { x: e.clientX, y: e.clientY };
+  const setHoveredPlanetById = (planet: ProjectPlanet | null) => {
+    const nextId = planet?.id ?? null;
+    if (hoveredRef.current === nextId) return;
+    hoveredRef.current = nextId;
+    setHoveredPlanet(planet);
+    if (planet) {
+      playPlanetHoverSound(300 + planet.solarIndex * 60);
+    }
   };
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
+  // Hit-test the 3D projected planets. Mirrors the render loop's scale calculation.
+  const findPlanetAt = (clientX: number, clientY: number): ProjectPlanet | null => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas) return null;
     const rect = canvas.getBoundingClientRect();
-    const mouseX = e.clientX - rect.left;
-    const mouseY = e.clientY - rect.top;
-
-    // Handle 3D rotation if dragging with smooth target refs
-    if (isDraggingRef.current) {
-      const deltaX = e.clientX - lastMousePosRef.current.x;
-      const deltaY = e.clientY - lastMousePosRef.current.y;
-      lastMousePosRef.current = { x: e.clientX, y: e.clientY };
-
-      targetRotYRef.current += deltaX * 0.006;
-      targetRotXRef.current = Math.max(-0.2, Math.min(1.4, targetRotXRef.current + deltaY * 0.006));
-      setRotY(targetRotYRef.current);
-      setRotX(targetRotXRef.current);
-      return;
-    }
-
-    // Hit-testing for planet hover in 3D projection
+    const mouseX = clientX - rect.left;
+    const mouseY = clientY - rect.top;
     const width = rect.width;
     const height = rect.height;
     const cx = width / 2;
     const cy = height / 2;
     const baseMaxRadius = 450;
     const availableRadius = Math.min(width, height) / 2 - 30;
-    const baseScale = Math.max(0.48, Math.min(1.0, availableRadius / baseMaxRadius));
+    const maxScaleLimit = isFullscreenRef.current ? 1.25 : 1.05;
+    const baseScale = Math.max(0.48, Math.min(maxScaleLimit, availableRadius / baseMaxRadius));
 
     let hit: ProjectPlanet | null = null;
-    let hitPos: { x: number; y: number } | null = null;
 
     PORTFOLIO_DATA.planets.forEach((planet, index) => {
       const angle = anglesRef.current[index];
       const radius = planet.orbitRadius;
       const kParams = keplerParamsRef.current[index];
       const pt = getKeplerPoint(radius, angle, kParams);
-
       const proj = project3D(pt.x, pt.y, pt.z, cx, cy, baseScale);
       if (!proj) return;
 
@@ -1083,25 +1094,70 @@ export default function CosmicCanvas({
 
       if (dist <= hitRadius) {
         hit = planet;
-        hitPos = { x: proj.px, y: proj.py };
       }
     });
 
+    return hit;
+  };
+
+  // 3D drag tracking shared by mouse, touch and the central medallion.
+  const dragDistanceRef = useRef<number>(0);
+  const lastTouchEndRef = useRef<number>(0);
+
+  const handleClickCanvas = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    // A drag should rotate the camera, not pin a planet; touch taps are handled above.
+    if (dragDistanceRef.current > 6 || Date.now() - lastTouchEndRef.current < 500) return;
+    const hit = findPlanetAt(e.clientX, e.clientY);
     if (hit) {
-      const currentPlanet = hit as ProjectPlanet;
-      if (hoveredRef.current !== currentPlanet.id) {
-        hoveredRef.current = currentPlanet.id;
-        playPlanetHoverSound(300 + currentPlanet.solarIndex * 60);
-      }
-      setHoveredPlanet(currentPlanet);
-      setTooltipPos(hitPos);
-    } else {
-      // Only clear hover if cursor is not on the tooltip card
-      if (!isOverTooltipRef.current) {
-        hoveredRef.current = null;
-        setHoveredPlanet(null);
-        setTooltipPos(null);
-      }
+      playClickSound();
+      setHoveredPlanetById(hit);
+      updatePinnedPlanet(hit);
+    }
+  };
+
+  // Mouse drag rotation shared by the canvas and the central medallion.
+  const rotateFromPointer = (clientX: number, clientY: number) => {
+    const deltaX = clientX - lastMousePosRef.current.x;
+    const deltaY = clientY - lastMousePosRef.current.y;
+    lastMousePosRef.current = { x: clientX, y: clientY };
+    dragDistanceRef.current += Math.hypot(deltaX, deltaY);
+
+    targetRotYRef.current += deltaX * 0.006;
+    targetRotXRef.current = Math.max(-0.2, Math.min(1.4, targetRotXRef.current + deltaY * 0.006));
+  };
+
+  // Release dragging even when the pointer is lifted outside the canvas.
+  useEffect(() => {
+    const releaseDrag = () => {
+      isDraggingRef.current = false;
+    };
+    window.addEventListener("mouseup", releaseDrag);
+    window.addEventListener("blur", releaseDrag);
+    return () => {
+      window.removeEventListener("mouseup", releaseDrag);
+      window.removeEventListener("blur", releaseDrag);
+    };
+  }, []);
+
+  const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    isDraggingRef.current = true;
+    dragDistanceRef.current = 0;
+    lastMousePosRef.current = { x: e.clientX, y: e.clientY };
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    // Handle 3D rotation if dragging with smooth target refs
+    if (isDraggingRef.current) {
+      rotateFromPointer(e.clientX, e.clientY);
+      return;
+    }
+
+    // Hit-testing for planet hover in 3D projection
+    const hit = findPlanetAt(e.clientX, e.clientY);
+    if (hit) {
+      setHoveredPlanetById(hit);
+    } else if (!isOverTooltipRef.current) {
+      setHoveredPlanetById(null);
     }
   };
 
@@ -1112,18 +1168,49 @@ export default function CosmicCanvas({
   const handleMouseLeave = () => {
     isDraggingRef.current = false;
     if (!isOverTooltipRef.current) {
-      hoveredRef.current = null;
-      setHoveredPlanet(null);
-      setTooltipPos(null);
+      setHoveredPlanetById(null);
     }
   };
 
-  // Touch support for 3D rotation & pinch zoom
-  const touchStartRef = useRef<{ x: number; y: number; dist?: number }>({ x: 0, y: 0 });
+  const handleCanvasKeyDown = (e: React.KeyboardEvent<HTMLCanvasElement>) => {
+    const rotateStep = 0.12;
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      targetRotYRef.current -= rotateStep;
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      targetRotYRef.current += rotateStep;
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      targetRotXRef.current = Math.max(-0.2, targetRotXRef.current - rotateStep);
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      targetRotXRef.current = Math.min(1.4, targetRotXRef.current + rotateStep);
+    } else if (e.key === "+" || e.key === "=") {
+      e.preventDefault();
+      handleZoomIn();
+    } else if (e.key === "-" || e.key === "_") {
+      e.preventDefault();
+      handleZoomOut();
+    } else if (e.key === " ") {
+      e.preventDefault();
+      isPausedRef.current = !isPausedRef.current;
+      setIsPaused(isPausedRef.current);
+    }
+  };
+
+  // Touch support for 3D rotation, pinch zoom & tap-to-inspect
+  const touchStartRef = useRef<{ x: number; y: number; dist?: number; originX?: number; originY?: number; moved?: boolean }>({ x: 0, y: 0 });
 
   const handleTouchStart = (e: React.TouchEvent<HTMLCanvasElement>) => {
     if (e.touches.length === 1) {
-      touchStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      touchStartRef.current = {
+        x: e.touches[0].clientX,
+        y: e.touches[0].clientY,
+        originX: e.touches[0].clientX,
+        originY: e.touches[0].clientY,
+        moved: false,
+      };
     } else if (e.touches.length === 2) {
       const dist = Math.hypot(
         e.touches[0].clientX - e.touches[1].clientX,
@@ -1133,6 +1220,7 @@ export default function CosmicCanvas({
         x: (e.touches[0].clientX + e.touches[1].clientX) / 2,
         y: (e.touches[0].clientY + e.touches[1].clientY) / 2,
         dist,
+        moved: true,
       };
     }
   };
@@ -1141,12 +1229,21 @@ export default function CosmicCanvas({
     if (e.touches.length === 1) {
       const deltaX = e.touches[0].clientX - touchStartRef.current.x;
       const deltaY = e.touches[0].clientY - touchStartRef.current.y;
-      touchStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      if (
+        Math.hypot(
+          e.touches[0].clientX - (touchStartRef.current.originX ?? e.touches[0].clientX),
+          e.touches[0].clientY - (touchStartRef.current.originY ?? e.touches[0].clientY)
+        ) > 8
+      ) {
+        touchStartRef.current.moved = true;
+      }
+      touchStartRef.current.x = e.touches[0].clientX;
+      touchStartRef.current.y = e.touches[0].clientY;
 
-      targetRotYRef.current += deltaX * 0.007;
-      targetRotXRef.current = Math.max(-0.2, Math.min(1.4, targetRotXRef.current + deltaY * 0.007));
-      setRotY(targetRotYRef.current);
-      setRotX(targetRotXRef.current);
+      // Keep vertical swipes for page scrolling; horizontal drags rotate the system.
+      if (Math.abs(deltaX) >= Math.abs(deltaY)) {
+        targetRotYRef.current += deltaX * 0.007;
+      }
     } else if (e.touches.length === 2 && touchStartRef.current.dist) {
       const newDist = Math.hypot(
         e.touches[0].clientX - e.touches[1].clientX,
@@ -1155,15 +1252,21 @@ export default function CosmicCanvas({
       const scaleDelta = (newDist - touchStartRef.current.dist) * 0.004;
       touchStartRef.current.dist = newDist;
       targetZoomRef.current = Math.max(0.45, Math.min(2.5, targetZoomRef.current + scaleDelta));
-      setZoomLevel(targetZoomRef.current);
     }
   };
 
-  const handleClickCanvas = () => {
-    if (hoveredPlanet) {
-      playClickSound();
-      setPinnedPlanet(hoveredPlanet);
+  const handleTouchEnd = (e: React.TouchEvent<HTMLCanvasElement>) => {
+    lastTouchEndRef.current = Date.now();
+    if (!touchStartRef.current.moved && e.changedTouches.length === 1) {
+      const touch = e.changedTouches[0];
+      const hit = findPlanetAt(touch.clientX, touch.clientY);
+      if (hit) {
+        playClickSound();
+        setHoveredPlanetById(hit);
+        updatePinnedPlanet(hit);
+      }
     }
+    touchStartRef.current = { x: 0, y: 0 };
   };
 
   // Determine active project to display (either hovered or pinned)
@@ -1197,7 +1300,9 @@ export default function CosmicCanvas({
           </div>
 
           <button
+            type="button"
             onClick={toggleFullscreen}
+            aria-label="Exit fullscreen"
             className="absolute top-5 right-5 z-30 flex items-center gap-2 px-3.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-xs font-mono font-semibold text-cyan-200 backdrop-blur-md transition-all shadow-[0_0_15px_rgba(56,189,248,0.3)] group animate-in fade-in duration-200"
             title="Exit Fullscreen (Esc)"
           >
@@ -1211,21 +1316,25 @@ export default function CosmicCanvas({
       {/* 3D Cosmic Canvas */}
       <canvas
         ref={canvasRef}
+        tabIndex={0}
+        aria-label="Interactive 3D solar system of eight engineering projects. Drag or use arrow keys to rotate, scroll or plus and minus keys to zoom, space to pause, or use the controls below."
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
         onMouseLeave={handleMouseLeave}
         onClick={handleClickCanvas}
+        onKeyDown={handleCanvasKeyDown}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
-        className="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing z-10"
+        onTouchEnd={handleTouchEnd}
+        className="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing touch-pan-y z-10"
       />
 
       {/* Center 3D Dual-Sided Celestial Medallion */}
       {(() => {
-        const yawDeg = (rotY * 180) / Math.PI;
-        const pitchDeg = (rotX * 180) / Math.PI - 55;
-        const isFacingBack = Math.cos(rotY) < 0;
+        const yawDeg = (rotYRef.current * 180) / Math.PI;
+        const pitchDeg = (rotXRef.current * 180) / Math.PI - 55;
+        const isFacingBack = isFacingBackState;
 
         return (
           <div
@@ -1275,8 +1384,31 @@ export default function CosmicCanvas({
               {/* The Rotating 2.5D Dual-Sided Identity Core */}
               <div
                 ref={medallionWrapperRef}
+                role="button"
+                tabIndex={0}
+                aria-label="Open Jagdish Sah GitHub profile in a new tab"
                 onMouseDown={handleCoreMouseDown}
+                onMouseMove={(e) => {
+                  if (isDraggingRef.current) {
+                    rotateFromPointer(e.clientX, e.clientY);
+                  }
+                }}
+                onMouseUp={() => {
+                  isDraggingRef.current = false;
+                }}
                 onClick={handleCoreClick}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    playClickSound();
+                    window.open(
+                      "https://github.com/jagdishsah126/jagdishsah126",
+                      "_blank",
+                      "noopener,noreferrer"
+                    );
+                  }
+                }}
                 onTouchStart={handleCoreTouchStart}
                 onTouchEnd={handleCoreTouchEnd}
                 className="relative w-full h-full rounded-full transition-transform duration-75 cursor-pointer select-none group/core"
@@ -1473,11 +1605,11 @@ export default function CosmicCanvas({
           }}
           onMouseLeave={() => {
             isOverTooltipRef.current = false;
-            if (!pinnedPlanet) {
-              setHoveredPlanet(null);
+            if (!pinnedPlanetRef.current) {
+              setHoveredPlanetById(null);
             }
           }}
-          className={`absolute z-30 ${isFullscreen ? "top-20" : "top-6"} right-6 w-80 p-5 cosmic-glass shadow-2xl border-cyan-400/40 backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150`}
+          className={`absolute z-30 ${isFullscreen ? "top-20" : "top-6"} right-3 left-3 sm:left-auto sm:right-6 sm:w-80 max-w-[calc(100vw-1.5rem)] p-5 cosmic-glass shadow-2xl border-cyan-400/40 backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150`}
         >
           {/* Card Header */}
           <div className="flex items-center justify-between gap-2 mb-2">
@@ -1495,7 +1627,9 @@ export default function CosmicCanvas({
               </span>
               {pinnedPlanet && (
                 <button
-                  onClick={() => setPinnedPlanet(null)}
+                  type="button"
+                  onClick={closeInspection}
+                  aria-label="Close planet inspection"
                   className="p-1 rounded-full hover:bg-white/10 text-slate-400 hover:text-white"
                   title="Close inspection"
                 >
@@ -1525,6 +1659,7 @@ export default function CosmicCanvas({
 
           <div className="flex items-center gap-2 pt-3 border-t border-white/10">
             <button
+              type="button"
               onClick={() => onSelectProject(activeDisplayPlanet)}
               className="flex-1 py-2 px-3 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-300 text-xs font-mono font-semibold transition-all flex items-center justify-center gap-1.5"
             >
@@ -1535,7 +1670,8 @@ export default function CosmicCanvas({
               <a
                 href={activeDisplayPlanet.liveUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
+                aria-label={`Open live app for ${activeDisplayPlanet.name}`}
                 className="p-2 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 hover:text-white transition-all"
                 title="Launch Live App"
               >
@@ -1546,7 +1682,8 @@ export default function CosmicCanvas({
               <a
                 href={activeDisplayPlanet.githubUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
+                aria-label={`View GitHub repository for ${activeDisplayPlanet.name}`}
                 className="p-2 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 hover:text-white transition-all"
                 title="View GitHub"
               >
@@ -1558,12 +1695,14 @@ export default function CosmicCanvas({
       )}
 
       {/* 3D Navigation & Zoom Controls (Bottom Left) */}
-      <div className="absolute bottom-5 left-5 z-20 flex flex-wrap items-center gap-2">
+      <div className="absolute bottom-5 left-5 right-5 sm:right-auto z-20 flex flex-wrap items-center gap-2">
         {/* Play / Pause Orbit */}
         <button
+          type="button"
           onClick={() => {
             playClickSound();
-            setIsPaused(!isPaused);
+            isPausedRef.current = !isPausedRef.current;
+            setIsPaused(isPausedRef.current);
           }}
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-space-card/90 hover:bg-space-card-hover border border-white/10 text-xs font-mono text-slate-300 backdrop-blur-md transition-all shadow-md"
         >
@@ -1573,7 +1712,9 @@ export default function CosmicCanvas({
 
         {/* Zoom In */}
         <button
+          type="button"
           onClick={handleZoomIn}
+          aria-label="Zoom in"
           className="p-1.5 rounded-xl bg-space-card/90 hover:bg-space-card-hover border border-white/10 text-slate-300 backdrop-blur-md transition-all shadow-md"
           title="Zoom In (+)"
         >
@@ -1582,7 +1723,9 @@ export default function CosmicCanvas({
 
         {/* Zoom Out */}
         <button
+          type="button"
           onClick={handleZoomOut}
+          aria-label="Zoom out"
           className="p-1.5 rounded-xl bg-space-card/90 hover:bg-space-card-hover border border-white/10 text-slate-300 backdrop-blur-md transition-all shadow-md"
           title="Zoom Out (-)"
         >
@@ -1591,6 +1734,7 @@ export default function CosmicCanvas({
 
         {/* Reset 3D View */}
         <button
+          type="button"
           onClick={handleResetView}
           className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-space-card/90 hover:bg-space-card-hover border border-white/10 text-xs font-mono text-slate-300 backdrop-blur-md transition-all shadow-md"
           title="Reset 3D Angle & Zoom"
@@ -1601,6 +1745,7 @@ export default function CosmicCanvas({
 
         {/* Fullscreen Planetarium Mode Toggle */}
         <button
+          type="button"
           onClick={toggleFullscreen}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border backdrop-blur-md transition-all shadow-md text-xs font-mono ${
             isFullscreen
@@ -1626,7 +1771,7 @@ export default function CosmicCanvas({
       {/* Interactive 3D Instruction Tag (Bottom Right) */}
       <div className="absolute bottom-5 right-5 z-20 hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-space-card/90 border border-white/10 text-[11px] font-mono text-slate-400 backdrop-blur-md">
         <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
-        <span>3D Drag to Rotate • Scroll to Zoom</span>
+        <span>Drag to Rotate • Scroll or Pinch to Zoom • Tap a Planet</span>
       </div>
     </div>
   );
