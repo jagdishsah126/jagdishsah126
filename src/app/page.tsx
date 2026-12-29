@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import HomeView from "../components/views/HomeView";
+import Postcard from "./Postcard";
 import JsonLd from "../components/seo/JsonLd";
 import { breadcrumb } from "../utils/schema";
 
@@ -17,7 +17,7 @@ export default function Home() {
   return (
     <>
       <JsonLd data={breadcrumb([{ name: "Hub", path: "/" }])} />
-      <HomeView />
+      <Postcard />
     </>
   );
 }
