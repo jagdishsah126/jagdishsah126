@@ -57,9 +57,15 @@ export function Cover({
 export function Social() {
   return (
     <div className="actions">
-      <a href="https://www.linkedin.com/in/jagdishsah/">LinkedIn ↗</a>
-      <a href="https://www.instagram.com/jagdish___sah/">Instagram ↗</a>
-      <a href="https://www.facebook.com/jagdish.sah.king/">Facebook ↗</a>
+      <a href="https://www.linkedin.com/in/jagdishsah/">
+        LinkedIn <ArrowUpRight size={15} aria-hidden="true" />
+      </a>
+      <a href="https://www.instagram.com/jagdish___sah/">
+        Instagram <ArrowUpRight size={15} aria-hidden="true" />
+      </a>
+      <a href="https://www.facebook.com/jagdish.sah.king/">
+        Facebook <ArrowUpRight size={15} aria-hidden="true" />
+      </a>
     </div>
   );
 }

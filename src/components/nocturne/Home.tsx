@@ -136,7 +136,9 @@ export default function Home() {
         )}
         <div className="actions">
           <Link href="/topics/">Browse all writing →</Link>
-          <a href={personal.githubMain}>GitHub ↗</a>
+          <a href={personal.githubMain}>
+            GitHub <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
         </div>
       </section>
     </>

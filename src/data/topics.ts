@@ -44,14 +44,14 @@ export const TOPICS: Topic[] = [
   {
     slug: "nepse-tools",
     title: "NEPSE Tools",
-    tagline: "The software I built because NEPSE has no API.",
+    tagline: "From daily trades to a searchable archive.",
     description:
-      "How I build NEPSE tooling: floorsheet scraping, storage backends, screening dashboards and the index of every NEPSE repository I maintain.",
+      "How I collect daily NEPSE floorsheets, store transactions and build dashboards to explore them.",
     accent: "cyan",
     intro: [
-      "NEPSE does not publish an API. Everything the exchange shows you is HTML, paginated, and reshaped without warning. So before I could analyse anything, I had to build the machinery: a scraper that walks the floorsheet on every trading day, a database that keeps every transaction, and screens on top of it.",
-      "This section documents that machinery — the pipelines, the storage decisions, the dashboards, and the parts that broke. It is about code and architecture, not about which stock to buy.",
-      "Most of it is public on GitHub. Where a tool is still private, I write about how it works instead of pretending it does not exist.",
+      "Before I could compare trading days, I needed a record I could return to. I built a scraper to walk through each page of the floorsheet and archive the trades. The dashboards came later.",
+      "I keep the raw data separate from the charts. That way I can change how I compare brokers and still go back to the same set of trades.",
+      "The floorsheet archive and viewer are public. I keep my personal trading journal and screener private.",
     ],
     links: [
       { label: "NEPSE analysis overview", href: "/nepse/" },
@@ -69,15 +69,15 @@ export const TOPICS: Topic[] = [
         date: "2026-11-09",
         summary: "My workflow for comparing turnover, price zones and broker activity using Nepse Alpha charts and my NEPSE floorsheet viewer.",
         body: [
-          "I mostly use https://jagdishsah126.github.io/nepse-floorsheet-archive-Visual/ For **My Broker Analysis** and https://nepsealpha.com/trading/chart for **Charts**.",
-          "The first thing I check is **Top Turnover Stocks** and The script that came in **Top Gainer** and **Top Loser** Via Nepsealpha Chart.",
-          "The second is I check If it is at **Good Demand Zone** or **Supply Zone**.",
-          "If it is at **Demand Zone** I use https://jagdishsah126.github.io/nepse-floorsheet-archive-Visual/ which is my Custom made tool to analyze that script and If any **Broker Graph is Unusually High**.",
-          "If It Looks Suspicious that anyone has accumulated huge then **Buy It** with **risk Control** and **Tight SL** with **Averaging Once** and If Setup Failed Then Loss",
-          "If Success then Have A **Good Profit**",
-          "Please This Is My own Opinion and **Not Fully Guaranted** and Dont Invest Without Your Own Analysis.",
+          "**Where I start.** On https://nepsealpha.com/trading/chart I look at the stocks with the highest turnover, then check the biggest gainers and losers. I want to see where trading was concentrated that day.",
+          "**What the chart tells me.** I look for areas where the price previously met buying or selling pressure. When a stock comes back to a demand zone, I want to know whether broker activity has changed too.",
+          "**What the floorsheet adds.** I built https://jagdishsah126.github.io/nepse-floorsheet-archive-Visual/ to compare net quantities by broker. If one line stands out, I switch to the daily view to see whether a single session accounts for the move.",
+          "A broker can represent many clients. A large net purchase alone cannot tell me who bought the shares or why.",
+          "**Where I can be wrong.** Even when the chart and the flows seem to agree, the setup can fail. My own rules include a tight stop and averaging at most once. I can still lose money.",
+          "This is a description of my personal research. It is not a recommendation to buy or sell.",
         ],
-      },],
+      },
+    ],
   },
   {
     slug: "nepse-view",

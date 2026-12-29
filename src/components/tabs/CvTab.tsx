@@ -1,4 +1,5 @@
 "use client";
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import { Printer } from "lucide-react";
@@ -34,7 +35,9 @@ export default function CvTab() {
                 {personal.phone}
               </a>
               <a href={"https://" + personal.domain}>{personal.domain}</a>
-              <a href={personal.githubMain}>GitHub ↗</a>
+              <a href={personal.githubMain}>
+                GitHub <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
             </div>
           </div>
           <Image
@@ -86,8 +89,16 @@ export default function CvTab() {
               </ul>
             </details>
             <div className="actions">
-              {p.liveUrl && <a href={p.liveUrl}>View project ↗</a>}
-              {p.githubUrl && <a href={p.githubUrl}>Source code ↗</a>}
+              {p.liveUrl && (
+                <a href={p.liveUrl}>
+                  View project <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              )}
+              {p.githubUrl && (
+                <a href={p.githubUrl}>
+                  Source code <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              )}
             </div>
           </section>
         ))}

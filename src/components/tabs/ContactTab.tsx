@@ -1,4 +1,5 @@
 "use client";
+import { ArrowUpRight } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Copy, Send } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolioData";
@@ -20,6 +21,11 @@ export default function ContactTab() {
     } catch {
       report("Select and copy this text manually — " + value);
     }
+  }
+  function checkText(field: HTMLInputElement | HTMLTextAreaElement) {
+    field.setCustomValidity(
+      field.value.trim() ? "" : "Enter more than spaces.",
+    );
   }
   function compose(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -54,7 +60,13 @@ export default function ContactTab() {
           <small>From</small>
           <label>
             Your name
-            <input autoComplete="name" name="name" required maxLength={80} />
+            <input
+              onChange={(e) => checkText(e.currentTarget)}
+              autoComplete="name"
+              name="name"
+              required
+              maxLength={80}
+            />
           </label>
           <label>
             Your email
@@ -69,6 +81,7 @@ export default function ContactTab() {
           <label>
             Dear Jagdish,
             <textarea
+              onChange={(e) => checkText(e.currentTarget)}
               name="message"
               required
               maxLength={1200}
@@ -106,7 +119,9 @@ export default function ContactTab() {
         </aside>
       </div>
       <div className="actions">
-        <a href={personal.githubMain}>GitHub ↗</a>
+        <a href={personal.githubMain}>
+          GitHub <ArrowUpRight size={15} aria-hidden="true" />
+        </a>
         <Social />
       </div>
     </>

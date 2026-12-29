@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { Cover } from "@/components/nocturne/Frame";
 import React from "react";
 import type { Metadata } from "next";
@@ -72,7 +73,7 @@ export default async function TopicPage({
           {topic.links.map((l) =>
             l.external ? (
               <a key={l.href} href={l.href}>
-                {l.label} ↗
+                {l.label} <ArrowUpRight size={15} aria-hidden="true" />
               </a>
             ) : (
               <Link key={l.href} href={l.href}>

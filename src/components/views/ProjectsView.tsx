@@ -1,5 +1,7 @@
 "use client";
+import { ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
+import { matches } from "../nocturne/search";
 import { Search } from "lucide-react";
 import Image from "next/image";
 import moon from "../../../profile/moon.jpg";
@@ -13,6 +15,14 @@ import {
   ProjectBody,
 } from "@/types";
 
+const walkthroughs: Record<string, string> = {
+  "the-moon":
+    "Enter the poem and tap the wall in the first movement. As you move through the six scenes, try dragging the moon to change how much light reaches the page.",
+  "canteen-pwa":
+    "In the demo, lunch and dinner cost Rs. 144 together. Add one portion of masu (Rs. 75) and an omelette (Rs. 30). Open Monthly Bill to see the new total of Rs. 249.",
+  "floorsheet-visual":
+    "Pick a stock and compare the five-day and sixty-day views. Switch from cumulative to daily net quantity to see whether one large day explains a longer trend. Each broker can represent many clients.",
+};
 const previews: Record<string, typeof moon> = {
   "the-moon": moon,
   "canteen-pwa": canteen,
@@ -54,6 +64,7 @@ export default function ProjectsView() {
         const panel = document.getElementById(id);
         if (panel instanceof HTMLDetailsElement) {
           panel.open = true;
+          panel.querySelector("summary")?.focus({ preventScroll: true });
           panel.scrollIntoView({ block: "start" });
         }
       });
@@ -69,17 +80,14 @@ export default function ProjectsView() {
   const visible = projects.filter(
     (p) =>
       filters[filter](p) &&
-      [
+      matches(query, [
         p.name,
         p.tagline,
         p.codename,
         p.description,
         ...p.techStack,
         relation(p),
-      ]
-        .join(" ")
-        .toLowerCase()
-        .includes(query.trim().toLowerCase()),
+      ]),
   );
   return (
     <section className="catalog">
@@ -137,6 +145,12 @@ export default function ProjectsView() {
               {relation(p)} / {p.codename}
             </small>
             <p>{p.description}</p>
+            {walkthroughs[p.id] && (
+              <div className="walk">
+                <small>Try it yourself</small>
+                <p>{walkthroughs[p.id]}</p>
+              </div>
+            )}
             <ul>
               {p.highlights.map((h) => (
                 <li key={h}>{h}</li>
@@ -154,20 +168,25 @@ export default function ProjectsView() {
             <div className="actions">
               {p.liveUrl && (
                 <a className="letter" href={p.liveUrl}>
-                  Open project ↗
+                  Open project <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
               )}
               {["nepse-data", "my-nepse-diary"].includes(p.id) ? (
                 <small>Private repository</small>
               ) : (
-                p.githubUrl && <a href={p.githubUrl}>Source code ↗</a>
+                p.githubUrl && (
+                  <a href={p.githubUrl}>
+                    Source code <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                )
               )}
             </div>
           </div>
         </details>
       ))}
       <a className="catalogLink" href="https://url.jagdishsah.com.np/">
-        All live links across my accounts ↗
+        All live links across my accounts{" "}
+        <ArrowUpRight size={15} aria-hidden="true" />
       </a>
     </section>
   );

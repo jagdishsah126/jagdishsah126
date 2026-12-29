@@ -1,6 +1,8 @@
 "use client";
-import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { useEffect, useState, useRef } from "react";
+import { ALL_PROJECT_BODIES } from "@/data/portfolioData";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
 const day = 86400000;
 const month = 29.530588853;
@@ -52,6 +54,8 @@ export function phaseAt(t: number) {
   };
 }
 export default function Moon() {
+  const guide = useRef<HTMLDialogElement>(null);
+  const poem = ALL_PROJECT_BODIES.find((p) => p.id === "the-moon");
   const [time, set] = useState<number>();
   const [offset, move] = useState(0);
   useEffect(() => {
@@ -67,7 +71,12 @@ export default function Moon() {
         <i /> Pokhara, Nepal <span>·</span> {time ? clock.format(time) : "—"}{" "}
         NPT
       </div>
-      <div className="planet" aria-hidden="true">
+      <button
+        className="planet"
+        title="Explore the lunar cycle"
+        aria-label="Explore the lunar cycle"
+        onClick={() => guide.current?.showModal()}
+      >
         <svg viewBox="0 0 100 100">
           <defs>
             <radialGradient id="rim" cx=".36" cy=".35" r=".7">
@@ -106,15 +115,85 @@ export default function Moon() {
             />
           </g>
         </svg>
-      </div>
+      </button>
+      <dialog ref={guide} className="moonGuide" aria-label="Lunar cycle">
+        <div className="line">
+          <small>Pokhara · Nepal time</small>
+          <button
+            aria-label="Close lunar cycle"
+            onClick={() => guide.current?.close()}
+          >
+            <X />
+          </button>
+        </div>
+        <h2>
+          The moon, <em>night by night.</em>
+        </h2>
+        <p>
+          Choose a night to change the moon above the lake. The phases are
+          estimates based on a 29.53-day cycle.
+        </p>
+        <div className="week">
+          {Array.from({ length: 7 }, (_, i) => {
+            const n = Math.max(-30, Math.min(24, offset - 3)) + i;
+            const date = (time ?? epoch) + n * day;
+            const state = phaseAt(date);
+            return (
+              <button
+                key={n}
+                aria-label={calendar.format(date) + " " + state.name}
+                aria-pressed={offset === n}
+                onClick={() => move(n)}
+              >
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="48" fill="#293d53" />
+                  <path d={state.path} fill="#ffe8bd" />
+                </svg>
+                {calendar.format(date)}
+              </button>
+            );
+          })}
+        </div>
+        <label htmlFor="lunarRange">
+          {calendar.format(t)} · {phase.name} · {phase.pct}% lit
+        </label>
+        <input
+          id="lunarRange"
+          type="range"
+          min="-30"
+          max="30"
+          value={offset}
+          onChange={(e) => move(Number(e.target.value))}
+          aria-valuetext={calendar.format(t) + " " + phase.name}
+        />
+        <div className="line">
+          <button onClick={() => move(0)}>Reset to today</button>
+          <button className="letter" onClick={() => guide.current?.close()}>
+            See the sky
+          </button>
+        </div>
+        {poem?.liveUrl && (
+          <a className="inkLink" href={poem.liveUrl}>
+            Read The Lit Side <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+        )}
+      </dialog>
       <div className="lunar">
-        <div aria-live="polite">
+        <button
+          className="phaseInfo"
+          aria-live="polite"
+          aria-haspopup="dialog"
+          onClick={() => guide.current?.showModal()}
+        >
           <small>
             {offset === 0 ? "Tonight" : calendar.format(t)} · Approx.{" "}
             {time ? phase.pct : "—"}% lit
           </small>
-          <div>{time ? phase.name : "Lunar phase"}</div>
-        </div>
+          <span>
+            {time ? phase.name : "Lunar phase"}
+            <ChevronDown size={14} />
+          </span>
+        </button>
         <div className="days">
           <button
             aria-label="Previous night"

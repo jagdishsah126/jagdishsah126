@@ -16,6 +16,7 @@ const photos = [
 export default function Album() {
   const [index, select] = useState(0);
   const modal = useRef<HTMLDialogElement>(null);
+  const start = useRef<{ x: number; y: number } | null>(null);
   function step(n: number) {
     select((current) => (current + n + photos.length) % photos.length);
   }
@@ -64,6 +65,26 @@ export default function Album() {
           </button>
         </div>
         <Image
+          onTouchStart={(e) => {
+            const t = e.touches[0];
+            start.current =
+              e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null;
+          }}
+          onTouchCancel={() => {
+            start.current = null;
+          }}
+          onTouchEnd={(e) => {
+            const first = start.current;
+            start.current = null;
+            if (!first || e.touches.length) return;
+            const t = e.changedTouches[0],
+              dx = t.clientX - first.x;
+            if (
+              Math.abs(dx) > 50 &&
+              Math.abs(dx) > Math.abs(t.clientY - first.y) * 1.6
+            )
+              step(dx < 0 ? 1 : -1);
+          }}
           src={"/" + src + ".webp"}
           width={1000}
           height={780}

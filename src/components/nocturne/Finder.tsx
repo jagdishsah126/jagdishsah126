@@ -1,4 +1,5 @@
 "use client";
+import { matches } from "./search";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Search, X, ArrowUpRight } from "lucide-react";
@@ -15,6 +16,8 @@ export default function Finder({
   const modal = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [query, search] = useState("");
+  const [cursor, select] = useState(0);
+  const results = useRef<HTMLDivElement>(null);
   const items = [
     ...[["Home", "/"], ...routes, ["Contact", "/contact/"]].map(
       ([name, url]) => ({ name, url, type: "Page", terms: "" }),
@@ -39,19 +42,23 @@ export default function Finder({
       type: "Project",
       terms: [p.codename, ...p.techStack, p.tagline].join(" "),
     })),
-  ].filter((i) =>
-    [i.name, i.terms, i.type]
-      .join(" ")
-      .toLowerCase()
-      .includes(query.trim().toLowerCase()),
-  );
+  ].filter((i) => matches(query, [i.name, i.terms, i.type]));
+  function navigate(delta: number) {
+    if (!items.length) return;
+    const next = (cursor + delta + items.length) % items.length;
+    select(next);
+    results.current?.children[next]?.scrollIntoView({ block: "nearest" });
+  }
   function show() {
     search("");
+    select(0);
+    if (results.current) results.current.scrollTop = 0;
     modal.current?.showModal();
     input.current?.focus();
   }
   useEffect(() => {
     function open(e: KeyboardEvent) {
+      if (document.querySelector("dialog[open]")) return;
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         show();
@@ -78,13 +85,27 @@ export default function Finder({
             placeholder="Find a project, page or article"
             aria-label="Search portfolio"
             value={query}
-            onChange={(e) => search(e.target.value)}
+            aria-controls="matches"
+            aria-describedby="searchCount"
+            onChange={(e) => {
+              search(e.target.value);
+              select(0);
+              if (results.current) results.current.scrollTop = 0;
+            }}
             onKeyDown={(e) => {
               if (e.key === "Escape") {
                 e.preventDefault();
                 modal.current?.close();
               }
-              if (e.key === "Enter") modal.current?.querySelector("a")?.click();
+              if (e.nativeEvent.isComposing) return;
+              if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                e.preventDefault();
+                navigate(e.key === "ArrowDown" ? 1 : -1);
+              }
+              if (e.key === "Enter") {
+                e.preventDefault();
+                results.current?.querySelectorAll("a")[cursor]?.click();
+              }
             }}
           />
           <button
@@ -94,13 +115,18 @@ export default function Finder({
             <X />
           </button>
         </div>
-        <div className="results">
+        <small id="searchCount" role="status">
+          {items.length} results · ↑ ↓ choose · Enter opens{" "}
+          <span className="sr-only">{items[cursor]?.name}</span>
+        </small>
+        <div className="results" id="matches" ref={results}>
           {!items.length && (
             <p role="status">No matches. Try Python, moon or CV.</p>
           )}
-          {items.map((i) => (
+          {items.map((i, index) => (
             <Link
               key={i.url}
+              data-picked={cursor === index}
               href={i.url}
               onClick={() => {
                 modal.current?.close();
@@ -118,7 +144,7 @@ export default function Finder({
               }}
             >
               <small>{i.type}</small>
-              <span>{i.name}</span>
+              <span>{i.name.replace(/[_-]/g, " ")}</span>
               <ArrowUpRight size={16} />
             </Link>
           ))}

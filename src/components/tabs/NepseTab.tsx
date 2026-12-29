@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import chart from "../../../profile/broker-flow.jpg";
@@ -9,11 +10,7 @@ export default function NepseTab() {
   const viewer = data.moons.find((p) => p.id === "floorsheet-visual")!;
   return (
     <>
-      <Cover
-        kicker="03 / Nepal Stock Exchange"
-        title="Market"
-        accent="notes."
-      >
+      <Cover kicker="03 / Nepal Stock Exchange" title="Market" accent="notes.">
         Every day of trading leaves a record. I archive those records and build
         tools to follow the flow of shares through Nepal’s brokers.
       </Cover>
@@ -26,9 +23,11 @@ export default function NepseTab() {
             a public archive.
           </p>
           <a className="inkLink" href={archive.liveUrl}>
-            Browse the data ↗
+            Browse the data <ArrowUpRight size={15} aria-hidden="true" />
           </a>
-          <a href={archive.githubUrl}>Pipeline source ↗</a>
+          <a href={archive.githubUrl}>
+            Pipeline source <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
         </aside>
         <section>
           <small>02 / Explore</small>
@@ -47,9 +46,11 @@ export default function NepseTab() {
           </a>
           <div className="actions">
             <a className="letter" href={viewer.liveUrl}>
-              Open viewer ↗
+              Open viewer <ArrowUpRight size={15} aria-hidden="true" />
             </a>
-            <a href={viewer.githubUrl}>Source code ↗</a>
+            <a href={viewer.githubUrl}>
+              Source code <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
           </div>
           <small>Example from the archive · no live prices</small>
         </section>

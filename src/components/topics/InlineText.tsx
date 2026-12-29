@@ -12,6 +12,11 @@ import React from "react";
  * Everything else is rendered verbatim, including its original capitalisation.
  */
 
+const labels: Record<string, string> = {
+  "https://nepsealpha.com/trading/chart": "Nepse Alpha",
+  "https://jagdishsah126.github.io/nepse-floorsheet-archive-Visual/":
+    "the NEPSE Broker Flow viewer",
+};
 const URL_RE = /(https?:\/\/[^\s]+)/g;
 const BOLD_RE = /(\*\*[^*]+\*\*)/g;
 const TRAILING_PUNCTUATION = /[.,;:!?)\]]+$/;
@@ -32,7 +37,7 @@ function withLinks(text: string, key: string): React.ReactNode[] {
     return (
       <React.Fragment key={`${key}-l${i}`}>
         <a href={url} target="_blank" rel="noopener noreferrer">
-          {url}
+          {labels[url] ?? url}
         </a>
         {tail}
       </React.Fragment>
