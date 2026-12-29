@@ -23,7 +23,7 @@ const NAV_ITEMS: {
   label: string;
   icon: React.ComponentType<{ className?: string }>;
 }[] = [
-  { id: "home", href: "/", label: "Hub", icon: Sparkles },
+  { id: "home", href: "/", label: "Home", icon: Sparkles },
   { id: "journey", href: "/about/", label: "Journey", icon: Compass },
   { id: "projects", href: "/projects/", label: "Projects", icon: FolderGit2 },
   { id: "nepse", href: "/nepse/", label: "NEPSE", icon: TrendingUp },

@@ -25,6 +25,7 @@ const { TOPICS } = await import("data:text/javascript;base64," + Buffer.from(out
 const ROUTES = [
   { path: "/", priority: "1.0", changefreq: "weekly" },
   { path: "/projects/", priority: "0.9", changefreq: "monthly" },
+  { path: "/universe/", priority: "0.6", changefreq: "monthly" },
   { path: "/nepse/", priority: "0.9", changefreq: "weekly" },
   { path: "/cv/", priority: "0.9", changefreq: "monthly" },
   { path: "/about/", priority: "0.8", changefreq: "monthly" },

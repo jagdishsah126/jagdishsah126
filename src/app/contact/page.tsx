@@ -1,8 +1,6 @@
-import React from "react";
 import type { Metadata } from "next";
 import ContactTab from "../../components/tabs/ContactTab";
 import JsonLd from "../../components/seo/JsonLd";
-import PageTopBar from "../../components/navigation/PageTopBar";
 import { breadcrumb, ogImage } from "../../utils/schema";
 
 export const metadata: Metadata = {
@@ -21,10 +19,13 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="w-full flex flex-col items-center pt-4">
-      <JsonLd data={breadcrumb([{ name: "Hub", path: "/" }, { name: "Contact", path: "/contact/" }])} />
-
-      <PageTopBar path="jagdishsah.com.np/contact" accentClass="text-cyan-400" />
+    <div className="sheet inside">
+      <JsonLd
+        data={breadcrumb([
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact/" },
+        ])}
+      />
 
       <ContactTab />
     </div>

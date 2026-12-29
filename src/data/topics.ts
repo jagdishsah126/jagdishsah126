@@ -33,8 +33,6 @@ export type Topic = {
   tagline: string;
   /** Meta description for the topic page. */
   description: string;
-  /** Card and header colours. Keep in sync with ACCENT_CLASSES in the page. */
-  accent: "cyan" | "violet" | "emerald" | "amber" | "rose";
   intro: string[];
   links: TopicLink[];
   posts: TopicPost[];
@@ -47,7 +45,6 @@ export const TOPICS: Topic[] = [
     tagline: "The software I built because NEPSE has no API.",
     description:
       "How I build NEPSE tooling: floorsheet scraping, storage backends, screening dashboards and the index of every NEPSE repository I maintain.",
-    accent: "cyan",
     intro: [
       "NEPSE does not publish an API. Everything the exchange shows you is HTML, paginated, and reshaped without warning. So before I could analyse anything, I had to build the machinery: a scraper that walks the floorsheet on every trading day, a database that keeps every transaction, and screens on top of it.",
       "This section documents that machinery — the pipelines, the storage decisions, the dashboards, and the parts that broke. It is about code and architecture, not about which stock to buy.",
@@ -77,7 +74,8 @@ export const TOPICS: Topic[] = [
           "If Success then Have A **Good Profit**",
           "Please This Is My own Opinion and **Not Fully Guaranted** and Dont Invest Without Your Own Analysis.",
         ],
-      },],
+      },
+    ],
   },
   {
     slug: "nepse-view",
@@ -85,7 +83,6 @@ export const TOPICS: Topic[] = [
     tagline: "How I read the market, including where I was wrong.",
     description:
       "My read on the Nepal Stock Exchange: broker concentration, sector momentum, liquidity and market regime, written before the outcome is known.",
-    accent: "violet",
     intro: [
       "A view is only worth something if it is dated and checkable. Everything here is written before the outcome is known, and it stays up afterwards — the calls that went wrong included.",
       "I read NEPSE through transaction data rather than tips. Broker concentration in the floorsheet, volume expansion in a sector, whether a move is backed by real liquidity or by a thin float — those are the questions I actually ask. Nepal's market is small enough that a handful of brokers can move a stock, and the floorsheet shows it before the price does.",
@@ -104,7 +101,6 @@ export const TOPICS: Topic[] = [
     tagline: "The rules I execute, and the ones I break.",
     description:
       "My NEPSE trading framework: short-term swing horizon, liquidity filters, broker tracking, risk-reward discipline and a written journal.",
-    accent: "emerald",
     intro: [
       "Strategy is the part you decide in advance so that you are not deciding while the price is moving. Mine is short-term swing positioning on a one to two week horizon, on liquid stocks showing clear sector momentum.",
       "Three filters do most of the work: is the move backed by volume, is the float deep enough to exit, and is a broker accumulating or distributing. Everything else — indicators, chart patterns — only refines those three answers.",
@@ -123,7 +119,6 @@ export const TOPICS: Topic[] = [
     tagline: "Siraha, Bardiya, Pokhara, and the space between.",
     description:
       "Where I come from: Bishnupur in Siraha, a childhood in Bardiya, school in Mirchaiya, +2 in Lalitpur and hostel life in Pokhara.",
-    accent: "amber",
     intro: [
       "My home is Bishnupur in Siraha, in the eastern Terai. I spent part of my childhood in Bardiya, where my father was posted as a government science teacher, and did my schooling at Sagarmatha Higher Secondary in Mirchaiya before moving to Lalitpur for +2.",
       "My father taught me to look at the world through evidence — to ask why something works before accepting that it does. That habit turned into engineering, and eventually into market data.",
@@ -142,7 +137,6 @@ export const TOPICS: Topic[] = [
     tagline: "BCT at IOE WRC, and what I am building toward.",
     description:
       "My career path: Computer Engineering at IOE WRC Pokhara, data engineering, financial technology and agentic AI systems.",
-    accent: "rose",
     intro: [
       "I am in my third semester of Computer Engineering at IOE Western Regional Campus in Pokhara, with no backlogs. Before that, +2 Science at Prasadi Academy with a 3.69 GPA.",
       "The work I want to be doing sits where data engineering meets finance. NEPSE is the laboratory: messy HTML, no API, a thin market, and a real need for better tooling. Building for it has taught me scraping at scale, storage design, and how to make a number trustworthy.",

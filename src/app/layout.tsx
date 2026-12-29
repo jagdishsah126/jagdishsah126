@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Fira_Code, Caveat } from "next/font/google";
+import { Plus_Jakarta_Sans, Fira_Code, Caveat, Fraunces } from "next/font/google";
 import "./globals.css";
-import Starfield from "../components/cosmic/Starfield";
-import AuroraGlow from "../components/cosmic/AuroraGlow";
-import GlassDock from "../components/navigation/GlassDock";
+import "./postcard.css";
+import "./pages.css";
+import { ogImage, SITE_URL } from "../utils/schema";
+import Masthead from "../components/postcards/Masthead";
 import SiteFooter from "../components/navigation/SiteFooter";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -26,17 +27,16 @@ const caveat = Caveat({
   display: "swap",
 });
 
-const SITE_URL = "https://jagdishsah.com.np";
-const OG_IMAGE = {
-  url: "/og/home.jpg",
-  width: 1200,
-  height: 630,
-  alt: "Jagdish Sah — Computer Engineering Student and NEPSE Market Analyst",
-};
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-fraunces",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Jagdish Sah — Computer Engineering Student & NEPSE Analyst",
+  title: "Jagdish Sah — Postcards from Nepal",
   description:
     "Computer Engineering student at IOE WRC Pokhara and NEPSE market analyst from Siraha, Nepal. Projects, market research and official CV.",
   authors: [{ name: "Jagdish Sah", url: SITE_URL }],
@@ -46,14 +46,14 @@ export const metadata: Metadata = {
     canonical: SITE_URL + "/",
   },
   openGraph: {
-    title: "Jagdish Sah — Computer Engineering Student & NEPSE Analyst",
+    title: "Jagdish Sah — Postcards from Nepal",
     description:
       "Projects, NEPSE market research and CV of Jagdish Sah, Computer Engineering student at IOE WRC Pokhara.",
     url: SITE_URL + "/",
-    siteName: "Jagdish Universe",
+    siteName: "Postcards from Nepal",
     locale: "en_US",
     type: "website",
-    images: [OG_IMAGE],
+    images: [ogImage("home", "Jagdish Sah — Postcards from Nepal, Phewa Lake at sunrise")],
   },
   twitter: {
     // Card type only. Title, description and image fall through to the page's
@@ -85,8 +85,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#03050c",
-  colorScheme: "dark",
+  themeColor: "#f8f4e9",
+  colorScheme: "light",
 };
 
 const jsonLd = {
@@ -174,8 +174,8 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": SITE_URL + "/#website",
       url: SITE_URL + "/",
-      name: "Jagdish Sah — Personal Universe",
-      description: "Personal Hub, Interactive Projects, and Official CV of Jagdish Sah",
+      name: "Jagdish Sah — Postcards from Nepal",
+      description: "Projects, writing and CV of Jagdish Sah in Pokhara, Nepal",
       publisher: {
         "@id": SITE_URL + "/#person",
       },
@@ -191,30 +191,25 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} ${fira.variable} ${caveat.variable}`}
+      className={`${jakarta.variable} ${fira.variable} ${caveat.variable} ${fraunces.variable}`}
     >
-      <body className="antialiased min-h-screen bg-space-void text-slate-100 relative selection:bg-cyan-500/30 selection:text-cyan-200">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-cyan-500 focus:text-slate-950 focus:font-mono focus:text-xs focus:font-bold focus:shadow-lg"
-        >
+      <body className="antialiased">
+        <a className="skip-link" href="#main-content">
           Skip to main content
         </a>
-        <Starfield />
-        <AuroraGlow />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <div className="site-shell relative z-10 flex min-h-screen flex-col pb-28">
-          <main id="main-content" className="flex flex-1 flex-col">
-            {children}
-          </main>
-          <SiteFooter />
-        </div>
-        <GlassDock />
-        <Analytics />
-        <SpeedInsights />
+        <Masthead />
+        <main id="main-content">{children}</main>
+        <SiteFooter />
+        {process.env.VERCEL && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </body>
     </html>
   );

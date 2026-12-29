@@ -31,48 +31,24 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-space);
-  color: #f1f5f9;
-  color-scheme: dark;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
 
 body {
-  background-color: var(--bg-space);
-  color: #f1f5f9;
-  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
   min-height: 100vh;
-  overflow-x: hidden;
-  overflow-x: clip;
 }
 
-/* Keep keyboard focus clearly visible on the dark canvas everywhere. */
 :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
-  outline: 2px solid rgba(56, 189, 248, 0.9) !important;
-  outline-offset: 2px;
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
-/* Custom Scrollbar */
-html {
-  scrollbar-color: rgba(56, 189, 248, 0.3) #03050c;
-}
-::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
-}
-
-::-webkit-scrollbar-track {
-  background: #03050c;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(56, 189, 248, 0.25);
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(56, 189, 248, 0.55);
+.universe {
+  --focus: #38bdf8;
+  color-scheme: dark;
+  overflow-x: clip;
 }
 
 /* Cosmic Glass & Gradient Utilities
@@ -135,20 +111,6 @@ html {
   animation: ui-enter 200ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
-html {
-  scroll-padding-bottom: 6rem;
-}
-
-/* Slightly stronger secondary text on the white paper preview. */
-.cv-paper .opacity-60 {
-  opacity: 0.72;
-}
-
-.cv-paper .opacity-50 {
-  opacity: 0.65;
-}
-
-/* Avoid a subtle horizontal jitter when the vertical scrollbar locks. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -166,106 +128,6 @@ html {
   .starfield-canvas,
   .hyperspace-warp {
     display: none !important;
-  }
-}
-
-/* PRINT STYLES FOR CV */
-@page {
-  size: A4;
-  margin: 12mm;
-}
-
-@media print {
-  html,
-  body {
-    background: #ffffff !important;
-    color: #111827 !important;
-    padding: 0 !important;
-    margin: 0 !important;
-  }
-
-  body {
-    font-size: 11pt !important;
-    line-height: 1.4 !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-
-  .site-shell {
-    padding-bottom: 0 !important;
-    min-height: 0 !important;
-    display: block !important;
-  }
-
-  .cv-page,
-  .cv-page-content {
-    max-width: none !important;
-    width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-
-  .no-print,
-  nav,
-  button,
-  .dock-container,
-  .starfield-canvas,
-  .aurora-lights,
-  .hyperspace-warp {
-    display: none !important;
-  }
-
-  .cv-printable-area {
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #ffffff !important;
-    color: #111827 !important;
-    box-shadow: none !important;
-    border: none !important;
-    border-radius: 0 !important;
-  }
-
-  .cv-printable-area * {
-    color: #111827 !important;
-    border-color: #e5e7eb !important;
-    box-shadow: none !important;
-    background-color: transparent !important;
-    text-shadow: none !important;
-  }
-
-  .cv-printable-area .cv-card {
-    background: #ffffff !important;
-    border: 1px solid #d1d5db !important;
-    box-shadow: none !important;
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  .cv-printable-area .cv-badge {
-    border: 1px solid #9ca3af !important;
-    color: #374151 !important;
-    background: #f3f4f6 !important;
-  }
-
-  .cv-printable-area a {
-    text-decoration: underline !important;
-    color: #1d4ed8 !important;
-  }
-
-  .cv-printable-area .cv-accent-cyan {
-    color: #0e7490 !important;
-  }
-
-  .cv-printable-area .cv-accent-emerald {
-    color: #047857 !important;
-  }
-
-  h1,
-  h2,
-  h3 {
-    break-after: avoid;
-    page-break-after: avoid;
   }
 }
 
@@ -289,5 +151,5 @@ html {
     min-height: 44px;
   }
   .dock-container svg { width: 18px; height: 18px; }
-  html { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  html:has(.universe) { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
 }

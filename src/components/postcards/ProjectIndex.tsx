@@ -1,0 +1,276 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowRight, ArrowUpRight, Link2, LockKeyhole, Plus, Search, Shuffle } from "lucide-react";
+import { ALL_PROJECT_BODIES } from "../../data/portfolioData";
+import type { ProjectCategory } from "../../types";
+import brokerFlow from "../../../profile/broker-flow.jpg";
+import moon from "../../../profile/moon.jpg";
+
+const categories: Record<ProjectCategory, string> = {
+  data: "Markets",
+  web: "Web",
+  system: "Desktop",
+  creative: "Creative",
+  extension: "Extensions",
+  academic: "Coursework",
+};
+
+const previews = new Map([
+  [
+    "floorsheet-visual",
+    { image: brokerFlow, alt: "Cumulative shares by broker over 60 trading days" },
+  ],
+  ["the-moon", { image: moon, alt: "Opening scene of the interactive poem The Lit Side" }],
+]);
+
+const projects = ALL_PROJECT_BODIES.map((project, index) => ({
+  ...project,
+  number: String(index + 1).padStart(2, "0"),
+  keywords: [
+    project.name,
+    project.id.replace(/-/g, " "),
+    project.githubUrl?.split("/").pop(),
+    project.tagline,
+    project.description,
+    project.codename,
+    ...project.techStack,
+  ]
+    .join(" ")
+    .toLowerCase(),
+}));
+
+export default function ProjectIndex({ standalone = false }: { standalone?: boolean }) {
+  const [filter, setFilter] = useState("All");
+  const [query, setQuery] = useState("");
+  const [open, setOpen] = useState("");
+  const [copyMessage, setCopyMessage] = useState("");
+  const Heading = standalone ? "h1" : "h2";
+  const words = query.toLowerCase().trim().split(/\s+/);
+  const visible = projects.filter(
+    (p) =>
+      (filter === "All" ||
+        categories[p.category] === filter ||
+        (filter === "Featured" && p.isFlagship)) &&
+      words.every((word) => p.keywords.includes(word)),
+  );
+
+  // Shared links must also work on first load, after back/forward and across routes.
+  useEffect(() => {
+    function revealHash() {
+      const id = window.location.hash.slice(1);
+      if (!projects.some((p) => p.id === id)) return;
+      setQuery("");
+      setFilter("All");
+      setOpen(id);
+      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "start" }));
+    }
+    revealHash();
+    window.addEventListener("hashchange", revealHash);
+    return () => window.removeEventListener("hashchange", revealHash);
+  }, []);
+
+  function select(id: string) {
+    setOpen(id);
+    setCopyMessage("");
+    const url = new URL(window.location.href);
+    if (id || projects.some((p) => p.id === url.hash.slice(1))) {
+      url.hash = id || "work";
+      window.history.replaceState(window.history.state, "", url);
+    }
+  }
+
+  function toggle(id: string) {
+    if (id === open) {
+      select("");
+      return;
+    }
+    select(id);
+    // Collapsing an earlier, taller row can move the new selection offscreen.
+    requestAnimationFrame(() => {
+      const button = document.getElementById(id);
+      if (!button) return;
+      const bounds = button.getBoundingClientRect();
+      if (bounds.top < 0 || bounds.bottom > window.innerHeight - 150) {
+        button.scrollIntoView({ block: "start" });
+      }
+    });
+  }
+
+  async function copyLink(id: string) {
+    const url = new URL(`/projects/#${id}`, window.location.origin);
+    try {
+      await navigator.clipboard.writeText(url.href);
+      setCopyMessage("Project link copied.");
+    } catch {
+      setCopyMessage(`Copy this link manually — ${url.href}`);
+    }
+  }
+
+  function surprise() {
+    const choices = visible.filter((project) => project.id !== open);
+    const list = choices.length ? choices : visible;
+    const next = list[Math.floor(Math.random() * list.length)];
+    if (!next) return;
+    select(next.id);
+    requestAnimationFrame(() => {
+      const button = document.getElementById(next.id);
+      button?.focus({ preventScroll: true });
+      button?.scrollIntoView({ block: "start" });
+    });
+  }
+
+  return (
+    <section id="work" aria-labelledby="project-heading">
+      <div className="index-title">
+        <Heading id="project-heading" className="display">
+          Project index <sup aria-hidden="true">{projects.length}</sup>
+        </Heading>
+        <button className="shuffle" onClick={surprise} disabled={!visible.length}>
+          <Shuffle size={17} /> Surprise me
+        </button>
+      </div>
+      <div className="toolbar">
+        <div className="filters" role="group" aria-label="Filter projects">
+          {["All", ...Object.values(categories), ...(standalone ? ["Featured"] : [])].map(
+            (label) => (
+              <button
+                key={label}
+                aria-pressed={filter === label}
+                onClick={() => {
+                  setFilter(label);
+                  select("");
+                }}
+              >
+                {label}
+              </button>
+            ),
+          )}
+        </div>
+        <label className="project-search">
+          <Search size={17} />
+          <input
+            type="search"
+            placeholder="Search projects"
+            aria-label="Search projects and technologies"
+            value={query}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              select("");
+            }}
+          />
+        </label>
+      </div>
+      <p className="result-count" role="status">
+        {visible.length !== projects.length &&
+          `Showing ${visible.length} of ${projects.length} projects`}
+      </p>
+      {!visible.length && (
+        <div className="empty">
+          <p>No projects match those filters.</p>
+          <button
+            className="text-link"
+            onClick={() => {
+              setQuery("");
+              setFilter("All");
+            }}
+          >
+            Clear search and filters
+          </button>
+        </div>
+      )}
+      {visible.map((p) => {
+        const active = p.id === open;
+        const preview = previews.get(p.id);
+        return (
+          <div className="entry" key={p.id}>
+            <button
+              className="entry-title"
+              id={p.id}
+              aria-expanded={active}
+              aria-controls={`details-${p.id}`}
+              onClick={() => toggle(p.id)}
+            >
+              <span className="serial">{p.number}</span>
+              <span>{p.name}</span>
+              <span className="category">{categories[p.category]}</span>
+              <Plus size={23} aria-hidden="true" />
+            </button>
+            <div className="project-details" id={`details-${p.id}`} hidden={!active}>
+              <div>
+                <p>{p.description}</p>
+                {standalone && (
+                  <ul>
+                    {p.highlights.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                )}
+                <p className="stack">
+                  {p.status} · {p.techStack.join(" · ")}
+                </p>
+                <div className="inline-links">
+                  {p.liveUrl && (
+                    <a href={p.liveUrl}>
+                      {p.id === "nepse-floorsheet" ? "Browse data" : "Open project"}{" "}
+                      <ArrowUpRight size={16} />
+                    </a>
+                  )}
+                  {p.githubUrl && (
+                    <a href={p.githubUrl}>
+                      Source code <ArrowUpRight size={16} />
+                    </a>
+                  )}
+                  {p.privateSource && (
+                    <span>
+                      <LockKeyhole size={15} /> Private project
+                    </span>
+                  )}
+                  {standalone ? (
+                    <button onClick={() => copyLink(p.id)}>
+                      <Link2 size={16} />
+                      Copy link
+                    </button>
+                  ) : (
+                    <Link href={`/projects/#${p.id}`}>
+                      Project details <ArrowRight size={16} />
+                    </Link>
+                  )}
+                </div>
+                {active && standalone && (
+                  <p role="status" className="copy-status">
+                    {copyMessage}
+                  </p>
+                )}
+              </div>
+              {active && preview && (
+                <Image
+                  className="preview"
+                  src={preview.image}
+                  alt={preview.alt}
+                  sizes="(max-width: 760px) 90vw, 320px"
+                />
+              )}
+            </div>
+          </div>
+        );
+      })}
+      <div className="inline-links more-projects">
+        {standalone ? (
+          <a href="https://url.jagdishsah.com.np/">
+            Live project directory <ArrowUpRight size={16} />
+          </a>
+        ) : (
+          <Link href="/projects/">
+            Full project catalogue <ArrowRight size={16} />
+          </Link>
+        )}
+        <Link href="/universe/">
+          Explore the planetarium <ArrowRight size={16} />
+        </Link>
+      </div>
+    </section>
+  );
+}

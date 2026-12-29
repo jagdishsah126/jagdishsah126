@@ -33,7 +33,7 @@ function withLinks(text: string, key: string): React.ReactNode[] {
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-cyan-300 underline decoration-cyan-400/40 underline-offset-2 break-words hover:text-cyan-200 hover:decoration-cyan-300"
+          className="article-link"
         >
           {url}
         </a>
@@ -48,7 +48,7 @@ export default function InlineText({ text }: { text: string }) {
     <>
       {text.split(BOLD_RE).map((segment, i) =>
         i % 2 === 1 ? (
-          <strong key={`b${i}`} className="font-semibold text-white">
+          <strong key={`b${i}`}>
             {segment.slice(2, -2)}
           </strong>
         ) : (

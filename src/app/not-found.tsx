@@ -1,16 +1,35 @@
-import React from "react";
 import type { Metadata } from "next";
-import NotFoundView from "../components/views/NotFoundView";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Page Not Found — Jagdish Sah",
-  description: "That page does not exist. Return to the Jagdish Sah universe hub.",
-  // Next emits its own `noindex` for the not-found route, but the root layout's
-  // `index, follow` is inherited here too, so the page would ship two
-  // contradictory tags. Restating it makes both agree.
+  title: "Page not found — Jagdish Sah",
   robots: { index: false, follow: true },
 };
 
 export default function NotFound() {
-  return <NotFoundView />;
+  return (
+    <div className="sheet inside">
+      <div className="page-intro">
+        <p className="kicker">404 · Return to sender</p>
+        <h1 className="display">
+          Address <em>unknown</em>
+        </h1>
+        <p>
+          I couldn’t find that page. Try the project index or take a detour through the planetarium.
+        </p>
+        <div className="inline-links">
+          <Link className="pill" href="/">
+            Back home
+          </Link>
+          <Link href="/projects/">
+            Projects <ArrowRight size={16} />
+          </Link>
+          <Link href="/universe/">
+            Planetarium <ArrowRight size={16} />
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
 }

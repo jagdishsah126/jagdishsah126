@@ -1,93 +1,139 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import React, { useState } from "react";
-import { ArrowUpRight, ArrowDown, RotateCw, Mountain, Mail, Plus, Shuffle } from "lucide-react";
-import { PORTFOLIO_DATA as data } from "../data/portfolioData";
-import "./postcard.css";
+import { useState } from "react";
+import { ArrowRight, Moon, RotateCw, Sun } from "lucide-react";
+import { PORTFOLIO_DATA } from "../data/portfolioData";
+import sunrise from "../../public/phewa.webp";
+import moonrise from "../../public/phewa-night.webp";
 
-const { personal, journey, planets, moons, comets } = data;
-const projects = [...planets, ...moons, ...comets];
-const labels = { data: "Markets", web: "Web", system: "Desktop", creative: "Creative", extension: "Extensions", academic: "Coursework" };
-const number = (n: number) => String(n).padStart(2, "0");
+const { journey } = PORTFOLIO_DATA;
+const scenes = [
+  {
+    src: sunrise,
+    label: "Sunrise",
+    icon: Sun,
+    alt: "A red sailboat on Phewa Lake beneath Machhapuchhre at sunrise.",
+  },
+  {
+    src: moonrise,
+    label: "Moonrise",
+    icon: Moon,
+    alt: "Moonlight on Phewa Lake beneath Machhapuchhre in Pokhara.",
+  },
+];
+
+function Postmark() {
+  return (
+    <svg className="postmark" viewBox="0 0 184 110" aria-hidden="true">
+      <g stroke="currentColor" fill="none" strokeWidth="2">
+        <circle cx="128" cy="55" r="50" />
+        <circle cx="128" cy="55" r="46" strokeWidth="1" />
+        <circle cx="128" cy="55" r="29" />
+        <path id="postmark-city" d="M91 55a37 37 0 0 1 74 0" stroke="none" />
+        <path id="postmark-country" d="M86 55a42 42 0 0 0 84 0" stroke="none" />
+        <path d="m106 64 15-19 7 9 9-12 14 22Zm10 6h24m-19 5h14" />
+        {[36, 46, 56, 66].map((y) => (
+          <path key={y} d={`M2 ${y}q12 -8 24 0t24 0t24 0t24 0`} />
+        ))}
+      </g>
+      <g fill="currentColor" textAnchor="middle">
+        <text>
+          <textPath href="#postmark-city" startOffset="50%">
+            POKHARA
+          </textPath>
+        </text>
+        <text>
+          <textPath href="#postmark-country" startOffset="50%">
+            NEPAL
+          </textPath>
+        </text>
+        <circle cx="90" cy="59" r="2.5" />
+        <circle cx="166" cy="59" r="2.5" />
+        <circle cx="129" cy="40" r="4" />
+      </g>
+    </svg>
+  );
+}
 
 export default function Postcard() {
-  const [back, flip] = useState(false);
-  const [stop, visit] = useState(0);
-  const [filter, choose] = useState("All");
-  const [open, expand] = useState("");
+  const [back, setBack] = useState(false);
+  const [stop, setStop] = useState(0);
+  const [scene, setScene] = useState(0);
   const place = journey[stop];
-  const visible = projects.filter(p => filter === "All" || labels[p.category] === filter);
-  function surprise() {
-    const options = projects.filter(p => p.id !== open);
-    const id = options[Math.floor(Math.random() * options.length)].id;
-    choose("All");
-    expand(id);
-    requestAnimationFrame(() => document.getElementById(id)?.focus());
-  }
+  const view = scenes[scene];
 
-  return <article className="post" id="top">
-    <div className="paper">
-      <nav aria-label="Portfolio">
-        <a className="mark" href="#top"><Mountain size={32} /> <span>Postcards<br/>from Nepal</span></a>
-        <a href="#work">Projects</a><Link href="/cv/">CV</Link>
-        <a className="letter" href="#write"><Mail size={17}/> Contact</a>
-      </nav>
-      <div className="intro">
-        <div><small>पोखरा &nbsp; / &nbsp; Pokhara, Nepal</small>
-          <h1>{personal.preferredName} <em>Sah</em></h1>
-        </div>
-        <p>I study computer engineering at IOE WRC. I build tools for Nepal’s stock market, apps for hostel life, and the occasional poem you can touch.</p>
-      </div>
-      <section className="card" aria-label="Postcard from Pokhara">
-        {back ? <div className="reverse" key="back">
-          <div className="story" aria-live="polite">
-            <small>Stop {number(stop + 1)} / {number(journey.length)} · {place.period}</small>
-            <h2>{place.location.split(",")[0]}</h2>
+  return (
+    <section className="postcard" aria-label="Postcard from Pokhara">
+      {back ? (
+        <div className="reverse" id="card-face" key="story">
+          <div className="story" aria-live="polite" aria-atomic="true">
+            <p className="kicker">{place.period}</p>
+            <h2 className="display">{place.location.split(",")[0]}</h2>
             <p>{place.description}</p>
+            <Link href="/about/" className="text-link">
+              My full journey <ArrowRight size={16} />
+            </Link>
           </div>
-          <div className="route">
-            <small>My journey through Nepal</small>
-            {journey.map((j,i) => <button key={j.period} aria-pressed={i===stop} onClick={()=>visit(i)}>
-              {number(i+1)} &nbsp; {j.location.split(",")[0]}</button>)}
+          <div className="route" role="group" aria-label="Stops on my journey">
+            {journey.map((step, index) => (
+              <button
+                key={step.location}
+                aria-pressed={stop === index}
+                aria-label={`Stop ${index + 1}, ${step.location}`}
+                onClick={() => setStop(index)}
+              >
+                <span>0{index + 1}</span>
+                <span>{step.location.split(",")[0]}</span>
+              </button>
+            ))}
           </div>
-        </div> : <div key="front" className="scene" role="img" aria-label="Illustration of a red sailboat on Phewa Lake under Machhapuchhre at sunrise"/>}
-        <div className="caption">
-          <small>{back ? "02 / 02   •   Along the way" : "01 / 02   •   Phewa Lake"}</small>
-          <button onClick={()=>flip(!back)}><RotateCw size={17}/>{back ? "See the lake" : "Flip for my story"}</button>
         </div>
-      </section>
-      <section id="work">
-        <div className="line"><h2>Project index <sup>{projects.length}</sup></h2>
-          <button onClick={surprise}><Shuffle size={17}/> Surprise me</button></div>
-        <div className="filters" aria-label="Filter projects" role="group">
-          {["All", ...Object.values(labels)].map(f=><button key={f} aria-pressed={filter===f} onClick={()=>{choose(f);expand("");}}>{f}</button>)}
+      ) : (
+        <div className="scene" id="card-face" key="lake" data-night={scene === 1}>
+          <Image
+            quality={88}
+            key={view.label}
+            src={view.src}
+            alt={view.alt}
+            fill
+            sizes="(max-width: 650px) 205vw, (max-width: 1244px) 95vw, 1120px"
+            priority={scene === 0}
+            loading={scene === 1 ? "eager" : undefined}
+            placeholder="blur"
+          />
+          <Postmark />
         </div>
-        {visible.map(p=>{
-          const active = p.id===open;
-          const privateRepo = ["nepse-data","my-nepse-diary"].includes(p.id);
-          return <div className="entry" key={p.id}>
-            <button id={p.id} aria-expanded={active} onClick={()=>expand(active?"":p.id)}>
-              <small>{number(projects.indexOf(p)+1)}</small>
-              <strong>{p.name.replace(/[_-]/g," ")}</strong>
-              <small>{labels[p.category]}</small><Plus size={23}/>
-            </button>
-            {active && <div className="notes">
-              <p>{p.description}</p>
-              <small>{p.techStack.join("  ·  ")}</small>
-              <div>{p.liveUrl && <a href={p.liveUrl}>Open project <ArrowUpRight size={16}/></a>}
-                {privateRepo ? <small>Private project</small> : p.githubUrl && <a href={p.githubUrl}>Source code <ArrowUpRight size={16}/></a>}
-              </div>
-            </div>}
-          </div>;
-        })}
-      </section>
-      <section id="write">
-        <small>Return address &nbsp; / &nbsp; {personal.hometown}</small>
-        <h2>Write back.</h2>
-        <a href={"mailto:"+personal.email}>{personal.email} <ArrowUpRight/></a>
-        <div className="links"><a href={personal.githubMain}>GitHub ↗</a><Link href="/topics/">Writing</Link><Link href="/nepse/">NEPSE</Link><Link href="/spaces/">Spaces</Link><a href="#top">Top <ArrowDown size={15} style={{transform:"rotate(180deg)"}}/></a></div>
-      </section>
-    </div>
-  </article>;
+      )}
+      <div className="caption">
+        {back ? (
+          <span className="hand">My journey through Nepal</span>
+        ) : (
+          <>
+            <div className="scene-control" role="group" aria-label="Time of day">
+              {scenes.map(({ label, icon: Icon }, index) => (
+                <button
+                  key={label}
+                  title={label}
+                  aria-label={label}
+                  aria-pressed={scene === index}
+                  onClick={() => setScene(index)}
+                >
+                  <Icon size={19} aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+            <span className="hand" aria-live="polite">
+              {view.label} on Phewa Lake
+            </span>
+          </>
+        )}
+        <button className="pill flip" aria-controls="card-face" onClick={() => setBack(!back)}>
+          <RotateCw size={17} />
+          {back ? "See the lake" : "Flip for my story"}
+        </button>
+      </div>
+    </section>
+  );
 }

@@ -50,7 +50,7 @@ export const PORTFOLIO_DATA = {
   planets: [
     {
       id: "nepse-floorsheet",
-      name: "nepse-floorsheet-archive",
+      name: "NEPSE Floorsheet Archive",
       codename: "Mercury (Fast Pipeline)",
       solarIndex: 1,
       planetType: "Autonomous Data Extractor",
@@ -61,7 +61,7 @@ export const PORTFOLIO_DATA = {
       glowColor: "rgba(56, 189, 248, 0.6)",
       category: "data",
       tagline: "Autonomous daily NEPSE transaction archival pipeline",
-      description: "An autonomous, version-controlled data pipeline that extracts the complete daily transaction floorsheet from the Nepal Stock Exchange and archives it into structured CSV files without third-party fees.",
+      description: "A Python pipeline that collects daily trades from the Nepal Stock Exchange and publishes them as CSV files. Each day’s data stays in the archive so I can compare trading activity over time.",
       highlights: [
         "100% daily NEPSE floorsheet transaction capture",
         "Version-controlled open CSV data repositories",
@@ -76,7 +76,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "canteen-pwa",
-      name: "Canteen (WRC Hostel PWA)",
+      name: "WRC Hostel Canteen",
       codename: "Venus (Crafted Daily Utility)",
       solarIndex: 2,
       planetType: "Offline-First Web App",
@@ -87,7 +87,7 @@ export const PORTFOLIO_DATA = {
       glowColor: "rgba(251, 191, 36, 0.6)",
       category: "web",
       tagline: "Handcrafted offline-first mess billing manager for WRC hostellers",
-      description: "Created to eliminate monthly canteen billing discrepancies for hostel students at IOE WRC. Engineered to run completely client-side with zero external cloud dependencies or server downtime.",
+      description: "At our hostel in Pokhara, I wanted to know what I owed for meals before the monthly bill arrived. This app records meals and extras offline and totals them by Nepali calendar month.",
       highlights: [
         "100% offline-first functionality via Service Workers",
         "Persistent local data handling with IndexedDB/LocalStorage",
@@ -102,7 +102,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "project-zara",
-      name: "Project-Zara",
+      name: "Project Zara",
       codename: "Earth (Generative Sanctuary)",
       solarIndex: 3,
       planetType: "Interactive Generative PWA",
@@ -129,7 +129,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "insta-analyzer",
-      name: "Insta_Analyzer_V1",
+      name: "Insta Analyzer V1",
       codename: "Mars (Analytical Probe)",
       solarIndex: 4,
       planetType: "Browser Extension",
@@ -154,7 +154,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "nepse-data",
-      name: "Nepse_Data (Market Analytics)",
+      name: "NEPSE Market Analytics",
       codename: "Jupiter (Giant Analytical Core)",
       solarIndex: 5,
       planetType: "Market Intelligence Engine",
@@ -165,7 +165,7 @@ export const PORTFOLIO_DATA = {
       glowColor: "rgba(139, 92, 246, 0.6)",
       category: "data",
       tagline: "Private market screening & stock analytics dashboard",
-      description: "Custom dashboard developed to analyze NEPSE indicators, broker turnover concentration, and sector momentum. Provides proprietary market edge without relying on commercial financial software.",
+      description: "A private dashboard where I compare broker turnover, sector momentum and market indicators using my own NEPSE data.",
       highlights: [
         "Multi-factor screening: smart money, volume breakout, broker trend",
         "Historical transaction data synthesis",
@@ -173,13 +173,13 @@ export const PORTFOLIO_DATA = {
         "Single-user private analytical intelligence",
       ],
       techStack: ["Python", "Streamlit", "Pandas", "NumPy", "Matplotlib"],
-      githubUrl: "https://github.com/DayaSah/Nepse_Data",
+      privateSource: true,
       status: "Active",
       isFlagship: false,
     },
     {
       id: "my-nepse-diary",
-      name: "My_Nepse_Diary",
+      name: "My NEPSE Diary",
       codename: "Saturn (Ring of Trades & Records)",
       solarIndex: 6,
       planetType: "Portfolio Tracker",
@@ -198,13 +198,13 @@ export const PORTFOLIO_DATA = {
         "Strictly private financial edge journal",
       ],
       techStack: ["Python", "FastAPI", "SQLite", "Data Analysis"],
-      githubUrl: "https://github.com/DayaSah/My_Nepse_Diary",
+      privateSource: true,
       status: "Active",
       isFlagship: false,
     },
     {
       id: "nepal-mobile-store",
-      name: "Nepal_Mobile_store",
+      name: "Nepal Mobile Store",
       codename: "Uranus (Academic Genesis)",
       solarIndex: 7,
       planetType: "Academic Web App",
@@ -256,7 +256,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "linux-data-monitor",
-      name: "Linux_Data_Monitor",
+      name: "Linux Data Monitor",
       codename: "Planet IX (Panel Telemetry)",
       solarIndex: 9,
       planetType: "Linux Telemetry Utility",
@@ -336,7 +336,7 @@ export const PORTFOLIO_DATA = {
   moons: [
     {
       id: "the-moon",
-      name: "The_Moon",
+      name: "The Moon",
       codename: "Lunar Satellite (Interactive Poem)",
       parentPlanetId: "project-zara",
       orbitRadius: 25,
@@ -348,7 +348,7 @@ export const PORTFOLIO_DATA = {
       planetType: "Interactive Poetry Satellite",
       category: "creative",
       tagline: "An anonymous poem in six movements you can feel",
-      description: "A small collection of moonlit code built with standard-library Python and vanilla JavaScript. It combines a phase-accurate Kathmandu moon card, a tide-like Moonwater poem, and The Lit Side — an interactive poem in six movements with pointer light, draggable moon phases, canvas starfield, and reduced-motion support.",
+      description: "An interactive poem in six movements. In The Lit Side, you knock on a wall, move a light across the stars and drag the moon through its phases. The project also includes Moonwater and a moon phase card for Kathmandu.",
       highlights: [
         "Phase-accurate lunar card computed for Kathmandu with sampled SVG geometry",
         "Moonwater interactive tide poem with eight anonymous lines",
@@ -363,7 +363,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "md-file-reader",
-      name: "MD_File_Reader",
+      name: "Markdown File Reader",
       codename: "Markdown Satellite (GTK Native)",
       parentPlanetId: "vedetta",
       orbitRadius: 24,
@@ -416,7 +416,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "floorsheet-visual",
-      name: "NEPSE Floorsheet Archive Visual",
+      name: "NEPSE Broker Flow",
       codename: "Visualization Satellite (Broker Flow)",
       parentPlanetId: "nepse-floorsheet",
       orbitRadius: 25,
@@ -428,7 +428,7 @@ export const PORTFOLIO_DATA = {
       planetType: "Broker Flow Visualizer",
       category: "data",
       tagline: "Backend-free dashboard for broker-wise NEPSE floorsheet summaries",
-      description: "A static, backend-free dashboard that reads broker-wise summary CSVs directly from the public NEPSE floorsheet archive and renders interactive charts in the browser. No server, API token, or build step is required.",
+      description: "Choose a stock to see how much each broker bought or sold, or start with a broker and compare stocks. The charts run in your browser using CSV files from my NEPSE archive.",
       highlights: [
         "Stock→brokers and Broker→stocks cumulative flow comparisons",
         "V2 market-wide heatmap, leaderboards, churn scatter, and streaks",
@@ -474,12 +474,12 @@ export const PORTFOLIO_DATA = {
   comets: [
     {
       id: "warp-drive",
-      name: "Warp-Drive",
+      name: "Warp Drive",
       cometName: "Halley's Comet",
       codename: "Halley's Comet (Stellar Voyage 3D)",
       planetType: "3D Universe Simulator",
       category: "creative",
-      tagline: "Flyable 3D warp-drive universe with black holes, galaxies, and 604 worlds",
+      tagline: "A browser-based space simulator with autopilot, a discovery log and six ships",
       description: "A pure Canvas2D 3D universe simulator where you pilot the SSV Aurora across 162 star systems, 391 worlds, 72 major galactic sites, four black holes, and twenty-one galaxies — all with zero dependencies and offline support.",
       highlights: [
         "162 star systems, 391 worlds, and 72 galactic sites in a 3D browser engine",
@@ -572,7 +572,7 @@ export const PORTFOLIO_DATA = {
       location: "Bishnupur, Siraha, Nepal",
       title: "Origins & Home in Bishnupur, Siraha",
       badge: "Ancestral Home",
-      description: "My family home and roots are in Bishnupur, Siraha, where my culture, values, and mother tongue (Maithili) originate. The humble surroundings and close-knit community instilled an enduring reverence for patience, discipline, and hard work.",
+      description: "Bishnupur is where my family lives and where I learned Maithili, my first language. Growing up in a close-knit community taught me patience, discipline and the value of hard work.",
       learnings: ["Grounded cultural identity", "Maithili language heritage", "Family roots in Bishnupur"],
     },
     {
@@ -580,7 +580,7 @@ export const PORTFOLIO_DATA = {
       location: "Bardiya, Nepal",
       title: "Early Curiosity with my Father",
       badge: "Formative Years",
-      description: "Studied Nursery, LKG, and UKG in Bardiya where my father was stationed as a Government Science Teacher. Watching him teach science ignited my earliest spark of questioning how things work.",
+      description: "I spent my first school years in Bardiya, where my father taught science. Watching him teach made me want to find out how things worked for myself.",
       learnings: ["First exposure to scientific thinking", "Adaptability across diverse regions of Nepal"],
     },
     {
@@ -590,7 +590,7 @@ export const PORTFOLIO_DATA = {
       institution: "Sagarmatha Higher Secondary School",
       score: "3.65 GPA",
       badge: "SEE Distinction",
-      description: "Traveled from our home in Bishnupur to complete formal schooling at Sagarmatha Higher Secondary School in nearby Mirchaiya. Graduated Secondary Education Examination (SEE) with an outstanding 3.65 GPA, excelling in mathematics and science.",
+      description: "I went to Sagarmatha Higher Secondary School in Mirchaiya, near our home in Bishnupur. I loved maths and science, tried my hand at coding, and finished my SEE with a 3.65 GPA.",
       learnings: ["Strong foundation in mathematics", "First hands-on experience with coding logic", "SEE 3.65 GPA (Mirchaiya School, Bishnupur Home)"],
     },
     {
@@ -600,7 +600,7 @@ export const PORTFOLIO_DATA = {
       institution: "Prasadi Academy",
       score: "3.69 GPA",
       badge: "+2 Science Distinction",
-      description: "Moved to Kathmandu valley to pursue rigorous +2 Science at Prasadi Academy. Deepened understanding of physics, mathematics, and computer science, developing the Nepal Mobile Store project and securing 3.69 GPA.",
+      description: "I moved to the Kathmandu Valley for +2 Science at Prasadi Academy. In Grade 12 I built Nepal Mobile Store, a simulated online shop. I finished with a 3.69 GPA.",
       learnings: ["Advanced physics and calculus", "Rigorous academic discipline", "+2 Science 3.69 GPA", "Built Grade 12 project"],
     },
     {
@@ -610,7 +610,7 @@ export const PORTFOLIO_DATA = {
       institution: "Tribhuvan University, Institute of Engineering (IOE), WRC Pokhara",
       score: "3rd Semester • Zero Backlogs",
       badge: "Engineering Undergrad",
-      description: "Currently pursuing Bachelor of Computer Engineering at IOE Western Regional Campus in Pokhara. Specializing in Python software, autonomous data systems, financial technology, and agentic AI programming.",
+      description: "I’m studying computer engineering at IOE’s Western Regional Campus in Pokhara. Living in the hostel gave me a practical programming problem — keeping track of what we spend at the canteen.",
       learnings: ["Data Structures & Algorithms", "Digital Logic & Computer Architecture", "Autonomous pipeline engineering", "Hostel Canteen PWA implementation"],
     },
   ] as JourneyMilestone[],

@@ -1,8 +1,6 @@
-import React from "react";
 import type { Metadata } from "next";
 import NepseTab from "../../components/tabs/NepseTab";
 import JsonLd from "../../components/seo/JsonLd";
-import PageTopBar from "../../components/navigation/PageTopBar";
 import { breadcrumb, ogImage } from "../../utils/schema";
 
 export const metadata: Metadata = {
@@ -21,10 +19,13 @@ export const metadata: Metadata = {
 
 export default function NepsePage() {
   return (
-    <div className="w-full flex flex-col items-center pt-4">
-      <JsonLd data={breadcrumb([{ name: "Hub", path: "/" }, { name: "NEPSE Analysis", path: "/nepse/" }])} />
-
-      <PageTopBar path="jagdishsah.com.np/nepse" accentClass="text-emerald-400" />
+    <div className="sheet inside">
+      <JsonLd
+        data={breadcrumb([
+          { name: "Home", path: "/" },
+          { name: "NEPSE Analysis", path: "/nepse/" },
+        ])}
+      />
 
       <NepseTab />
     </div>

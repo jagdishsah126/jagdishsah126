@@ -1,8 +1,6 @@
-import React from "react";
 import type { Metadata } from "next";
 import CvTab from "../../components/tabs/CvTab";
 import JsonLd from "../../components/seo/JsonLd";
-import PageTopBar from "../../components/navigation/PageTopBar";
 import { breadcrumb, ogImage, profilePage } from "../../utils/schema";
 
 export const metadata: Metadata = {
@@ -17,7 +15,7 @@ export const metadata: Metadata = {
     description:
       "Computer Engineering undergraduate at TU IOE WRC Pokhara, NEPSE data analyst, and builder of autonomous pipelines.",
     url: "https://jagdishsah.com.np/cv/",
-    siteName: "Jagdish Universe",
+    siteName: "Postcards from Nepal",
     type: "profile",
     images: [ogImage("cv", "Curriculum Vitae — Jagdish Sah, Computer Engineering at IOE WRC")],
   },
@@ -25,20 +23,19 @@ export const metadata: Metadata = {
 
 export default function CvPage() {
   return (
-    <div className="cv-page w-full flex flex-col items-center pt-4">
+    <div className="sheet inside">
       <JsonLd
         data={profilePage(
           "CV of Jagdish Sah",
           "/cv/",
-          "Curriculum Vitae of Jagdish Sah, Computer Engineering student at TU IOE WRC Pokhara."
+          "Curriculum Vitae of Jagdish Sah, Computer Engineering student at TU IOE WRC Pokhara.",
         )}
       />
-      <JsonLd data={breadcrumb([{ name: "Hub", path: "/" }, { name: "Official CV", path: "/cv/" }])} />
-
-      <PageTopBar
-        noPrint
-        path="jagdishsah.com.np/cv"
-        accentClass="text-cyan-400"
+      <JsonLd
+        data={breadcrumb([
+          { name: "Home", path: "/" },
+          { name: "Official CV", path: "/cv/" },
+        ])}
       />
 
       <CvTab />

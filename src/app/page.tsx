@@ -1,23 +1,63 @@
-import React from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, MapPin } from "lucide-react";
 import Postcard from "./Postcard";
+import ProjectIndex from "../components/postcards/ProjectIndex";
 import JsonLd from "../components/seo/JsonLd";
+import { PORTFOLIO_DATA } from "../data/portfolioData";
+import { TOPICS } from "../data/topics";
 import { breadcrumb } from "../utils/schema";
 
 export const metadata: Metadata = {
-  title: "Jagdish Sah — Computer Engineering Student & NEPSE Analyst",
+  title: "Jagdish Sah — Postcards from Nepal",
   description:
-    "Computer Engineering student at IOE WRC Pokhara and NEPSE market analyst from Siraha, Nepal. Projects, market research and official CV.",
-  alternates: {
-    canonical: "https://jagdishsah.com.np/",
-  },
+    "Computer engineering in Pokhara, projects for Nepal’s stock market and hostel life, and writing by Jagdish Sah.",
+  alternates: { canonical: "https://jagdishsah.com.np/" },
 };
 
 export default function Home() {
+  const latest = TOPICS.flatMap((topic) => topic.posts.map((post) => ({ ...post, topic }))).sort(
+    (a, b) => b.date.localeCompare(a.date),
+  )[0];
+
   return (
-    <>
-      <JsonLd data={breadcrumb([{ name: "Hub", path: "/" }])} />
+    <div className="sheet">
+      <JsonLd data={breadcrumb([{ name: "Home", path: "/" }])} />
+      <div className="intro">
+        <div>
+          <p className="kicker">
+            <MapPin size={16} /> Pokhara, Nepal <span>/</span> <span lang="ne">पोखरा</span>
+          </p>
+          <h1 className="display">
+            {PORTFOLIO_DATA.personal.preferredName} <em>Sah</em>
+          </h1>
+        </div>
+        <p>
+          I study computer engineering at IOE WRC. I build tools for Nepal’s stock market, apps for
+          hostel life, and the occasional poem you can touch.
+        </p>
+      </div>
       <Postcard />
-    </>
+      <ProjectIndex />
+      {latest && (
+        <section className="latest split">
+          <div>
+            <h2 className="display">Writing</h2>
+            <Link href="/topics/" className="text-link">
+              All topics <ArrowRight size={16} />
+            </Link>
+          </div>
+          <Link className="note-link" href={`/topics/${latest.topic.slug}/${latest.slug}/`}>
+            <span className="kicker">
+              {latest.topic.title} · <time dateTime={latest.date}>{latest.date}</time>
+            </span>
+            <h3>
+              {latest.title} <ArrowRight />
+            </h3>
+            <p>{latest.summary}</p>
+          </Link>
+        </section>
+      )}
+    </div>
   );
 }

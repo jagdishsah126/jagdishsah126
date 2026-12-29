@@ -49,3 +49,7 @@ ASSUME.md
 # Local working notes - not published
 SEO.md
 Journal.md
+
+# Playwright
+/test-results/
+/playwright-report/

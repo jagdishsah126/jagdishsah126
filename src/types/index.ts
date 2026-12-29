@@ -28,6 +28,7 @@ export interface ProjectBase {
   highlights: string[];
   techStack: string[];
   githubUrl?: string;
+  privateSource?: boolean;
   liveUrl?: string;
   status: ProjectStatus;
   isFlagship?: boolean;
