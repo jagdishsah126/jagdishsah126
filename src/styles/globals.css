@@ -43,3 +43,24 @@ body {
     display: none !important;
   }
 }
+
+@media screen and (max-width: 767px) {
+  header.sticky button {
+    min-width: 44px;
+    min-height: 44px;
+    place-items: center;
+  }
+  #mobile-navigation {
+    max-height: calc(100dvh - 4.25rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+  #mobile-navigation a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  main { overflow-wrap: anywhere; }
+  html { scroll-padding-top: 4.5rem; }
+}

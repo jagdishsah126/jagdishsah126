@@ -23,7 +23,7 @@ export default function Navbar() {
   const closeMenu = () => setIsOpen(false)
 
   return (
-    <header className="sticky top-0 z-50 w-full backdrop-blur-md bg-white/75 dark:bg-[#0a0a0a]/75 border-b border-gray-200 dark:border-gray-800 transition-colors">
+    <header onKeyDown={(event) => { if (event.key === 'Escape') closeMenu() }} className="sticky top-0 z-50 w-full backdrop-blur-md bg-white/75 dark:bg-[#0a0a0a]/75 border-b border-gray-200 dark:border-gray-800 transition-colors">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <Link
           href="/"
@@ -80,9 +80,9 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden overflow-hidden border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-[#0a0a0a]"
+            className="md:hidden border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-[#0a0a0a]"
           >
-            <div className="flex flex-col px-4 py-4 space-y-4">
+            <div className="flex flex-col px-4 py-4 space-y-1">
               {navLinks.map((link) => {
                 const active = pathname === link.path
                 return (
