@@ -4,6 +4,7 @@ import "./globals.css";
 import "./postcard.css";
 import "./pages.css";
 import { ogImage, SITE_URL } from "../utils/schema";
+import RotationGuard from "../components/system/RotationGuard";
 import Masthead from "../components/postcards/Masthead";
 import SiteFooter from "../components/navigation/SiteFooter";
 import { Analytics } from "@vercel/analytics/next";
@@ -35,7 +36,7 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL("https://postcard.jagdishsah.com.np"),
   title: "Jagdish Sah — Postcards from Nepal",
   description:
     "Computer Engineering student at IOE WRC Pokhara and NEPSE market analyst from Siraha, Nepal. Projects, market research and official CV.",
@@ -193,6 +194,9 @@ export default function RootLayout({
       lang="en"
       className={`${jakarta.variable} ${fira.variable} ${caveat.variable} ${fraunces.variable}`}
     >
+      <head>
+        <RotationGuard />
+      </head>
       <body className="antialiased">
         <a className="skip-link" href="#main-content">
           Skip to main content
