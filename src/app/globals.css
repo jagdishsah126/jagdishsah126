@@ -268,3 +268,26 @@ html {
     page-break-after: avoid;
   }
 }
+
+/* Eight equally spaced controls keep the whole dock visible on small phones. */
+@media screen and (max-width: 1023px) {
+  .dock-container {
+    width: min(24rem, calc(100vw - 12px));
+    bottom: max(8px, env(safe-area-inset-bottom));
+  }
+  .dock-container > div {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 0;
+    padding: 4px;
+  }
+  .dock-container > div > div { display: none; }
+  .dock-container :is(a, button) {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    min-height: 44px;
+  }
+  .dock-container svg { width: 18px; height: 18px; }
+  html { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+}

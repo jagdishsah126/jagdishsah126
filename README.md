@@ -1,25 +1,48 @@
-# Jagdish Sah · जगदीश साह
+[![Jagdish Sah • Moonrise over Machhapuchhre and Phewa Lake, Pokhara](./profile/pokhara.webp)](https://jagdishsah.com.np/)
 
-**Computer Engineering student at IOE, Paschimanchal Campus, Pokhara, Nepal**
+# जगदीश साह · Jagdish Sah
 
-I build tools for problems I run into. How much did I spend at the hostel canteen this month? Which app used up my data? Can I study a day of trading on the Nepal Stock Exchange without a paid dashboard?
+I grew up in **Bishnupur, Siraha** and study Computer Engineering at **IOE, Paschimanchal Campus** in Pokhara, Nepal. My projects usually start with a question I want answered, from the cost of dinner at my hostel to the patterns in a day of trading on NEPSE.
 
 [Portfolio](https://jagdishsah.com.np/) · [All projects](https://jagdishsah.com.np/projects/) · [CV](https://jagdishsah.com.np/cv/) · [Contact](https://jagdishsah.com.np/contact/)
 
-## Selected projects
+## Three stops in my orbit
 
-| Project | What it does | Built with |
-| --- | --- | --- |
-| [NEPSE Floorsheet Archive](https://github.com/jagdishsah126/nepse-floorsheet-archive) | Collects daily trades as [open CSV files](https://github.com/jagdishsah126/nepse-floorsheet-archive/tree/main/Floorsheet) for independent research. | Python, pandas, GitHub Actions |
-| [WRC Canteen](https://github.com/jagdishsah126/Canteen) | Helps students check their monthly meal bills, even offline. [Try the app](https://canteen-wrc.vercel.app/) | JavaScript, service workers |
-| [Linux Data Monitor](https://github.com/jagdishsah126/Linux_Data_Monitor) | Shows network use by app in the XFCE panel and keeps 30 days of history. | Python, SQLite, systemd |
+### 01  ·  NEPSE Broker Flow
 
-## From trades to charts
+**What happens to a stock’s trading volume when you split it by broker?** I built a Python pipeline that archives daily trades as open CSV files, then a viewer that plots the net quantities bought and sold through each broker.
 
-I study how broker activity, price and volume move together on NEPSE. Start with the [floorsheet viewer](https://github.com/jagdishsah126/nepse-floorsheet-archive-Visual) to explore the archive, or read [my approach to market research](https://jagdishsah.com.np/nepse/).
+[![Live NEPSE viewer plotting cumulative net share quantities by broker over 60 trading days](./profile/broker-flow.jpg)](https://jagdishsah126.github.io/nepse-floorsheet-archive-Visual/)
 
-## ☾ After hours
+[Open the viewer](https://jagdishsah126.github.io/nepse-floorsheet-archive-Visual/) · [Viewer code](https://github.com/jagdishsah126/nepse-floorsheet-archive-Visual) · [Archive and pipeline](https://github.com/jagdishsah126/nepse-floorsheet-archive)
 
-I grew up in Bishnupur, Siraha. Some of my favorite things to build are quieter than a trading dashboard. [The Moon](https://moon.jagdishsah.com.np/) pairs the current lunar phase with an interactive poem. [Project Zara](https://github.com/YourZara/Project-Zara) turns memories into a constellation you can explore offline.
+Try switching from **Stock → Brokers** to **Broker → Stocks**. The first shows net trades for one stock across brokers. The second shows the stocks traded through one broker. A broker can represent many clients.
 
-**Elsewhere on GitHub** · [Market research](https://github.com/DayaSah) · [Early projects](https://github.com/Jagdishsah) · [Creative experiments](https://github.com/YourZara)
+### 02  ·  WRC Hostel Canteen
+
+**How much did I spend on meals this month?** I built an offline-first web app for our hostel. It keeps a daily record of meals and extras, then adds them up by Nepali calendar month.
+
+[Try the canteen app](https://canteen-wrc.vercel.app/) · [Source code](https://github.com/jagdishsah126/Canteen)
+
+<details>
+<summary>Watch a meal entry turn into a monthly bill</summary>
+
+The recording starts with two meals. I add one portion of masu and one omelette, then open the monthly ledger. The total goes from Rs. 144 to Rs. 249.
+
+![WRC Canteen demo showing the daily total changing as extras are added and the result in Monthly Bill](./profile/canteen.gif)
+
+</details>
+
+### 03  ·  The Moon
+
+**What would a poem feel like if you could touch it?** *The Lit Side* tells a story in six movements. In the first, you can knock on the wall between two people.
+
+[![The Lit Side opening screen with a half-lit moon and an invitation to enter the poem](./profile/moon.jpg)](https://moon.jagdishsah.com.np/)
+
+[Enter the poem](https://moon.jagdishsah.com.np/) · [Source code](https://github.com/Jagdishsah/The_Moon)
+
+---
+
+**Also on my workbench** · [Linux Data Monitor](https://github.com/jagdishsah126/Linux_Data_Monitor) tracks network use by app in the XFCE panel. [Project Zara](https://github.com/YourZara/Project-Zara) turns memories into a constellation you can explore offline.
+
+[Market research](https://github.com/DayaSah) · [Early projects](https://github.com/Jagdishsah) · [Creative experiments](https://github.com/YourZara)
