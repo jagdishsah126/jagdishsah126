@@ -2206,8 +2206,9 @@ a.contact-meta-value:hover {
     align-items: center;
     justify-content: center;
     gap: 5px;
-    width: 34px;
-    height: 34px;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
     border-radius: 50%;
     border: 1px solid var(--line);
     background: rgba(255, 255, 255, 0.04);
@@ -2235,7 +2236,17 @@ a.contact-meta-value:hover {
     transform: translateY(-3.25px) rotate(-45deg);
   }
 
+  .dock-wrap { top: max(8px, env(safe-area-inset-top)); }
+  .dock { max-width: 100%; }
+  .dock-cta, .dock-menu a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
   .dock-menu {
+    max-height: calc(100dvh - 90px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
     pointer-events: auto;
     width: min(320px, calc(100vw - 32px));
     flex-direction: column;
