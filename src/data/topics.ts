@@ -5,8 +5,7 @@
  * the article page, the JSON-LD and the sitemap entry are all derived from it.
  * Nothing else needs editing. The shape is documented on `TopicPost` below.
  *
- * `posts` is empty for all five topics on purpose: the section descriptions are
- * mine to write, the articles are yours. See Journal/SEO notes for why.
+ * Topics without articles can keep an empty posts array.
  */
 
 export type TopicPost = {
@@ -66,9 +65,9 @@ export const TOPICS: Topic[] = [
     posts: [
       {
         slug: "my-tools",
-        title: "How I use Tools For My Nepse",
+        title: "How I use NEPSE charts and broker floorsheets",
         date: "2026-11-09",
-        summary: "What Tools do I use and How.",
+        summary: "My workflow for comparing turnover, price zones and broker activity using Nepse Alpha charts and my NEPSE floorsheet viewer.",
         body: [
           "I mostly use https://jagdishsah126.github.io/nepse-floorsheet-archive-Visual/ For **My Broker Analysis** and https://nepsealpha.com/trading/chart for **Charts**.",
           "The first thing I check is **Top Turnover Stocks** and The script that came in **Top Gainer** and **Top Loser** Via Nepsealpha Chart.",

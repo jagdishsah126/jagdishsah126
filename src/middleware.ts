@@ -20,7 +20,7 @@ export function middleware(req: NextRequest) {
   const hasStep = req.nextUrl.searchParams.has("r");
 
   if (!BOT.test(ua) && !hasStep && MOBILE.test(ua)) {
-    const url = new URL(LEGACY + "/");
+    const url = new URL(LEGACY + "/" + req.nextUrl.search);
     url.searchParams.set("r", "0");
     const redirect = NextResponse.redirect(url, 302);
     redirect.headers.set("Vary", "User-Agent");

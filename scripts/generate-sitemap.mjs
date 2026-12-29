@@ -2,17 +2,25 @@
 /**
  * Generates public/sitemap.xml from a single route list.
  *
- * Zero dependencies on purpose: runs with plain `node`, so it works in CI and on
- * a machine with no node_modules. Run through `npm run sitemap`.
+ * Run with npm run sitemap after installing project dependencies.
  *
  * When you add a route under src/app/, add it here too.
  */
-import { writeFileSync } from "node:fs";
+import ts from "typescript";
+import { readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const SITE = "https://jagdishsah.com.np";
+
+// Load the same typed data as generateStaticParams, including future articles.
+// The data module is self-contained, so it needs no path alias resolution.
+const source = readFileSync(new URL("../src/data/topics.ts", import.meta.url), "utf8");
+const { outputText } = ts.transpileModule(source, {
+  compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 },
+});
+const { TOPICS } = await import("data:text/javascript;base64," + Buffer.from(outputText).toString("base64"));
 
 const ROUTES = [
   { path: "/", priority: "1.0", changefreq: "weekly" },
@@ -24,12 +32,14 @@ const ROUTES = [
   { path: "/spaces/", priority: "0.7", changefreq: "monthly" },
   { path: "/contact/", priority: "0.6", changefreq: "yearly" },
   // Topic pages all render from the data file, so that is where their lastmod comes from.
-  ...["nepse-tools", "nepse-view", "nepse-strategy", "life", "career"].map((slug) => ({
-    path: `/topics/${slug}/`,
-    priority: "0.7",
-    changefreq: "weekly",
-    file: "src/data/topics.ts",
-  })),
+  ...TOPICS.flatMap(({ slug, posts }) =>
+    [`/topics/${slug}/`, ...posts.map(post => `/topics/${slug}/${post.slug}/`)].map(path => ({
+      path,
+      priority: "0.7",
+      changefreq: "weekly",
+      file: "src/data/topics.ts",
+    }))
+  ),
 ];
 
 // <lastmod> comes from the commit date of the file that renders each route, not

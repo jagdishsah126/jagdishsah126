@@ -37,7 +37,7 @@ const OG_IMAGE = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Jagdish Sah — CSE Student & NEPSE Analyst, Nepal",
+  title: "Jagdish Sah — Computer Engineering Student & NEPSE Analyst",
   description:
     "Computer Engineering student at IOE WRC Pokhara and NEPSE market analyst from Siraha, Nepal. Projects, market research and official CV.",
   authors: [{ name: "Jagdish Sah", url: SITE_URL }],
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     canonical: SITE_URL + "/",
   },
   openGraph: {
-    title: "Jagdish Sah — CSE Student & NEPSE Analyst, Nepal",
+    title: "Jagdish Sah — Computer Engineering Student & NEPSE Analyst",
     description:
       "Projects, NEPSE market research and CV of Jagdish Sah, Computer Engineering student at IOE WRC Pokhara.",
     url: SITE_URL + "/",

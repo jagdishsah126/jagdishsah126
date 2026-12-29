@@ -5,7 +5,7 @@ import JsonLd from "../components/seo/JsonLd";
 import { breadcrumb } from "../utils/schema";
 
 export const metadata: Metadata = {
-  title: "Jagdish Sah — CSE Student & NEPSE Analyst, Nepal",
+  title: "Jagdish Sah — Computer Engineering Student & NEPSE Analyst",
   description:
     "Computer Engineering student at IOE WRC Pokhara and NEPSE market analyst from Siraha, Nepal. Projects, market research and official CV.",
   alternates: {
