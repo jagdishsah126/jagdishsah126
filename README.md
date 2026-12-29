@@ -6,7 +6,7 @@
 
 [![Live Portfolio](https://img.shields.io/badge/🌐_Live_Universe-jagdishsah.com.np-38bdf8?style=for-the-badge&logo=google-chrome&logoColor=white)](https://jagdishsah.com.np)
 [![Academic Campus](https://img.shields.io/badge/🎓_TU_IOE_WRC-BCT_3rd_Sem_(0_Backlogs)-f59e0b?style=for-the-badge)](https://wrc.edu.np)
-[![Roots & Origin](https://img.shields.io/badge/📍_Roots-Bishnupur,_Siraha,_Nepal-10b981?style=for-the-badge)](#)
+[![Roots & Origin](https://img.shields.io/badge/📍_Roots-Bishnupur,_Siraha,_Nepal-10b981?style=for-the-badge)](#-cosmic-overview--roots)
 [![NEPSE Analyst](https://img.shields.io/badge/📈_Financial_Edge-NEPSE_Swing_Trader-8b5cf6?style=for-the-badge)](#-nepse-quantitative-trading-methodology)
 
 <br/>
