@@ -1,70 +1,64 @@
 /**
- * Per-tab site rotation.
+ * Keep this inline guard in sync on main, Cursor-swarm, Postcards and main-legacy.
+ * The first visit stays on the requested site (main's middleware starts phones
+ * on legacy with r=0). Subsequent homepage loads rotate in the order below.
+ * Postcards comes before main, since reloading main on mobile starts legacy again.
  *
- * Load 1 (new tab)  -> device based, decided by middleware (desktop: main, mobile: legacy)
- * Load 2            -> swarm
- * Load 3            -> main
- * Load 4            -> legacy
- * Load 5            -> swarm ... and so on.
- *
- * The counter is per tab (sessionStorage), so a new tab starts again. Because
- * sessionStorage is scoped to one origin, the step is handed to the next host
- * as ?r=<step> and stripped from the address bar on arrival.
- *
- * Runs as a blocking inline script in <head>, before first paint, so the wrong
- * site is never shown. Only the homepage participates; crawlers are skipped so
- * the canonical root keeps serving `main`.
+ * sessionStorage is scoped to one tab and origin. Pass a one-based position in
+ * ?r= across origins, consume it before paint and keep the remaining URL intact.
  */
 const SCRIPT = `(function () {
   try {
-    var path = location.pathname;
-    if (path !== "/" && path !== "") return;
+    if (location.pathname !== "/") return;
 
     var ua = navigator.userAgent || "";
-    if (/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|pinterest|whatsapp|linkedinbot|google-inspectiontool|headlesschrome/i.test(ua)) return;
+    if (/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|pinterest|whatsapp|linkedinbot|google-inspectiontool|headlesschrome|curl|wget|python-requests|axios|node-fetch|go-http-client/i.test(ua)) return;
 
-    var KEY = "__rot";
-    var HOSTS = {
-      swarm: "https://swarm.jagdishsah.com.np",
-      main: "https://jagdishsah.com.np",
-      legacy: "https://legacy.jagdishsah.com.np"
-    };
-    var ORDER = ["swarm", "main", "legacy"];
+    var ORDER = [
+      "https://swarm.jagdishsah.com.np",
+      "https://postcard.jagdishsah.com.np",
+      "https://jagdishsah.com.np",
+      "https://legacy.jagdishsah.com.np"
+    ];
+    var current = ORDER.indexOf(location.origin);
+    if (current === -1) return;
 
-    var stored = null;
-    try { stored = sessionStorage.getItem(KEY); } catch (e) {}
-
+    var key = "__rot";
     var params = new URLSearchParams(location.search);
-    var fromUrl = params.get("r");
-    if (fromUrl !== null && !/^\\d+$/.test(fromUrl)) fromUrl = null;
+    var incoming = params.get("r");
+    var stored = null;
+    try { stored = sessionStorage.getItem(key); } catch (e) {}
 
-    var step;
-    if (fromUrl !== null) {
-      step = parseInt(fromUrl, 10);
-    } else if (stored !== null && /^\\d+$/.test(stored)) {
-      step = parseInt(stored, 10) + 1;
-    } else {
-      step = 0;
+    function valid(value) {
+      return value !== null && /^\\d+$/.test(value) && Number.isSafeInteger(Number(value));
     }
 
-    try { sessionStorage.setItem(KEY, String(step)); } catch (e) {}
-
-    if (fromUrl !== null) {
+    if (valid(incoming)) {
+      // A handoff is already at its destination. Use the receiving site's
+      // position so old and new deployments cannot bounce a tab back and forth.
+      var position = Number(incoming) === 0 ? 0 : current + 1;
+      try { sessionStorage.setItem(key, String(position)); } catch (e) {}
       params.delete("r");
-      var qs = params.toString();
-      try {
-        history.replaceState(null, "", path + (qs ? "?" + qs : "") + location.hash);
-      } catch (e) {}
+      var query = params.toString();
+      history.replaceState(history.state, "", "/" + (query ? "?" + query : "") + location.hash);
+      return;
     }
 
-    if (step === 0) return;
-
-    var target = HOSTS[ORDER[(step - 1) % 3]];
-    if (location.origin !== target) {
-      params.set("r", String(step));
-      location.replace(target + "/?" + params.toString() + location.hash);
+    if (!valid(stored)) {
+      // A direct visit to the first site already counts as its turn.
+      sessionStorage.setItem(key, current === 0 ? "1" : "0");
+      return;
     }
-  } catch (e) {}
+
+    var next = Number(stored) % ORDER.length;
+    // Advance here too, in case someone revisits this origin directly.
+    try { sessionStorage.setItem(key, String(next + 1)); } catch (e) {}
+    if (next === current) return;
+    params.set("r", String(next + 1));
+    location.replace(ORDER[next] + "/?" + params.toString() + location.hash);
+  } catch (e) {
+    // If browser storage or navigation is blocked, leave this page usable.
+  }
 })();`;
 
 export default function RotationGuard() {
