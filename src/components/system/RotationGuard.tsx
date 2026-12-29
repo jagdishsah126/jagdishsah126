@@ -61,7 +61,8 @@ const SCRIPT = `(function () {
 
     var target = HOSTS[ORDER[(step - 1) % 3]];
     if (location.origin !== target) {
-      location.replace(target + "/?r=" + step);
+      params.set("r", String(step));
+      location.replace(target + "/?" + params.toString() + location.hash);
     }
   } catch (e) {}
 })();`;

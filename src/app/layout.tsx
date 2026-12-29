@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     'Data Engineering',
   ],
   alternates: {
-    canonical: SITE_URL + '/',
+    canonical: 'https://jagdishsah.com.np/',
   },
   // This is an alternate design of the same portfolio. Indexing it would put a
   // duplicate of jagdishsah.com.np in the results, so it stays out of the index
