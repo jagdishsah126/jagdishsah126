@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
+import portrait from "../../../public/jagdish.webp";
 import { PORTFOLIO_DATA } from "../../data/portfolioData";
 
 export default function JourneyTab() {
@@ -21,7 +22,15 @@ export default function JourneyTab() {
             View my CV <ArrowRight size={16} />
           </Link>
         </div>
-        <Image src={personal.formalPhoto} width={185} height={229} alt="Jagdish Sah" priority />
+        <figure className="journey-photo">
+          <Image
+            src={portrait}
+            sizes="(max-width: 760px) 164px, 264px"
+            alt="Jagdish Sah smiling on a bench beneath the trees"
+            priority
+          />
+          <figcaption className="hand">Jagdish Sah</figcaption>
+        </figure>
       </header>
       <ol>
         {journey.map((step, index) => (

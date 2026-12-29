@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
+import portrait from "../../public/jagdish.webp";
 import Postcard from "./Postcard";
 import ProjectIndex from "../components/postcards/ProjectIndex";
 import JsonLd from "../components/seo/JsonLd";
@@ -32,6 +34,23 @@ export default function Home() {
             {PORTFOLIO_DATA.personal.preferredName} <em>Sah</em>
           </h1>
         </div>
+        <Link className="portrait-stamp" href="/about/" title="About Jagdish Sah">
+          <span className="stamp-paper">
+            <span className="stamp-photo">
+              <Image
+                src={portrait}
+                alt="About Jagdish Sah"
+                sizes="(max-width: 520px) 44vw, 264px"
+                quality={88}
+                priority
+              />
+            </span>
+            <span className="stamp-label">
+              <span lang="ne">नेपाल</span>
+              <span>Nepal</span>
+            </span>
+          </span>
+        </Link>
         <p>
           I study computer engineering at IOE WRC. I build tools for Nepal’s stock market, apps for
           hostel life, and the occasional poem you can touch.

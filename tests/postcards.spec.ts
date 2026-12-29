@@ -2,6 +2,24 @@ import { expect, test } from "@playwright/test";
 import { ALL_PROJECT_BODIES, PORTFOLIO_DATA } from "../src/data/portfolioData";
 import { TOPICS } from "../src/data/topics";
 
+test("the portrait stamp opens the larger photo on About", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto("/");
+  const stamp = page.getByRole("link", { name: "About Jagdish Sah" });
+  await expect(stamp).toHaveAttribute("href", "/about/");
+  await stamp.locator("img").evaluate((image: HTMLImageElement) => image.decode());
+  await stamp.press("Enter");
+  await expect(page).toHaveURL(/\/about\/$/);
+  const portrait = page.getByRole("img", { name: /Jagdish Sah smiling/ });
+  await expect(portrait).toBeVisible();
+  await portrait.evaluate((image: HTMLImageElement) => image.decode());
+  await page.getByRole("link", { name: "View my CV" }).click();
+  await expect(page.getByRole("img", { name: "Jagdish Sah" })).toHaveAttribute(
+    "src",
+    /hero-portrait/,
+  );
+});
+
 test("both lake views survive flipping through the journey", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("canvas")).toHaveCount(0);
