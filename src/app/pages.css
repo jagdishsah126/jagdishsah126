@@ -13,6 +13,53 @@
 }
 .journey-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 32%; }
 .journey-photo .hand { margin-top: 6px; }
+.childhood-album {
+  display: flex; align-items: center; justify-content: center; gap: 6%;
+  margin: 36px 0 18px; scroll-margin-top: 15vh;
+}
+.childhood-album figcaption { transform: rotate(-6deg); font-size: clamp(1.8rem, 3.4vw, 2.8rem); }
+.childhood-album figcaption svg { color: var(--red); margin: 6px 0 0 auto; }
+.childhood-prints {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5%;
+  width: min(66%, 640px);
+}
+.childhood-prints button {
+  position: relative; padding: 4% 4% 8%; cursor: zoom-in; background: var(--stock);
+  box-shadow: 0 1px 2px #38251926, 0 4px 10px #38251926; transform: rotate(-5deg);
+}
+.childhood-prints button:nth-child(2) { transform: translateY(4%) rotate(3deg); }
+.childhood-prints button:last-child { transform: rotate(-2deg); }
+.childhood-prints button::before {
+  content: ""; position: absolute; width: 43%; height: 9%; top: -4%; left: 28%;
+  background: #e2c589a6; transform: rotate(-3deg);
+}
+.childhood-prints img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+@media (prefers-reduced-motion: no-preference) {
+  .childhood-prints button { transition: transform .2s; }
+  .childhood-prints button:is(:hover, :focus-visible) { transform: translateY(-3%); }
+}
+html:has(.photo-viewer[open]) { overflow: hidden; }
+.photo-viewer {
+  margin: auto; max-height: calc(100% - 16px); background: var(--stock); color: var(--ink);
+}
+.photo-viewer::backdrop { background: #0c2229db; }
+.photo-viewer > div { padding: 4px 12px; }
+.photo-viewer img {
+  width: min(82vw, 480px, 55vh); height: auto; aspect-ratio: 3 / 4; object-fit: contain;
+  width: min(82vw, 480px, (100dvh - 138px) * .75);
+}
+.photo-viewer :is(header, footer) {
+  display: flex; align-items: center; justify-content: space-between; min-height: 52px;
+}
+.photo-viewer button { display: grid; place-items: center; width: 44px; height: 44px; }
+.photo-viewer button:focus-visible { outline-offset: -2px; }
+@media (max-height: 520px) and (orientation: landscape) {
+  .photo-viewer > div { display: grid; grid-template-columns: auto 44px; gap: 0 12px; padding: 10px; }
+  .photo-viewer img { grid-area: 1 / 1 / 3 / 2; width: min(66vw, (100dvh - 46px) * .75); }
+  .photo-viewer header { align-self: start; }
+  .photo-viewer .hand { display: none; }
+  .photo-viewer footer { align-self: end; flex-direction: column; gap: 6px; }
+}
 .split { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 8%; }
 .ruled { border-top: 1px solid var(--rule); padding: 34px 0; }
 .split .kicker + h2, .split h2 + p, .notes-list h3 + p { margin-top: 12px; }
@@ -70,6 +117,10 @@
   .split { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .about-intro { flex-direction: column-reverse; align-items: start; gap: 24px; }
   .journey-photo { align-self: center; width: min(48%, 176px); padding: 6px; margin: 0; }
+  .childhood-album { flex-direction: column; gap: 24px; margin: 22px 0 10px; }
+  .childhood-album figcaption { display: flex; align-items: center; gap: 8px; transform: rotate(-3deg); }
+  .childhood-album figcaption svg { width: 48px; transform: rotate(45deg); }
+  .childhood-prints { width: min(96%, 510px); gap: 3%; }
   .ruled { padding: 26px 0; }
   .cv-heading { flex-direction: column-reverse; align-items: start; }
   .cv-heading img { width: 90px; }

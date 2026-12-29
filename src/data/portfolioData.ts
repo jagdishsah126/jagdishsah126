@@ -577,6 +577,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       period: "Early Childhood",
+      album: "childhood",
       location: "Bardiya, Nepal",
       title: "Early Curiosity with my Father",
       badge: "Formative Years",

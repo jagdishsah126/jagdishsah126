@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import portrait from "../../../public/jagdish.webp";
+import ChildhoodAlbum from "../postcards/ChildhoodAlbum";
 import { PORTFOLIO_DATA } from "../../data/portfolioData";
 
 export default function JourneyTab() {
@@ -34,17 +35,20 @@ export default function JourneyTab() {
       </header>
       <ol>
         {journey.map((step, index) => (
-          <li className="split ruled" key={step.location}>
-            <div>
-              <p className="kicker">
-                Stop 0{index + 1} · {step.period}
-              </p>
-              <h2 className="display">{step.location.split(",")[0]}</h2>
+          <li className="ruled" key={step.location}>
+            <div className="split">
+              <div>
+                <p className="kicker">
+                  Stop 0{index + 1} · {step.period}
+                </p>
+                <h2 className="display">{step.location.split(",")[0]}</h2>
+              </div>
+              <div>
+                <p>{step.description}</p>
+                <p className="stack">{step.learnings.join(" · ")}</p>
+              </div>
             </div>
-            <div>
-              <p>{step.description}</p>
-              <p className="stack">{step.learnings.join(" · ")}</p>
-            </div>
+            {step.album === "childhood" && <ChildhoodAlbum />}
           </li>
         ))}
       </ol>

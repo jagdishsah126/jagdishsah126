@@ -20,6 +20,32 @@ test("the portrait stamp opens the larger photo on About", async ({ page }) => {
   );
 });
 
+test("the childhood album opens each print and returns focus to the journey", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/about/#childhood");
+  const prints = page.getByRole("button", { name: /^Enlarge photo/ });
+  const viewer = page.getByRole("dialog", { name: "Growing up" });
+  const photo = viewer.getByRole("img");
+  await expect(prints).toHaveCount(3);
+  for (const print of await prints.all()) {
+    const thumbnail = print.locator("img");
+    await thumbnail.evaluate((image: HTMLImageElement) => image.decode());
+    await print.press("Enter");
+    await expect(photo).toHaveAttribute("alt", (await thumbnail.getAttribute("alt"))!);
+    await page.keyboard.press("Escape");
+    await expect(print).toBeFocused();
+  }
+  await page.setViewportSize({ width: 568, height: 320 });
+  await prints.first().click();
+  await page.keyboard.press("ArrowLeft");
+  await expect(photo).toHaveAttribute("alt", /selfie/);
+  await viewer.getByRole("button", { name: "Next photo" }).click();
+  await expect(photo).toHaveAttribute("alt", /sunglasses/);
+  expect(await viewer.evaluate((el) => el.scrollHeight <= el.clientHeight)).toBe(true);
+  await viewer.getByRole("button", { name: "Close photo" }).click();
+  await expect(viewer).toBeHidden();
+});
+
 test("both lake views survive flipping through the journey", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("canvas")).toHaveCount(0);
