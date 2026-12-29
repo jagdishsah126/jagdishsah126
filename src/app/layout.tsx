@@ -11,7 +11,11 @@ export const metadata: Metadata = {
   title: 'Jagdish Sah | Full Stack Developer & NEPSE Analyst',
   description: 'Portfolio & CV of Jagdish Sah - Full Stack Developer with AI Assistance, BCT Student at TU WRC College, Nepal. Specialized in Next.js, Python, and NEPSE trading analytics.',
   metadataBase: new URL('https://jagdishsah.com.np'),
+  robots: { index: false, follow: true },
+  alternates: { canonical: 'https://jagdishsah.com.np/' },
+  twitter: { card: 'summary_large_image' },
   openGraph: {
+    images: ['https://jagdishsah.com.np/og/home.jpg'],
     title: 'Jagdish Sah | Full Stack Developer & NEPSE Analyst',
     description: 'Portfolio & CV of Jagdish Sah - Full Stack Developer with AI Assistance, BCT Student at TU WRC College, Nepal.',
     url: 'https://jagdishsah.com.np',
@@ -41,10 +45,13 @@ export default function RootLayout({
             <div className="absolute -bottom-40 left-1/3 w-96 h-96 bg-cyan-500/20 dark:bg-indigo-600/15 rounded-full blur-[130px]" />
           </div>
 
+          <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-black focus:p-3">
+            Skip to main content
+          </a>
           <Navbar />
-          <main className="flex-grow relative z-10">
+          <div id="main-content" tabIndex={-1} className="flex-grow relative z-10">
             {children}
-          </main>
+          </div>
           <Footer />
         </ThemeProvider>
       </body>

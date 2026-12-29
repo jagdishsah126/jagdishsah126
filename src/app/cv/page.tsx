@@ -9,7 +9,7 @@ export default function CVPage() {
   };
 
   return (
-    <div className="min-h-screen py-16 px-4 print:py-0 print:bg-white print:text-black">
+    <main className="min-h-screen py-16 px-4 print:py-0 print:bg-white print:text-black">
       <div className="max-w-4xl mx-auto">
         <div className="flex justify-between items-center mb-8 print:hidden">
           <div>
@@ -220,6 +220,6 @@ export default function CVPage() {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
