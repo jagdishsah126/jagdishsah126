@@ -23,7 +23,7 @@ export default function Navbar() {
   const closeMenu = () => setIsOpen(false)
 
   return (
-    <header className="sticky top-0 z-50 w-full backdrop-blur-xl bg-white/60 dark:bg-[#07090e]/60 border-b border-white/40 dark:border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.03)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.3)] transition-all duration-300">
+    <header onKeyDown={(event) => { if (event.key === 'Escape') closeMenu() }} className="sticky top-0 z-50 w-full backdrop-blur-xl bg-white/60 dark:bg-[#07090e]/60 border-b border-white/40 dark:border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.03)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.3)] transition-all duration-300">
       <div className="container mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 font-bold text-xl tracking-tight group">
           <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center font-bold shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform">
@@ -61,7 +61,10 @@ export default function Navbar() {
           <button
             onClick={() => setIsOpen(!isOpen)}
             className="md:hidden p-2 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 bg-white/50 dark:bg-white/5 rounded-xl border border-black/5 dark:border-white/10 backdrop-blur-md"
-            aria-label="Toggle Menu"
+            type="button"
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
+            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
           >
             {isOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -72,6 +75,8 @@ export default function Navbar() {
       <AnimatePresence>
         {isOpen && (
           <motion.nav
+            id="mobile-navigation"
+            aria-label="Mobile navigation"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
@@ -84,6 +89,7 @@ export default function Navbar() {
                   key={link.name}
                   href={link.path}
                   onClick={closeMenu}
+                  aria-current={isActive ? 'page' : undefined}
                   className={`block px-4 py-2.5 rounded-xl text-base font-medium transition-all ${
                     isActive
                       ? 'bg-blue-600 text-white shadow-md'
