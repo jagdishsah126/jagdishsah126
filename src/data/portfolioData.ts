@@ -586,6 +586,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       period: "Schooling — SEE (Completed 2022)",
+      album: "friends",
       location: "Mirchaiya-6, Siraha, Nepal",
       title: "Sagarmatha Higher Secondary School",
       institution: "Sagarmatha Higher Secondary School",
@@ -596,6 +597,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       period: "+2 Science (2022 – 2024)",
+      album: "outings",
       location: "Lalitpur / Kathmandu, Nepal",
       title: "Prasadi Academy",
       institution: "Prasadi Academy",

@@ -13,30 +13,34 @@
 }
 .journey-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 32%; }
 .journey-photo .hand { margin-top: 6px; }
-.childhood-album {
+.journey-album {
   display: flex; align-items: center; justify-content: center; gap: 6%;
   margin: 36px 0 18px; scroll-margin-top: 15vh;
 }
-.childhood-album figcaption { transform: rotate(-6deg); font-size: clamp(1.8rem, 3.4vw, 2.8rem); }
-.childhood-album figcaption svg { color: var(--red); margin: 6px 0 0 auto; }
-.childhood-prints {
+.journey-album figcaption { transform: rotate(-6deg); font-size: clamp(1.8rem, 3.4vw, 2.8rem); }
+.journey-album figcaption svg { color: var(--red); margin: 6px 0 0 auto; }
+.journey-prints {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5%;
   width: min(66%, 640px);
 }
-.childhood-prints button {
+#friends .journey-prints { grid-template-columns: 1.7fr 1fr; align-items: center; }
+#friends .journey-prints img { aspect-ratio: auto; }
+#friends .journey-prints button:first-child { padding: 2.5% 2.5% 4%; transform: rotate(-3deg); }
+#friends .journey-prints button:first-child::before { width: 26%; left: 37%; }
+.journey-prints button {
   position: relative; padding: 4% 4% 8%; cursor: zoom-in; background: var(--stock);
   box-shadow: 0 1px 2px #38251926, 0 4px 10px #38251926; transform: rotate(-5deg);
 }
-.childhood-prints button:nth-child(2) { transform: translateY(4%) rotate(3deg); }
-.childhood-prints button:last-child { transform: rotate(-2deg); }
-.childhood-prints button::before {
+.journey-prints button:nth-child(2) { transform: translateY(4%) rotate(3deg); }
+.journey-prints button:last-child { transform: rotate(-2deg); }
+.journey-prints button::before {
   content: ""; position: absolute; width: 43%; height: 9%; top: -4%; left: 28%;
   background: #e2c589a6; transform: rotate(-3deg);
 }
-.childhood-prints img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.journey-prints img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 @media (prefers-reduced-motion: no-preference) {
-  .childhood-prints button { transition: transform .2s; }
-  .childhood-prints button:is(:hover, :focus-visible) { transform: translateY(-3%); }
+  .journey-prints button { transition: transform .2s; }
+  .journey-prints button:is(:hover, :focus-visible) { transform: translateY(-3%); }
 }
 html:has(.photo-viewer[open]) { overflow: hidden; }
 .photo-viewer {
@@ -48,6 +52,9 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
   width: min(82vw, 480px, 55vh); height: auto; aspect-ratio: 3 / 4; object-fit: contain;
   width: min(82vw, 480px, (100dvh - 138px) * .75);
 }
+.photo-viewer img[data-wide=true] {
+  width: min(86vw, 880px, (100dvh - 138px) * 1.29); aspect-ratio: 1280 / 987;
+}
 .photo-viewer :is(header, footer) {
   display: flex; align-items: center; justify-content: space-between; min-height: 52px;
 }
@@ -56,6 +63,7 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
 @media (max-height: 520px) and (orientation: landscape) {
   .photo-viewer > div { display: grid; grid-template-columns: auto 44px; gap: 0 12px; padding: 10px; }
   .photo-viewer img { grid-area: 1 / 1 / 3 / 2; width: min(66vw, (100dvh - 46px) * .75); }
+  .photo-viewer img[data-wide=true] { width: min(72vw, (100dvh - 46px) * 1.29); }
   .photo-viewer header { align-self: start; }
   .photo-viewer .hand { display: none; }
   .photo-viewer footer { align-self: end; flex-direction: column; gap: 6px; }
@@ -117,10 +125,10 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
   .split { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .about-intro { flex-direction: column-reverse; align-items: start; gap: 24px; }
   .journey-photo { align-self: center; width: min(48%, 176px); padding: 6px; margin: 0; }
-  .childhood-album { flex-direction: column; gap: 24px; margin: 22px 0 10px; }
-  .childhood-album figcaption { display: flex; align-items: center; gap: 8px; transform: rotate(-3deg); }
-  .childhood-album figcaption svg { width: 48px; transform: rotate(45deg); }
-  .childhood-prints { width: min(96%, 510px); gap: 3%; }
+  .journey-album { flex-direction: column; gap: 24px; margin: 22px 0 10px; }
+  .journey-album figcaption { display: flex; align-items: center; gap: 8px; transform: rotate(-3deg); }
+  .journey-album figcaption svg { width: 48px; transform: rotate(45deg); }
+  .journey-prints { width: min(96%, 510px); gap: 3%; }
   .ruled { padding: 26px 0; }
   .cv-heading { flex-direction: column-reverse; align-items: start; }
   .cv-heading img { width: 90px; }

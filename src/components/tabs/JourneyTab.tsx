@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import portrait from "../../../public/jagdish.webp";
-import ChildhoodAlbum from "../postcards/ChildhoodAlbum";
+import JourneyAlbum from "../postcards/JourneyAlbum";
 import { PORTFOLIO_DATA } from "../../data/portfolioData";
 
 export default function JourneyTab() {
@@ -48,7 +48,7 @@ export default function JourneyTab() {
                 <p className="stack">{step.learnings.join(" · ")}</p>
               </div>
             </div>
-            {step.album === "childhood" && <ChildhoodAlbum />}
+            {step.album && <JourneyAlbum album={step.album} />}
           </li>
         ))}
       </ol>

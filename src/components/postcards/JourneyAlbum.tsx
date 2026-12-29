@@ -6,14 +6,40 @@ import { useRef, useState } from "react";
 import sunglasses from "../../../public/childhood/sunglasses.webp";
 import doorway from "../../../public/childhood/doorway.webp";
 import lights from "../../../public/childhood/lights.webp";
+import group from "../../../public/journey/group.webp";
+import pair from "../../../public/journey/pair.webp";
+import pool from "../../../public/journey/pool.webp";
+import river from "../../../public/journey/river.webp";
+import rooftop from "../../../public/journey/rooftop.webp";
 
-const photos = [
-  { src: sunglasses, alt: "Jagdish smiling in red and blue sunglasses as a child" },
-  { src: doorway, alt: "Jagdish in a black T-shirt standing in a brick doorway" },
-  { src: lights, alt: "A younger Jagdish taking a selfie beside colourful lights" },
-];
+const albums = {
+  childhood: {
+    title: "Growing up",
+    photos: [
+      { src: sunglasses, alt: "Jagdish smiling in red and blue sunglasses as a child" },
+      { src: doorway, alt: "Jagdish in a black T-shirt standing in a brick doorway" },
+      { src: lights, alt: "A younger Jagdish taking a selfie beside colourful lights" },
+    ],
+  },
+  friends: {
+    title: "With friends",
+    photos: [
+      { src: group, alt: "Seven friends in blue and green shirts on a rooftop" },
+      { src: pair, alt: "Two friends in blue shirts with green hills behind them" },
+    ],
+  },
+  outings: {
+    title: "Out and about",
+    photos: [
+      { src: river, alt: "Jagdish beside a misty river with a red tika on his forehead" },
+      { src: pool, alt: "Jagdish in a suit beside a pool at night" },
+      { src: rooftop, alt: "Jagdish in a dark jacket in the afternoon light" },
+    ],
+  },
+};
 
-export default function ChildhoodAlbum() {
+export default function JourneyAlbum({ album }: { album: keyof typeof albums }) {
+  const { title, photos } = albums[album];
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
   const photo = photos[index];
@@ -23,9 +49,9 @@ export default function ChildhoodAlbum() {
   }
 
   return (
-    <figure className="childhood-album" id="childhood">
+    <figure className="journey-album" id={album}>
       <figcaption className="hand">
-        Growing up
+        {title}
         <svg width="78" height="36" viewBox="0 0 78 36" fill="none" aria-hidden="true">
           <path
             d="M3 4Q20 42 73 13M56 10L74 12L65 27"
@@ -36,7 +62,7 @@ export default function ChildhoodAlbum() {
           />
         </svg>
       </figcaption>
-      <div className="childhood-prints">
+      <div className="journey-prints">
         {photos.map(({ src, alt }, i) => (
           <button
             key={src.src}
@@ -54,7 +80,7 @@ export default function ChildhoodAlbum() {
       <dialog
         ref={dialog}
         className="photo-viewer"
-        aria-label="Growing up"
+        aria-label={title}
         onClick={(event) => {
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}
@@ -65,12 +91,17 @@ export default function ChildhoodAlbum() {
       >
         <div>
           <header>
-            <span className="hand">Growing up</span>
+            <span className="hand">{title}</span>
             <button aria-label="Close photo" onClick={() => dialog.current?.close()}>
               <X aria-hidden="true" />
             </button>
           </header>
-          <Image src={photo.src} alt={photo.alt} unoptimized />
+          <Image
+            src={photo.src}
+            data-wide={photo.src.width > photo.src.height}
+            alt={photo.alt}
+            unoptimized
+          />
           <footer>
             <button aria-label="Previous photo" onClick={() => move(-1)}>
               <ArrowLeft aria-hidden="true" />

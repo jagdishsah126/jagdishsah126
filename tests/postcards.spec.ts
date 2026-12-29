@@ -23,7 +23,7 @@ test("the portrait stamp opens the larger photo on About", async ({ page }) => {
 test("the childhood album opens each print and returns focus to the journey", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("/about/#childhood");
-  const prints = page.getByRole("button", { name: /^Enlarge photo/ });
+  const prints = page.locator("#childhood").getByRole("button", { name: /^Enlarge photo/ });
   const viewer = page.getByRole("dialog", { name: "Growing up" });
   const photo = viewer.getByRole("img");
   await expect(prints).toHaveCount(3);
@@ -44,6 +44,33 @@ test("the childhood album opens each print and returns focus to the journey", as
   expect(await viewer.evaluate((el) => el.scrollHeight <= el.clientHeight)).toBe(true);
   await viewer.getByRole("button", { name: "Close photo" }).click();
   await expect(viewer).toBeHidden();
+});
+
+test("all nine portraits and group photos load on About", async ({ page }) => {
+  await page.goto("/about/");
+  const images = page.locator(".journey-photo img, .journey-prints img");
+  await expect(images).toHaveCount(9);
+  const sources = new Set<string>();
+  for (const image of await images.all()) {
+    await image.scrollIntoViewIfNeeded();
+    sources.add(
+      await image.evaluate(async (img: HTMLImageElement) => {
+        await img.decode();
+        return img.currentSrc;
+      }),
+    );
+  }
+  expect(sources.size).toBe(9);
+  for (const id of ["friends", "outings"]) {
+    await page
+      .locator("#" + id + " button")
+      .first()
+      .click();
+    const viewer = page.getByRole("dialog");
+    await viewer.getByRole("button", { name: "Next photo" }).click();
+    await expect(viewer.getByRole("img")).toHaveAttribute("src", /pair|pool/);
+    await page.keyboard.press("Escape");
+  }
 });
 
 test("both lake views survive flipping through the journey", async ({ page }) => {

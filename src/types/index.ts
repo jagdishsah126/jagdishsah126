@@ -81,7 +81,7 @@ export function isProjectComet(body: ProjectBody): body is ProjectComet {
 
 export interface JourneyMilestone {
   period: string;
-  album?: "childhood";
+  album?: "childhood" | "friends" | "outings";
   location: string;
   title: string;
   institution?: string;
