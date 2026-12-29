@@ -68,7 +68,7 @@ export default function Hero() {
             BCT 3rd Sem @ IOE WRC Pokhara · 0 Backlogs
           </p>
           <p className="hero-script">Hello, I&apos;m</p>
-          <h1 className="hero-name metal">JAGDISH</h1>
+          <h1 className="hero-name metal" aria-label={PROFILE.name}>JAGDISH</h1>
 
           <div className="hero-role">
             <span className="dot" aria-hidden="true" />

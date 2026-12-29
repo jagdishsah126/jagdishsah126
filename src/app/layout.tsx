@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Jagdish Sah", url: siteUrl }],
   creator: "Jagdish Sah",
-  alternates: { canonical: "/" },
+  alternates: { canonical: "https://jagdishsah.com.np/" },
   openGraph: {
     type: "website",
     siteName: "Jagdish Sah",
