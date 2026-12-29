@@ -1,0 +1,585 @@
+.post {
+  min-height: 100vh;
+  overflow-wrap: anywhere;
+}
+.post .skip {
+  position: absolute;
+  left: -200vw;
+}
+.post .skip:focus {
+  left: 1rem;
+  top: 1rem;
+  background: #060c16;
+  z-index: 2;
+  padding: 12px;
+}
+.post .mast {
+  gap: 30px;
+  flex-wrap: wrap;
+}
+#directory,
+.actions,
+.colophon,
+.channel,
+.tools,
+.search,
+.resume header {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.post .menuSwitch {
+  display: none;
+}
+.post [aria-current="page"],
+.post .inkLink,
+.post .catalogLink,
+.post .backLink,
+.post .prose p a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.post :is(.actions, .line) {
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+.post :is(.actions, .sample, .portrait) {
+  margin: 15px 0;
+}
+.post .letter {
+  width: fit-content;
+}
+.post .colophon {
+  border-top: 1px solid var(--rule);
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+  margin-top: 60px;
+  padding: 18px 0;
+}
+.post .colophon .actions {
+  margin: 0;
+}
+.post #work {
+  padding-bottom: 46px;
+}
+.post .catalogLink {
+  margin-top: 26px;
+}
+.post .cover h1 {
+  font-size: clamp(58px, 7vw, 94px);
+  text-wrap: balance;
+}
+.post .intro > div {
+  max-width: 65%;
+}
+.post .intro p {
+  flex-shrink: 0;
+}
+.post .cover .intro {
+  align-items: center;
+}
+.post .split {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 7%;
+  margin: 4rem 0;
+}
+.post .split > * {
+  min-width: 0;
+}
+.post
+  :is(.split, .reading, .paperNote, .addresses, .mailCard, .ledger, .lost)
+  p,
+.post .recordBody p {
+  margin: 12px 0 18px;
+  line-height: 1.7;
+}
+.post .split h2,
+.post .addresses h2 a,
+.post .mailCard h2,
+.post .reading h2,
+.post .ledger h2,
+.post .topicRow h2 {
+  font:
+    normal clamp(30px, 3.5vw, 46px)/1.12 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+  margin: 10px 0;
+}
+.post h3,
+.post .recordName {
+  font:
+    normal clamp(24px, 2.7vw, 34px)/1.16 Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  margin: 8px 0;
+}
+.post .portrait {
+  border: 8px solid #101b2b;
+  outline: 1px solid var(--rule);
+  border-radius: 100px 100px 10px 10px;
+  margin: 0 0 32px 6px;
+  box-shadow: 3px 5px 0 #102f3d25;
+}
+.post .itinerary {
+  border-left: 1px dashed var(--rule);
+  padding-left: 6%;
+}
+.post .itinerary section {
+  position: relative;
+  padding-bottom: 32px;
+}
+.post .itinerary section:last-child {
+  padding-bottom: 0;
+}
+.post .itinerary section:before {
+  content: "";
+  position: absolute;
+  left: calc(-6.38% - 7px);
+  top: 6px;
+  width: 13px;
+  height: 13px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #060c16;
+}
+.post
+  :is(
+    .itinerary,
+    .paperNote,
+    .ledger,
+    .addresses,
+    .mailCard,
+    .resume,
+    .reading,
+    .lost
+  )
+  small {
+  color: var(--gold);
+}
+.post :is(.paperNote, .mailCard, .resume, .addresses article) {
+  background: #101b2b;
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  padding: clamp(20px, 4vw, 54px);
+}
+.post .paperNote p,
+.post .reading p,
+.post .prose p,
+.post .lost p {
+  font:
+    clamp(19px, 2vw, 23px)/1.62 Georgia,
+    serif;
+  max-width: 760px;
+}
+.post .paperNote h2,
+.post .lost h1 {
+  margin: 18px 0;
+}
+.post .reading,
+.post .ledger {
+  max-width: 790px;
+  margin: 50px auto;
+}
+.post summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--gold);
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.post summary::-webkit-details-marker {
+  display: none;
+}
+.post summary:after {
+  content: "+";
+  font: 24px/1 Arial;
+}
+.post details[open] > summary:after {
+  content: "−";
+}
+.post summary:hover {
+  color: var(--ink);
+}
+.post ul {
+  list-style: disc;
+  margin: 10px 0 0 18px;
+}
+.post li::marker {
+  color: var(--gold);
+}
+.post .addresses {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin: 50px 0;
+  align-items: start;
+}
+.post .addresses article {
+  padding: clamp(18px, 3vw, 36px);
+}
+.post .addresses details,
+.post .ledger details,
+.post .topic aside a {
+  border-top: 1px solid var(--rule);
+}
+.post .addresses details a,
+.post .topic aside a {
+  padding: 9px 0;
+}
+.post .chart img {
+  width: 100%;
+  border: 5px solid #101b2b;
+  outline: 1px solid var(--rule);
+}
+.post .ledger summary {
+  padding: 18px 0;
+  justify-content: space-between;
+}
+.post .catalog,
+.post .topicIndex {
+  margin: 52px 0;
+}
+.post .search {
+  min-height: 48px;
+  background: #101b2b;
+  border: 1px solid var(--rule);
+  padding: 0 14px;
+  gap: 10px;
+  width: min(420px, 100%);
+}
+.post input,
+.post textarea {
+  font:
+    16px/1.5 Arial,
+    sans-serif;
+  color: var(--ink);
+  background: transparent;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 0;
+}
+.post ::placeholder {
+  color: #94a6be;
+}
+.post .record,
+.post .topicRow {
+  border-top: 1px solid var(--rule);
+}
+.post .record summary,
+.post .topicRow {
+  display: grid;
+  grid-template-columns: 5% minmax(0, 1fr) auto 24px;
+  gap: 16px;
+  padding: 22px 0;
+  color: var(--ink);
+  font-weight: 400;
+}
+.post .record summary:hover,
+.post .record[open] summary,
+.post .topicRow:hover {
+  color: var(--gold);
+}
+.post .recordName {
+  display: block;
+  margin: 0 0 5px;
+}
+.post .recordBody {
+  max-width: 760px;
+  margin: 0 0 34px calc(5% + 16px);
+}
+.post .sample {
+  max-height: 380px;
+  width: auto;
+  object-fit: contain;
+  border: 1px solid var(--rule);
+}
+.post .topicRow p {
+  font-size: 16px;
+}
+.post .topicRow h2 {
+  margin-top: 0;
+}
+.post .topicRow span {
+  font-size: 24px;
+}
+.post .articleCard {
+  margin-top: 32px;
+  border-top: 2px solid;
+  padding: 28px 0;
+  display: block;
+}
+.post .reading h1 {
+  font-size: clamp(44px, 6vw, 78px);
+  margin: 20px 0;
+}
+.post .backLink {
+  margin: 18px 0;
+}
+.post .reading .standfirst {
+  font-style: italic;
+}
+.post .reading .plate {
+  margin: 32px 0;
+}
+.post .prose p a {
+  display: inline;
+  font: inherit;
+}
+.post .prose p strong {
+  font-weight: 700;
+}
+.post .mailCard {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 6%;
+  margin-bottom: 40px;
+}
+.post .mailCard aside {
+  border-left: 1px dashed var(--ink);
+  padding-left: 12%;
+}
+.post .mailCard label {
+  display: block;
+  margin: 16px 0 25px;
+  font-weight: bold;
+}
+.post .mailCard input,
+.post .mailCard textarea {
+  border-bottom: 1px solid var(--rule);
+}
+.post .mailCard textarea {
+  resize: vertical;
+  line-height: 32px;
+  background: repeating-linear-gradient(transparent 0 31px, #102f3d25 31px 32px)
+    0 10px;
+}
+.post .mailCard form p {
+  font-size: 14px;
+}
+.post .channel {
+  border-top: 1px solid var(--rule);
+  justify-content: space-between;
+  gap: 2px;
+  padding: 10px 0;
+}
+.post .channel button {
+  min-width: 44px;
+  justify-content: center;
+}
+.post .tools {
+  margin: 14px 0;
+}
+.post .resume {
+  padding: clamp(20px, 5vw, 72px);
+}
+.post .resume[data-plain="true"] {
+  color: #102f3d;
+  --ink: #102f3d;
+  background: white;
+  box-shadow: none;
+  --gold: #102f3d;
+}
+.post .resume header {
+  justify-content: space-between;
+}
+.post .resume header img {
+  flex: none;
+  width: 140px;
+}
+.post .resume h1 {
+  font-size: clamp(44px, 6vw, 78px);
+}
+.post .resume h2 {
+  font-size: clamp(30px, 3vw, 42px);
+  margin: 32px 0 10px;
+  border-bottom: 1px solid;
+  padding-bottom: 10px;
+}
+.post .resume section {
+  padding: 14px 0;
+}
+.post .resume h3 {
+  font-size: 24px;
+}
+.post .resume p {
+  margin: 5px 0;
+}
+.post .resume .actions {
+  margin: 0;
+  gap: 0 15px;
+}
+.post .resume a {
+  color: var(--gold);
+}
+.post .lost {
+  padding: 64px 0;
+}
+@media (max-width: 900px) {
+  .post .mast {
+    gap: 8px 16px;
+  }
+  .post .menuSwitch {
+    display: flex;
+  }
+  #directory {
+    order: 4;
+    display: none;
+    width: 100%;
+    padding: 12px 0;
+    border-top: 1px solid var(--rule);
+    gap: 4px 18px;
+  }
+  #directory[data-open="true"] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .post .intro > div {
+    max-width: 100%;
+  }
+}
+@media (max-width: 760px) {
+  .post .cover h1 {
+    font-size: clamp(46px, 11.2vw, 70px);
+  }
+  .post .intro h1 {
+    margin-top: 10px;
+  }
+  .post .mast .letter {
+    color: var(--ink);
+    background: none;
+    padding: 0;
+  }
+  .post .letter:not(.mast .letter) {
+    background: var(--gold);
+    color: #060c16;
+    padding: 0 16px;
+  }
+  .post .split,
+  .post .addresses,
+  .post .mailCard {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    margin: 34px 0;
+  }
+  .post .addresses article {
+    width: 100%;
+  }
+  .post .topic aside {
+    order: 2;
+  }
+  .post .itinerary {
+    margin-left: 7px;
+  }
+  .post .itinerary section:before {
+    left: calc(-6.38% - 7px);
+  }
+  .post .cover .card {
+    padding: 4px 4px 0;
+  }
+  .post .cover .caption {
+    padding: 8px 5px;
+  }
+  .post .cover .caption small {
+    max-width: none;
+  }
+  .post .record summary,
+  .post .topicRow {
+    grid-template-columns: 22px 1fr 18px;
+    gap: 10px;
+  }
+  .post .record summary small:nth-child(3),
+  .post .topicRow small:nth-child(3) {
+    display: none;
+  }
+  .post .recordBody {
+    margin-left: 0;
+  }
+  .post .mailCard aside {
+    border: 0;
+    border-top: 1px dashed;
+    padding: 24px 0 0;
+  }
+  .post .postage {
+    width: 98px;
+    height: 76px;
+  }
+  .post .resume header {
+    flex-direction: column-reverse;
+    align-items: start;
+  }
+  .post .resume header img {
+    width: 100px;
+  }
+  .post .resume .actions {
+    flex-direction: column;
+    align-items: start;
+  }
+  .post .filters {
+    gap: 0 8px;
+  }
+}
+@media print {
+  .post {
+    --ink: #111;
+    --gold: #111;
+  }
+  .post,
+  .post .paper,
+  .post .resume {
+    margin: 0;
+    padding: 0;
+    color: #111;
+    background: white;
+    border: none;
+    box-shadow: none;
+    width: 100%;
+    font:
+      10pt/1.35 Arial,
+      sans-serif;
+  }
+  .post .resume h1 {
+    font-size: 32pt;
+  }
+  .post .resume h2 {
+    font-size: 17pt;
+    margin: 12pt 0 3pt;
+    padding-bottom: 3pt;
+    break-after: avoid;
+  }
+  .post .resume h3 {
+    font-size: 12pt;
+    margin: 2pt 0;
+  }
+  .post .resume p,
+  .post .resume ul {
+    margin-block: 2pt;
+  }
+  .post .resume section {
+    padding: 5pt 0;
+    break-inside: avoid;
+  }
+  .post .resume .actions {
+    display: flex;
+    flex-direction: row;
+  }
+  .post .resume a {
+    font-size: 9pt;
+    min-height: 0;
+  }
+  .post .resume header {
+    flex-direction: row;
+  }
+  .post .resume header img {
+    width: 78px;
+  }
+  .post .cvWork {
+    break-before: page;
+  }
+}

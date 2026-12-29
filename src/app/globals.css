@@ -2,292 +2,39 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --bg-space: #03050c;
-  --bg-space-dark: #010206;
-  --bg-surface: rgba(14, 18, 38, 0.65);
-  --bg-surface-hover: rgba(22, 28, 58, 0.85);
-  --bg-glass: rgba(18, 24, 52, 0.55);
-
-  --accent-cyan: #38bdf8;
-  --accent-cyan-glow: rgba(56, 189, 248, 0.4);
-  --accent-violet: #8b5cf6;
-  --accent-violet-glow: rgba(139, 92, 246, 0.4);
-  --accent-emerald: #10b981;
-  --accent-emerald-glow: rgba(16, 185, 129, 0.35);
-  --accent-amber: #fbbf24;
-  --accent-amber-glow: rgba(251, 191, 36, 0.35);
-  --accent-rose: #f43f5e;
-  --accent-rose-glow: rgba(244, 63, 94, 0.35);
-
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-glow-cyan: rgba(56, 189, 248, 0.3);
-  --border-glow-violet: rgba(139, 92, 246, 0.3);
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  background-color: var(--bg-space);
-  color: #f1f5f9;
-  color-scheme: dark;
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
+html,
 body {
-  background-color: var(--bg-space);
-  color: #f1f5f9;
-  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
-  min-height: 100vh;
-  overflow-x: hidden;
-  overflow-x: clip;
+  background: #060c16;
+  color: #f5f4ef;
+  color-scheme: dark;
 }
-
-/* Keep keyboard focus clearly visible on the dark canvas everywhere. */
-:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
-  outline: 2px solid rgba(56, 189, 248, 0.9) !important;
-  outline-offset: 2px;
+:focus-visible {
+  outline: 3px solid #ffcb89;
+  outline-offset: 3px;
 }
-
-/* Custom Scrollbar */
-html {
-  scrollbar-color: rgba(56, 189, 248, 0.3) #03050c;
+::selection {
+  background: #354a62;
+  color: #f5f4ef;
 }
-::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
-}
-
-::-webkit-scrollbar-track {
-  background: #03050c;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(56, 189, 248, 0.25);
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(56, 189, 248, 0.55);
-}
-
-/* Cosmic Glass & Gradient Utilities
-   Kept in the components layer so Tailwind utility classes (borders,
-   shadows, radii) on the same element can still override them. */
-@layer components {
-  .cosmic-glass {
-    background: var(--bg-surface);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid var(--border-subtle);
-    border-radius: 18px;
-    transition:
-      border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-      box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-      background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .cosmic-glass:hover {
-    border-color: rgba(56, 189, 248, 0.4);
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(56, 189, 248, 0.15);
-  }
-
-  .cosmic-gradient-text {
-    background: linear-gradient(135deg, #ffffff 30%, #c7d2fe 70%, var(--accent-cyan) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .aurora-gradient-text {
-    background: linear-gradient(135deg, #ffffff 20%, #6ee7b7 60%, #38bdf8 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .fire-gradient-text {
-    background: linear-gradient(135deg, #ffffff 20%, #fde047 60%, #f97316 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-}
-
-/* Tiny, dependency-free entrance animation used by floating HUD cards. */
-@keyframes ui-enter {
-  from {
-    opacity: 0;
-    transform: translateY(4px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.animate-in {
-  animation: ui-enter 200ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-}
-
-html {
-  scroll-padding-bottom: 6rem;
-}
-
-/* Slightly stronger secondary text on the white paper preview. */
-.cv-paper .opacity-60 {
-  opacity: 0.72;
-}
-
-.cv-paper .opacity-50 {
-  opacity: 0.65;
-}
-
-/* Avoid a subtle horizontal jitter when the vertical scrollbar locks. */
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: no-preference) {
   html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-
-  .starfield-canvas,
-  .hyperspace-warp {
-    display: none !important;
+    scroll-behavior: smooth;
   }
 }
-
-/* PRINT STYLES FOR CV */
-@page {
-  size: A4;
-  margin: 12mm;
-}
-
 @media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
   html,
   body {
-    background: #ffffff !important;
-    color: #111827 !important;
-    padding: 0 !important;
-    margin: 0 !important;
+    background: white;
   }
-
-  body {
-    font-size: 11pt !important;
-    line-height: 1.4 !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-
-  .site-shell {
-    padding-bottom: 0 !important;
-    min-height: 0 !important;
-    display: block !important;
-  }
-
-  .cv-page,
-  .cv-page-content {
-    max-width: none !important;
-    width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-
-  .no-print,
   nav,
   button,
-  .dock-container,
-  .starfield-canvas,
-  .aurora-lights,
-  .hyperspace-warp {
+  .no-print,
+  footer,
+  .skip {
     display: none !important;
   }
-
-  .cv-printable-area {
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #ffffff !important;
-    color: #111827 !important;
-    box-shadow: none !important;
-    border: none !important;
-    border-radius: 0 !important;
-  }
-
-  .cv-printable-area * {
-    color: #111827 !important;
-    border-color: #e5e7eb !important;
-    box-shadow: none !important;
-    background-color: transparent !important;
-    text-shadow: none !important;
-  }
-
-  .cv-printable-area .cv-card {
-    background: #ffffff !important;
-    border: 1px solid #d1d5db !important;
-    box-shadow: none !important;
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  .cv-printable-area .cv-badge {
-    border: 1px solid #9ca3af !important;
-    color: #374151 !important;
-    background: #f3f4f6 !important;
-  }
-
-  .cv-printable-area a {
-    text-decoration: underline !important;
-    color: #1d4ed8 !important;
-  }
-
-  .cv-printable-area .cv-accent-cyan {
-    color: #0e7490 !important;
-  }
-
-  .cv-printable-area .cv-accent-emerald {
-    color: #047857 !important;
-  }
-
-  h1,
-  h2,
-  h3 {
-    break-after: avoid;
-    page-break-after: avoid;
-  }
-}
-
-/* Eight equally spaced controls keep the whole dock visible on small phones. */
-@media screen and (max-width: 1023px) {
-  .dock-container {
-    width: min(24rem, calc(100vw - 12px));
-    bottom: max(8px, env(safe-area-inset-bottom));
-  }
-  .dock-container > div {
-    display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    gap: 0;
-    padding: 4px;
-  }
-  .dock-container > div > div { display: none; }
-  .dock-container :is(a, button) {
-    display: grid;
-    place-items: center;
-    padding: 0;
-    min-height: 44px;
-  }
-  .dock-container svg { width: 18px; height: 18px; }
-  html { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
 }

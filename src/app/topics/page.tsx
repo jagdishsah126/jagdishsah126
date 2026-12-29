@@ -1,11 +1,10 @@
+import { Cover } from "@/components/nocturne/Frame";
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "../../components/seo/JsonLd";
-import PageTopBar from "../../components/navigation/PageTopBar";
 import { breadcrumb, ogImage, topicItemList } from "../../utils/schema";
 import { TOPICS } from "../../data/topics";
-import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Topics — Jagdish Sah | NEPSE, Code and Life",
@@ -21,64 +20,43 @@ export const metadata: Metadata = {
   },
 };
 
-/** Full class strings, not interpolation: Tailwind only emits classes it can see. */
-const ACCENT_CLASSES: Record<string, { text: string; border: string; glow: string }> = {
-  cyan: { text: "text-cyan-300", border: "border-cyan-400/30", glow: "hover:shadow-cyan-glow" },
-  violet: { text: "text-violet-300", border: "border-violet-400/30", glow: "hover:shadow-violet-glow" },
-  emerald: { text: "text-emerald-300", border: "border-emerald-400/30", glow: "hover:shadow-emerald-glow" },
-  amber: { text: "text-amber-300", border: "border-amber-400/30", glow: "hover:shadow-amber-glow" },
-  rose: { text: "text-rose-300", border: "border-rose-400/30", glow: "hover:shadow-cyan-glow" },
-};
-
 export default function TopicsPage() {
   return (
-    <div className="w-full flex flex-col items-center pt-4">
-      <JsonLd data={breadcrumb([{ name: "Hub", path: "/" }, { name: "Topics", path: "/topics/" }])} />
+    <>
+      <JsonLd
+        data={breadcrumb([
+          { name: "Hub", path: "/" },
+          { name: "Topics", path: "/topics/" },
+        ])}
+      />
       <JsonLd data={topicItemList(TOPICS)} />
 
-      <PageTopBar path="jagdishsah.com.np/topics" accentClass="text-cyan-400" />
-
-      <div className="w-full max-w-4xl px-4">
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-3 tracking-tight">
-          Topics
-        </h1>
-        <p className="text-sm md:text-base text-slate-300 leading-relaxed max-w-2xl mb-8">
-          Five sections: the tooling behind my NEPSE work, how I read the market,
-          the rules I trade by, where I come from, and what I am building toward.
-          Written from Pokhara, Nepal.
-        </p>
-
-        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {TOPICS.map((topic) => {
-            const accent = ACCENT_CLASSES[topic.accent];
-            return (
-              <li key={topic.slug}>
-                <Link
-                  href={`/topics/${topic.slug}/`}
-                  className={`group flex h-full flex-col justify-between rounded-2xl bg-space-card/70 backdrop-blur-md border ${accent.border} p-5 transition-all hover:-translate-y-0.5 hover:bg-space-card-hover ${accent.glow}`}
-                >
-                  <div>
-                    <h2 className={`text-lg font-bold mb-1.5 ${accent.text}`}>
-                      {topic.title}
-                    </h2>
-                    <p className="text-xs text-slate-300 leading-relaxed">
-                      {topic.tagline}
-                    </p>
-                  </div>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-mono text-slate-400 group-hover:text-white transition-colors">
-                    <span>
-                      {topic.posts.length === 0
-                        ? "Section"
-                        : `${topic.posts.length} ${topic.posts.length === 1 ? "post" : "posts"}`}
-                    </span>
-                    <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </div>
+      <Cover kicker="04 / Writing" title="Field" accent="notes.">
+        A notebook from Pokhara. Choose a subject to read my introduction,
+        follow related projects and find published letters.
+      </Cover>
+      <section className="topicIndex">
+        {TOPICS.map((topic, i) => (
+          <Link
+            className="topicRow"
+            href={"/topics/" + topic.slug + "/"}
+            key={topic.slug}
+          >
+            <small>0{i + 1}</small>
+            <div>
+              <h2>{topic.title}</h2>
+              <p>{topic.tagline}</p>
+            </div>
+            <small>
+              {topic.posts.length
+                ? topic.posts.length +
+                  (topic.posts.length === 1 ? " article" : " articles")
+                : "Introduction"}
+            </small>
+            <span>→</span>
+          </Link>
+        ))}
+      </section>
+    </>
   );
 }

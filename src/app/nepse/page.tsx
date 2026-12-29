@@ -2,7 +2,6 @@ import React from "react";
 import type { Metadata } from "next";
 import NepseTab from "../../components/tabs/NepseTab";
 import JsonLd from "../../components/seo/JsonLd";
-import PageTopBar from "../../components/navigation/PageTopBar";
 import { breadcrumb, ogImage } from "../../utils/schema";
 
 export const metadata: Metadata = {
@@ -15,18 +14,26 @@ export const metadata: Metadata = {
     description:
       "Floorsheet data pipelines, swing trading framework and quantitative tooling for Nepal's stock exchange.",
     url: "https://jagdishsah.com.np/nepse/",
-    images: [ogImage("nepse", "NEPSE Analysis — floorsheet pipelines and broker tracking")],
+    images: [
+      ogImage(
+        "nepse",
+        "NEPSE Analysis — floorsheet pipelines and broker tracking",
+      ),
+    ],
   },
 };
 
 export default function NepsePage() {
   return (
-    <div className="w-full flex flex-col items-center pt-4">
-      <JsonLd data={breadcrumb([{ name: "Hub", path: "/" }, { name: "NEPSE Analysis", path: "/nepse/" }])} />
-
-      <PageTopBar path="jagdishsah.com.np/nepse" accentClass="text-emerald-400" />
+    <>
+      <JsonLd
+        data={breadcrumb([
+          { name: "Hub", path: "/" },
+          { name: "NEPSE Analysis", path: "/nepse/" },
+        ])}
+      />
 
       <NepseTab />
-    </div>
+    </>
   );
 }

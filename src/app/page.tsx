@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import HomeView from "../components/views/HomeView";
+import HomeView from "../components/nocturne/Home";
 import JsonLd from "../components/seo/JsonLd";
 import { breadcrumb } from "../utils/schema";
 
