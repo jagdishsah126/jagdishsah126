@@ -1,31 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Fira_Code, Caveat } from "next/font/google";
 import "./globals.css";
-import Starfield from "../components/cosmic/Starfield";
-import AuroraGlow from "../components/cosmic/AuroraGlow";
-import GlassDock from "../components/navigation/GlassDock";
-import SiteFooter from "../components/navigation/SiteFooter";
-import RotationGuard from "../components/system/RotationGuard";
+import "./workbench.css";
+import "./collection.css";
+import { Frame } from "@/components/workbench/Frame";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
-
-const fira = Fira_Code({
-  subsets: ["latin"],
-  variable: "--font-fira",
-  display: "swap",
-});
-
-const caveat = Caveat({
-  subsets: ["latin"],
-  variable: "--font-caveat",
-  display: "swap",
-});
 
 const SITE_URL = "https://jagdishsah.com.np";
 const OG_IMAGE = {
@@ -51,7 +30,7 @@ export const metadata: Metadata = {
     description:
       "Projects, NEPSE market research and CV of Jagdish Sah, Computer Engineering student at IOE WRC Pokhara.",
     url: SITE_URL + "/",
-    siteName: "Jagdish Universe",
+    siteName: "Workbench · Jagdish Sah",
     locale: "en_US",
     type: "website",
     images: [OG_IMAGE],
@@ -62,10 +41,10 @@ export const metadata: Metadata = {
     card: "summary_large_image",
   },
   robots: {
-    index: true,
+    index: false,
     follow: true,
     googleBot: {
-      index: true,
+      index: false,
       follow: true,
       "max-video-preview": -1,
       "max-image-preview": "large",
@@ -86,8 +65,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#03050c",
-  colorScheme: "dark",
+  themeColor: "#faf8f1",
+  colorScheme: "light",
 };
 
 const jsonLd = {
@@ -175,8 +154,9 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": SITE_URL + "/#website",
       url: SITE_URL + "/",
-      name: "Jagdish Sah — Personal Universe",
-      description: "Personal Hub, Interactive Projects, and Official CV of Jagdish Sah",
+      name: "Jagdish Sah — Workbench",
+      description:
+        "Personal Hub, Interactive Projects, and Official CV of Jagdish Sah",
       publisher: {
         "@id": SITE_URL + "/#person",
       },
@@ -190,33 +170,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${jakarta.variable} ${fira.variable} ${caveat.variable}`}
-    >
-      <head>
-        <RotationGuard />
-      </head>
-      <body className="antialiased min-h-screen bg-space-void text-slate-100 relative selection:bg-cyan-500/30 selection:text-cyan-200">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-cyan-500 focus:text-slate-950 focus:font-mono focus:text-xs focus:font-bold focus:shadow-lg"
-        >
-          Skip to main content
-        </a>
-        <Starfield />
-        <AuroraGlow />
+    <html lang="en">
+      <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <div className="site-shell relative z-10 flex min-h-screen flex-col pb-28">
-          <main id="main-content" className="flex flex-1 flex-col">
-            {children}
-          </main>
-          <SiteFooter />
-        </div>
-        <GlassDock />
+        <Frame>{children}</Frame>
         <Analytics />
         <SpeedInsights />
       </body>
