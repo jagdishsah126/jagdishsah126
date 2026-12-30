@@ -1,0 +1,79 @@
+@media screen {
+  :root:not(:has(.universe)) {
+    --paper:#130d19;--stock:#291726f5;--ink:#fff0e2;--muted:#e2cad4;--accent:#ffa6b9;
+    --rule:#fcc2ce40;--focus:#ffda98;--lime:#ffadc2;--cream:#fff0e2;
+    scrollbar-color:#945572 var(--paper);
+  }
+  body:not(:has(.universe))::before {
+    background:linear-gradient(#110c1bcc,#210e1bec),url(/afterglow.webp) 76% center/cover;
+  }
+  .masthead[data-home=true] .pill,.masthead[data-home=true] nav[data-open=true] {background:#311329df;}
+  .masthead[data-home=true] .pill:hover,.inside .pill:hover,.masthead[data-home=false] .pill:hover {background:#ffc7c7; color:#311329;}
+  .sheet .signoff::before,.sheet .latest::before,.sheet .page-intro:not(.about-intro,.notebook)::before {display:none;}
+  .sheet :is(.journey-photo,.journey-prints button,.cv-nav a,.next-stop,.cv-nav a:hover,.next-stop:hover),.photo-viewer,.contact :is(input,textarea),.reading article {background:#351a30;}
+  .panorama::after,.lake::after,.notebook::after {background:linear-gradient(90deg,#180b1afc,#20091ad9 52%,#6519353b);}
+  .sheet .panorama :is(em,.kicker,.text-link,.cv-links a),#work :is(.garden-title,.display em,sup,.shuffle,.more-projects a:hover,.empty button){color:#ffb6c5;}
+  .sheet .journey-stop h2::after {background:var(--accent);}
+  #work .filters button[aria-pressed=true],.lake .pill {background:#ffb1bd; color:#341224;}
+  #work .entry-title[aria-expanded=true],#work .caption svg,#work .project-search,#work .category {background:#421d34ed;}
+  #work .project-search input::placeholder {color:#ecdce5;}
+  .sheet .habitat img {filter:sepia(.22) hue-rotate(-22deg);}
+  .sheet .habitat::after {background:linear-gradient(0deg,#50002460,transparent);}
+  .sheet .examples article,.sheet .book,.sheet .entry-title {border:1px solid var(--rule);box-shadow:0 12px 35px #08040e47;}
+  .sheet .examples img {aspect-ratio:1.54;object-fit:cover;}
+  .valentine {min-height:max(720px,100svh);display:grid;align-items:center;position:relative;isolation:isolate;overflow:hidden;background:#110c18;}
+  .valentine>img {z-index:-3;object-fit:cover;object-position:72% 40%;}
+  .valentine::before {content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#0d081780,#0e08136b 39%,transparent 67%),linear-gradient(#07031294,transparent 22%,transparent 70%,#130d19);}
+  .invitation {padding:125px 0 110px;text-shadow:0 2px 16px #100615;}
+  .invitation .hand {font-size:clamp(2.4rem,4vw,4rem);color:var(--accent);transform:rotate(-5deg);width:fit-content;}
+  .invitation h1.display {font-size:clamp(4rem,7.2vw,7rem);font-weight:400;letter-spacing:-.065em;margin:10px 0 24px;}
+  .dedication {font-size:clamp(1.04rem,1.43vw,1.28rem);max-width:min(44vw,460px);line-height:1.72;}
+  .openers,.byline,.shore,.turn,.moonlinks,.valentine :is(a,button){display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .valentine :is(a,button){min-height:44px;font-size:.95rem;font-weight:650;}
+  .openers,.byline {margin-top:30px;gap:28px;}
+  .openers .pill {background:#ffb1bf;color:#351326;padding:0 24px;min-height:52px;}
+  .openers .pill:hover {color:#230c1b;background:#ffdbcd;}
+  .byline {margin-top:20px;gap:18px;}
+  .byline a,.shore a {font-size:.86rem;}
+  .byline img {width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:center 27%;border:1px solid #ffa6b9;}
+  .cv-shortcut::before {content:"✦";color:var(--accent);margin-right:6px;}
+  .shore {position:absolute;bottom:24px;inset-inline:0;justify-content:space-between;}
+  .shore span {font: .76rem var(--mono);letter-spacing:.14em;text-transform:uppercase;}
+  .embers {position:absolute;inset:0;z-index:-1;pointer-events:none;}
+  .embers i {position:absolute;width:3px;height:3px;background:#ffe1a6;box-shadow:0 0 9px 2px #ffb059a1;border-radius:50%;opacity:.55;}
+  .letterpaper {margin:auto;width:min(530px,92vw);max-height:90svh;overflow:auto;padding:clamp(24px,5vw,50px);border-radius:12px;color:#521c33;background:radial-gradient(ellipse at top left,#fff3e1,#f9d6ca);box-shadow:inset 0 0 0 8px #ffe6cf,inset 0 0 0 9px #af687786,0 26px 80px #0006;}
+  .letterpaper::backdrop {background:#0c0515bd;backdrop-filter:blur(7px);}
+  .letterpaper .seal {position:absolute;top:12px;right:12px;justify-content:center;width:44px;}
+  .stationery .kicker {color:#84254b;margin:22px 0 14px;}
+  .stationery h2 {font: 450 clamp(2rem,4vw,2.65rem)/1.08 var(--serif);letter-spacing:-.045em;}
+  .stationery h2+p {font:1.2rem/1.65 Georgia,serif;margin:18px 0;}
+  .stationery .hand {font-size:2rem;}
+  .turn {border-top:1px solid #81304845;margin-top:24px;padding-top:12px;justify-content:space-between;gap:4px;}
+  .turn button {width:44px;justify-content:center;border-radius:50%;background:#762644;color:#ffe4cd;}
+  .turn a {font-size:.84rem;text-decoration:underline;text-underline-offset:4px;}
+  .moonlinks {gap:12px 30px;margin-top:32px;border-block:1px solid var(--rule);padding:22px 0;}
+  .moonlinks p {font-size:2rem;color:var(--accent);margin-right:auto;}
+  .moonlinks a {padding:10px 0;font-size:.95rem;}
+}
+@media screen and (max-width:760px), screen and (max-aspect-ratio:4/5) {
+  .valentine {align-items:end;min-height:max(780px,100svh);}
+  .valentine>img {height:59%!important;object-position:81% center;}
+  .valentine::before {background:linear-gradient(#100614ac,transparent 14%,transparent 36%,#110c18 59%);}
+  .invitation {padding:clamp(314px,43svh,600px) 0 90px;}
+  .invitation h1.display {font-size:clamp(2.9rem,13vw,5rem);margin:4px 0 16px;}
+  .dedication {max-width:28em;font-size:1rem;}
+  .openers {gap:14px;margin-top:22px;}
+  .openers :is(a,button) {font-size:.86rem;gap:6px;}
+  .openers .pill {padding:0 14px;}
+  .byline {margin-top:12px;}
+  .shore {bottom:10px;}
+  .shore span {font-size:.6rem;letter-spacing:.04em;}
+  .panorama::after,.lake::after,.notebook::after {background:linear-gradient(transparent 96px,#261122 235px);}
+  .moonlinks p {width:100%;}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .embers i {animation:spark 5s ease-in-out alternate infinite;}
+  .stationery,.invitation {animation:unseal .55s ease-out;}
+  @keyframes spark {from{opacity:.12;translate:-5px 14px} to{opacity:.94;translate:10px -18px}}
+  @keyframes unseal {from{opacity:.2;transform:translateY(10px)}}
+}

@@ -73,23 +73,26 @@ test("all nine portraits and group photos load on About", async ({ page }) => {
   }
 });
 
-test("forest light and optional sound controls", async ({ page }) => {
+test("six letters, keyboard navigation, focus return and romantic projects", async ({ page }) => {
   await page.goto("/");
-  const audio = page.locator("audio");
-  const sound = page.getByRole("button", { name: "Forest sounds" });
-  await expect(audio).toHaveJSProperty("paused", true);
-  await expect(page.getByRole("heading", { name: "Jagdish Sah" })).toBeVisible();
-  await page.getByRole("img", { name: /forest trail/ }).evaluate((img: HTMLImageElement) => img.decode());
-  const moon = page.getByRole("button", { name: "Moonlight" });
-  await moon.click();
-  await expect(moon).toHaveAttribute("aria-pressed", "true");
-  await page.getByRole("img", { name: /Moonlight/ }).evaluate((img: HTMLImageElement) => img.decode());
-  await expect(audio).toHaveJSProperty("paused", true);
-  await sound.click();
-  await expect(sound).toHaveAttribute("aria-pressed", "true");
-  await expect(audio).toHaveJSProperty("paused", false);
-  await sound.click();
-  await expect(audio).toHaveJSProperty("paused", true);
+  await page.getByRole("img", {name:/A lantern/}).evaluate((img:HTMLImageElement)=>img.decode());
+  const opener = page.getByRole("button", {name:"Open a letter"});
+  await opener.press("Enter");
+  const dialog = page.getByRole("dialog");
+  const titles = new Set();
+  for (let n=0;n<6;n++) {
+    await expect(dialog).toContainText("Letter 0"+(n+1));
+    titles.add(await dialog.locator("h2").textContent());
+    await page.keyboard.press("ArrowRight");
+  }
+  expect(titles.size).toBe(6);
+  await dialog.getByRole("button", {name:"Previous letter"}).click();
+  await expect(dialog).toContainText("Letter 06");
+  await page.keyboard.press("Escape");
+  await expect(opener).toBeFocused();
+  await page.getByRole("button",{name:"Love",exact:true}).click();
+  await expect(page.locator(".entry-title")).toHaveCount(3);
+  await expect(page.locator("#selected a[href='https://moon.jagdishsah.com.np/']")).toHaveCount(1);
 });
 
 test("project search, filtered shuffle, keyboard focus and empty results", async ({ page }) => {
@@ -165,18 +168,18 @@ test("CV prints without navigation, with education and featured projects", async
   );
 });
 
-test("the forest stays within the page at phone and tablet widths", async ({ page }) => {
+test("the love edition stays within the page at phone and tablet widths", async ({ page }) => {
   await page.goto("/");
   for (const width of [320, 390, 768, 961, 1024, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       width,
     );
-    await page.getByRole("button", { name: "Moonlight" }).click();
+    await page.getByRole("button", { name: "Open a letter" }).click();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       width,
     );
-    await page.getByRole("button", { name: "Morning" }).click();
+    await page.getByRole("button", { name: "Close letter" }).click();
   }
 });
 
@@ -203,7 +206,7 @@ test("project link copy works and falls back to selectable text", async ({ page,
   await expect(page.getByText(/Copy this link manually/)).toContainText(page.url());
 });
 
-test("the forest links to the journey and its projects", async ({ page }) => {
+test("the love edition links to the journey and its projects", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: /My story/ }).press("Enter");
   const stops = page.getByRole("navigation", { name: "Jump to a stop" });
@@ -291,7 +294,7 @@ test("illustrated trail, topic covers and CV links work on a phone", async ({ pa
   await expect(page.locator(".cv-art:visible, .cv-nav:visible")).toHaveCount(0);
 });
 
-test("the woodland extends behind page margins, cards, forms and the footer", async ({ page }) => {
+test("the lakeside extends behind page margins, cards, forms and the footer", async ({ page }) => {
   for (const [path, surface] of [
     ["/", ".site-end"],
     ["/projects/", ".entry-title"],
@@ -304,7 +307,7 @@ test("the woodland extends behind page margins, cards, forms and the footer", as
   ]) {
     await page.goto(path);
     const trees = await page.evaluate(() => getComputedStyle(document.body, "::before").backgroundImage);
-    expect(trees).toContain("woodland.webp");
+    expect(trees).toContain("afterglow.webp");
     const bg = await page.locator(surface).first().evaluate(el => getComputedStyle(el).backgroundColor);
     expect(bg).toMatch(/^rgba?\((0|[1-9][0-9]?), /);
   }

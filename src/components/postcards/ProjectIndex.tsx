@@ -77,6 +77,7 @@ export default function ProjectIndex({
     (p) =>
       (filter === "All" ||
         categories[p.category] === filter ||
+        (filter === "Love" && ["the-moon","project-zara","merge-conflict-love"].includes(p.id)) ||
         (filter === "Wildlife" && scenes[p.id]?.[2]) ||
         (filter === "Featured" && p.isFlagship)) &&
       words.every((word) => p.keywords.includes(word)),
@@ -153,10 +154,10 @@ export default function ProjectIndex({
   return (
     <section id="work" aria-labelledby="project-heading">
       <div className="sheet">
-        <p className="kicker garden-title">Things I’ve built</p>
+        <p className="kicker garden-title">The rest of my world</p>
         <div className="index-title">
           <Heading id="project-heading" className="display">
-            Project <em>garden</em>{" "}
+            Project <em>collection</em>{" "}
             <sup aria-hidden="true">{projects.length}</sup>
           </Heading>
           <button
@@ -169,7 +170,7 @@ export default function ProjectIndex({
         </div>
         <div className="toolbar">
           <div className="filters" role="group" aria-label="Filter projects">
-            {["All", "Featured", "Wildlife", ...Object.values(categories)].map(
+            {["All", "Love", "Featured", "Wildlife", ...Object.values(categories)].map(
               (label) => (
                 <button
                   key={label}

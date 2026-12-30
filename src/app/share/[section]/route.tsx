@@ -11,7 +11,7 @@ export const dynamicParams = false;
 const titles = new Map<string, string>([
   ["home", PORTFOLIO_DATA.personal.name],
   ["about", "My journey through Nepal"],
-  ["projects", "Project garden"],
+  ["projects", "Project collection"],
   ["spaces", "Digital spaces"],
   ["cv", "Curriculum vitae"],
   ["contact", "Send a note"],
@@ -30,7 +30,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ sec
   if (!title) return new Response(null, { status: 404 });
 
   // The OG renderer decodes JPEG and PNG, while the website uses WebP.
-  const forest = await sharp(path.join(process.cwd(), "public", "grove.webp"))
+  const forest = await sharp(path.join(process.cwd(), "public", "afterglow.webp"))
     .resize(1104, 368, { position: "centre" })
     .jpeg({ quality: 92 })
     .toBuffer();
@@ -42,8 +42,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ sec
         display: "flex",
         flexDirection: "column",
         padding: "32px 48px",
-        background: "#f6f5e9",
-        color: "#163e2d",
+        background: "#200f20",
+        color: "#fff2e3",
       }}
     >
       <div
@@ -51,12 +51,12 @@ export async function GET(_request: Request, { params }: { params: Promise<{ sec
           display: "flex",
           justifyContent: "space-between",
           fontSize: 26,
-          color: "#466630",
+          color: "#f3a7bd",
           borderBottom: "2px solid #122f38",
           paddingBottom: 15,
         }}
       >
-        <span>Forest Notes</span>
+        <span>Love Letters</span>
         <span>{section === "home" ? "Pokhara, Nepal" : PORTFOLIO_DATA.personal.name}</span>
       </div>
       <div

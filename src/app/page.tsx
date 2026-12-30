@@ -4,16 +4,16 @@ import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { previewFor } from "../data/previews";
 import { ALL_PROJECT_BODIES } from "../data/portfolioData";
-import Grove from "./Grove";
+import Letters from "./Letters";
 import ProjectIndex from "../components/postcards/ProjectIndex";
 import JsonLd from "../components/seo/JsonLd";
 import { displayDate, TOPICS } from "../data/topics";
 import { breadcrumb } from "../utils/schema";
 
 export const metadata: Metadata = {
-  title: "Jagdish Sah — Forest Notes",
+  title: "Jagdish Sah — Love Letters",
   description:
-    "Computer engineering in Pokhara, projects for Nepal’s stock market and hostel life, and writing by Jagdish Sah.",
+    "Six letters from Pokhara, an interactive moon poem and the romantic side of Jagdish Sah’s engineering projects.",
   alternates: { canonical: "https://jagdishsah.com.np/" },
 };
 
@@ -25,11 +25,11 @@ export default function Home() {
   return (
     <>
       <JsonLd data={breadcrumb([{ name: "Home", path: "/" }])} />
-      <Grove />
+      <Letters />
       <section className="sheet showcase" id="selected" aria-labelledby="featured-title">
         <div className="index-title">
           <h2 className="display" id="featured-title">
-            Selected <em>work</em>
+            Made with <em>love</em>
           </h2>
           <a className="text-link" href="#work">
             All {ALL_PROJECT_BODIES.length} projects ↓
@@ -37,22 +37,14 @@ export default function Home() {
         </div>
         <div className="examples">
           {[
-            [
-              "floorsheet-visual",
-              "Compare brokers over the same dates. Switch from daily trades to cumulative shares to see how a single session changes the trend.",
-            ],
-            [
-              "canteen-pwa",
-              "Track meals without a connection and check the monthly bill against the hostel ledger. Records stay on the device.",
-            ],
-            [
-              "the-moon",
-              "A poem told in six movements. Enter the first scene and try moving the moon to change the light.",
-            ],
+            ["the-moon", "Six movements, from a knock on a wall to a moon you can move. I wrote six little letters in reply. Read them at the top of this page."],
+            ["project-zara", "If a memory were a star, what would a year look like? In Zara, memories form constellations and letters can wait for a future day."],
+            ["merge-conflict-love", "Asking someone out is the one thing I can’t debug in advance. So I gave the butterflies a terminal, a little confetti and a very serious deployment script."],
           ].map(([id, note]) => {
             const project = ALL_PROJECT_BODIES.find((item) => item.id === id);
             if (!project) return null;
             const shot = previewFor(project);
+            const name = id === "the-moon" ? "The Lit Side" : id === "merge-conflict-love" ? "Ask Her" : project.name;
             return (
               <article key={id}>
                 <Link href={"/projects/#" + id}>
@@ -65,12 +57,12 @@ export default function Home() {
                       unoptimized
                     />
                   )}
-                  <h3>{project.name} →</h3>
+                  <h3>{name} →</h3>
                 </Link>
                 <p>{note}</p>
                 {project.liveUrl && (
                   <a className="text-link" href={project.liveUrl}>
-                    Open {project.name} ↗
+                    Open {name} ↗
                   </a>
                 )}
               </article>
@@ -78,6 +70,11 @@ export default function Home() {
           })}
         </div>
       </section>
+      <aside className="moonlinks sheet">
+        <p className="hand">Still awake?</p>
+        <a href="https://moon.jagdishsah.com.np/web/moonwater.html">Visit Moonwater ↗</a>
+        <a href="https://moon.jagdishsah.com.np/web/moon.html">Kathmandu moon card ↗</a>
+      </aside>
       <ProjectIndex />
       <div className="sheet">
         {latest && (

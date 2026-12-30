@@ -5,6 +5,7 @@ import "./garden.css";
 import "./pages.css";
 import "./grove.css";
 import "./forest.css";
+import "./love.css";
 import { ogImage, SITE_URL } from "../utils/schema";
 import RotationGuard from "../components/system/RotationGuard";
 import Masthead from "../components/postcards/Masthead";
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL ||
       (process.env.VERCEL_URL ? "https://" + process.env.VERCEL_URL : SITE_URL),
   ),
-  title: "Jagdish Sah — Forest Notes",
+  title: "Jagdish Sah — Love Letters",
   description:
     "Computer Engineering student at IOE WRC Pokhara and NEPSE market analyst from Siraha, Nepal. Projects, market research and official CV.",
   authors: [{ name: "Jagdish Sah", url: SITE_URL }],
@@ -52,14 +53,14 @@ export const metadata: Metadata = {
     canonical: SITE_URL + "/",
   },
   openGraph: {
-    title: "Jagdish Sah — Forest Notes",
+    title: "Jagdish Sah — Love Letters",
     description:
       "Projects, NEPSE market research and CV of Jagdish Sah, Computer Engineering student at IOE WRC Pokhara.",
     url: SITE_URL + "/",
-    siteName: "Forest Notes",
+    siteName: "Love Letters",
     locale: "en_US",
     type: "website",
-    images: [ogImage("home", "Jagdish Sah — Forest Notes, a woodland trail in Nepal")],
+    images: [ogImage("home", "Jagdish Sah — Love Letters, moonlight over Phewa Lake")],
   },
   twitter: {
     // Card type only. Title, description and image fall through to the page's
@@ -79,7 +80,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/sprig.svg", type: "image/svg+xml" },
+      { url: "/heart.svg", type: "image/svg+xml" },
       { url: "/icon.png", sizes: "192x192", type: "image/png" },
       { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
     ],
@@ -91,7 +92,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#06231c",
+  themeColor: "#180e1a",
   colorScheme: "dark",
 };
 
@@ -180,7 +181,7 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": SITE_URL + "/#website",
       url: SITE_URL + "/",
-      name: "Jagdish Sah — Forest Notes",
+      name: "Jagdish Sah — Love Letters",
       description: "Projects, writing and CV of Jagdish Sah in Pokhara, Nepal",
       publisher: {
         "@id": SITE_URL + "/#person",

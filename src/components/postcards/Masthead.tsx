@@ -34,33 +34,8 @@ export default function Masthead() {
       }}
     >
       <Link className="wordmark" href="/" onClick={() => setOpen(false)}>
-        <svg aria-hidden="true" viewBox="0 0 44 48" width="38">
-          <path
-            d="M21 46Q19 24 31 13M23 38Q15 28 9 26M24 29Q31 24 38 24"
-            stroke="currentColor"
-            fill="none"
-            strokeWidth="1.8"
-          />
-          <path
-            fill="currentColor"
-            d="M21 35Q6 37 2 20Q18 20 21 35M24 29Q32 15 44 20Q38 32 24 29M20 23Q8 19 12 5Q23 10 20 23"
-          />
-          {[0, 72, 144, 216, 288].map((a) => (
-            <ellipse
-              key={a}
-              transform={"rotate(" + a + " 31 12)"}
-              cx="31"
-              cy="6"
-              rx="4.7"
-              ry="6"
-              fill="var(--petal)"
-            />
-          ))}
-          <circle cx="31" cy="12" r="3.3" fill="#ffda73" />
-        </svg>
-        <span>
-          Forest <em>Notes</em>
-        </span>
+        <svg width="32" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 39Q2 23 8 14Q15 5 24 16Q33 5 40 14Q46 23 24 39" fill="currentColor"/><path d="M23 18Q19 28 31 27Q20 35 17 24Q16 20 23 18" fill="#541930"/></svg>
+        <span>Love <em>Letters</em></span>
       </Link>
       <button
         ref={toggle}
