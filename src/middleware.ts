@@ -15,8 +15,8 @@ const MOBILE = /android|iphone|ipad|ipod|iemobile|opera mini|mobile|blackberry|w
 export function middleware(req: NextRequest) {
   const ua = req.headers.get("user-agent") ?? "";
 
-  // The rotation sends mobile users back to the root on step 3. Without this
-  // guard they would be bounced to legacy again, forever.
+  // Honor handoffs to main regardless of its position in the rotation.
+  // Only a fresh mobile homepage request should start on legacy.
   const hasStep = req.nextUrl.searchParams.has("r");
 
   if (!BOT.test(ua) && !hasStep && MOBILE.test(ua)) {
