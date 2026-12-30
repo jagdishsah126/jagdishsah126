@@ -59,6 +59,13 @@ export default function Home() {
         </p>
       </div>
       <Postcard />
+      <details style={{marginTop:24}}>
+        <summary style={{cursor:"pointer",paddingBlock:12}}>Bishnupur to Pokhara · Follow the journey without flipping</summary>
+        <nav className="inline-links" aria-label="Journey shortcuts">
+          {PORTFOLIO_DATA.journey.map(step => <Link key={step.anchor} className="text-link" href={"/about/#"+step.anchor}>{step.location.split(",")[0]}</Link>)}
+          <Link className="text-link" href="/projects/#canteen-pwa">Pokhara · Hostel canteen app</Link>
+        </nav>
+      </details>
       <ProjectIndex />
       {latest && (
         <section className="latest split">
