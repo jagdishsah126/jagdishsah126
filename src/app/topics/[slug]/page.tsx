@@ -1,3 +1,4 @@
+import Scene, { covers } from "../../../components/Scene";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -55,6 +56,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
         <ArrowLeft size={16} /> All topics
       </Link>
       <article>
+        <div className="chapter"><Scene tile={covers[topic.slug]} /></div>
         <h1 className="display">{topic.title}</h1>
         <div className="prose">
           {topic.intro.map((paragraph) => (

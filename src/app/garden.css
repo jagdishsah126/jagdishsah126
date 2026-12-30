@@ -188,6 +188,7 @@ body:has(.grove[data-night=true]) #work {
   box-shadow:0 8px 24px #0003;
   transform-style:preserve-3d;
 }
+.tile-wrap { position:relative; width:100%; }
 .habitat {
   display:block; position:relative; overflow:hidden; width:100%; aspect-ratio:1.5;
   border-radius:17px 17px 0 0; background:#315442;

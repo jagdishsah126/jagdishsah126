@@ -1,3 +1,4 @@
+import Scene, { covers } from "../../../../components/Scene";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -79,6 +80,7 @@ export default async function TopicPostPage({
         <ArrowLeft size={16} /> {topic.title}
       </Link>
       <article>
+        <div className="chapter"><Scene tile={covers[topic.slug]} /></div>
         <h1 className="display">{post.title}</h1>
         <p className="kicker">
           <time dateTime={post.date}>{displayDate(post.date)}</time> · {minutes} min read

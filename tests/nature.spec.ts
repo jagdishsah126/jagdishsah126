@@ -261,3 +261,32 @@ test("each project has a distinct scene and the wildlife trail is searchable", a
   await card.click();
   await expect(page.locator("#details-project-zara")).toBeVisible();
 });
+
+test("illustrated trail, topic covers and CV links work on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  for (const [url, selector, count] of [
+    ["/about/", ".journey-stops", PORTFOLIO_DATA.journey.length],
+    ["/topics/", ".shelf", TOPICS.length],
+    ["/cv/", ".cv-work", ALL_PROJECT_BODIES.filter((p) => p.isFlagship).length],
+  ] as const) {
+    await page.goto(url);
+    const covers = page.locator(selector + " .habitat img");
+    await expect(covers).toHaveCount(count);
+    for (const cover of await covers.all()) {
+      await cover.scrollIntoViewIfNeeded();
+      await cover.evaluate((image: HTMLImageElement) => image.decode());
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+    if (url === "/about/") {
+      await page.locator(".next-stop").first().click();
+      await expect(page.locator("#bardiya")).toBeInViewport();
+    } else if (url === "/topics/") {
+      await page.locator(".topic-link").first().click();
+      await expect(page.locator(".chapter .habitat")).toBeVisible();
+    }
+  }
+  await page.getByRole("link", { name: "Technical skills" }).click();
+  await expect(page.locator("#skills")).toBeInViewport();
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator(".cv-art:visible, .cv-nav:visible")).toHaveCount(0);
+});

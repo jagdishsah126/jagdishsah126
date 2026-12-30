@@ -1,3 +1,5 @@
+import Scene from "../Scene";
+import ForestFrame from "../ForestFrame";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
@@ -9,35 +11,40 @@ export default function JourneyTab() {
   const { personal, journey } = PORTFOLIO_DATA;
   return (
     <>
-      <header className="page-intro about-intro">
-        <div>
-          <p className="kicker">My roots · About Jagdish Sah</p>
-          <h1 className="display">
-            My journey <em>through Nepal</em>
-          </h1>
-          <p>
-            I grew up speaking Maithili in a family from Bishnupur, Siraha. These days I study
-            computer engineering in Pokhara and build software for the people around me.
-          </p>
-          <Link href="/cv/" className="text-link">
-            View my CV <ArrowRight size={16} />
-          </Link>
-        </div>
-        <figure className="journey-photo">
-          <Image
-            src={portrait}
-            sizes="(max-width: 760px) 164px, 264px"
-            alt="Jagdish Sah smiling on a bench beneath the trees"
-            priority
-          />
-          <figcaption className="hand">Jagdish Sah</figcaption>
-        </figure>
-      </header>
+      <ForestFrame>
+        <header className="page-intro about-intro panorama">
+          <div>
+            <p className="kicker">My roots · About Jagdish Sah</p>
+            <h1 className="display">
+              My journey <em>through Nepal</em>
+            </h1>
+            <p>
+              I grew up speaking Maithili in a family from Bishnupur, Siraha. These days I study
+              computer engineering in Pokhara and build software for the people around me.
+            </p>
+            <Link href="/cv/" className="text-link">
+              View my CV <ArrowRight size={16} />
+            </Link>
+          </div>
+          <figure className="journey-photo">
+            <Image
+              src={portrait}
+              sizes="(max-width: 760px) 164px, 264px"
+              alt="Jagdish Sah smiling on a bench beneath the trees"
+              priority
+            />
+            <figcaption className="hand">Jagdish Sah</figcaption>
+          </figure>
+        </header>
+      </ForestFrame>
       <nav className="journey-stops" aria-label="Jump to a stop">
         {journey.map((step, i) => (
           <a key={step.anchor} href={"#" + step.anchor}>
-            <span aria-hidden="true">0{i + 1}</span>
-            {step.location.split(",")[0]}
+            <Scene tile={[4, 0, 12, 6, 14][i] ?? 17} />
+            <strong>
+              <span aria-hidden="true">0{i + 1}</span>
+              {step.location.split(",")[0]}
+            </strong>
           </a>
         ))}
       </nav>
@@ -61,6 +68,11 @@ export default function JourneyTab() {
               </div>
             </div>
             {step.album && <JourneyAlbum album={step.album} />}
+            {journey[index + 1] && (
+              <a className="next-stop" href={"#" + journey[index + 1].anchor}>
+                Next · {journey[index + 1].location.split(",")[0]} <ArrowRight size={16} />
+              </a>
+            )}
           </li>
         ))}
       </ol>

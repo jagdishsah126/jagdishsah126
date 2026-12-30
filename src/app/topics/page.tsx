@@ -1,3 +1,5 @@
+import Scene, { covers } from "../../components/Scene";
+import ForestFrame from "../../components/ForestFrame";
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "../../components/seo/JsonLd";
@@ -29,35 +31,44 @@ export default function TopicsPage() {
         ])}
       />
       <JsonLd data={topicItemList(TOPICS)} />
-      <header className="page-intro">
-        <p className="kicker">Writing from Pokhara</p>
-        <h1 className="display">Field <em>notes</em></h1>
-        <p>
-          Notes on building software, reading Nepal’s stock market, and growing up between Siraha
-          and Pokhara.
-        </p>
-      </header>
-      {TOPICS.map((topic) => (
-        <div key={topic.slug} className="split ruled">
-          <Link className="topic-link" href={`/topics/${topic.slug}/`}>
-            <h2 className="display">
-              {topic.title} <ArrowRight />
-            </h2>
-          </Link>
-          <div>
-            <p>{topic.tagline}</p>
-            {topic.posts.map((post) => (
-              <Link
-                key={post.slug}
-                className="text-link"
-                href={`/topics/${topic.slug}/${post.slug}/`}
-              >
-                {post.title} <ArrowRight size={16} />
+      <ForestFrame>
+        <header className="page-intro panorama notebook">
+          <p className="kicker">Writing from Pokhara</p>
+          <h1 className="display">
+            Field <em>notes</em>
+          </h1>
+          <p>
+            Notes on building software, reading Nepal’s stock market, and growing up between Siraha
+            and Pokhara.
+          </p>
+        </header>
+      </ForestFrame>
+      <div className="shelf">
+        {TOPICS.map((topic) => (
+          <ForestFrame key={topic.slug}>
+            <article className="book">
+              <Link className="topic-link" href={`/topics/${topic.slug}/`}>
+                <Scene tile={covers[topic.slug]} />
+                <h2 className="display">
+                  {topic.title} <ArrowRight />
+                </h2>
               </Link>
-            ))}
-          </div>
-        </div>
-      ))}
+              <div>
+                <p>{topic.tagline}</p>
+                {topic.posts.map((post) => (
+                  <Link
+                    key={post.slug}
+                    className="text-link"
+                    href={`/topics/${topic.slug}/${post.slug}/`}
+                  >
+                    {post.title} <ArrowRight size={16} />
+                  </Link>
+                ))}
+              </div>
+            </article>
+          </ForestFrame>
+        ))}
+      </div>
     </div>
   );
 }
