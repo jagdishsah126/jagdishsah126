@@ -10,6 +10,7 @@ import { Sparkles, ArrowRight, FileText } from 'lucide-react';
 import { GithubIcon } from '@/components/icons/BrandIcons';
 
 export default function HeroSection() {
+  const [solid, setSolid] = useState(false);
   const [init, setInit] = useState(false);
   const [textIndex, setTextIndex] = useState(0);
 
@@ -21,6 +22,7 @@ export default function HeroSection() {
   ];
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const interval = setInterval(() => {
       setTextIndex((prev) => (prev + 1) % texts.length);
     }, 3000);
@@ -28,6 +30,7 @@ export default function HeroSection() {
   }, [texts.length]);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)").matches) return;
     let isMounted = true;
     import('@tsparticles/engine').then(async ({ tsParticles }) => {
       await loadSlim(tsParticles);
@@ -44,7 +47,7 @@ export default function HeroSection() {
     background: {
       color: { value: 'transparent' },
     },
-    fpsLimit: 120,
+    fpsLimit: 45,
     interactivity: {
       events: {
         onHover: { enable: true, mode: 'grab' as const },
@@ -100,7 +103,7 @@ export default function HeroSection() {
 
   return (
     <section className="relative min-h-[90vh] py-16 flex items-center justify-center overflow-hidden">
-      {init && (
+      {init && !solid && (
         <Particles
           id="tsparticles"
           options={particlesOptions}
@@ -109,11 +112,13 @@ export default function HeroSection() {
       )}
 
       <motion.div
-        className="text-center px-4 z-10 max-w-4xl mx-auto"
+        className={"text-center px-4 z-10 max-w-4xl mx-auto " + (solid ? "rounded-3xl bg-white py-8 dark:bg-slate-950" : "")}
         variants={containerVariants}
-        initial="hidden"
+        initial={false}
         animate="visible"
       >
+        <button type="button" className="rounded-full bg-slate-900 px-4 py-2 text-sm text-white" onClick={() => setSolid(value => !value)} aria-pressed={solid}>Solid backdrop</button>
+        <Link className="ml-3 inline-block mb-5 underline" href="#selected">See three working projects →</Link>
         {/* Profile Photo with Glass Halo */}
         <motion.div variants={itemVariants} className="mb-8 flex justify-center">
           <div className="relative p-2 rounded-full glass-panel border border-white/60 dark:border-white/20 shadow-[0_0_40px_rgba(59,130,246,0.3)]">
