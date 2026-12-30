@@ -32,11 +32,11 @@ export const PORTFOLIO_DATA = {
     bio: "My family home and cultural roots are in Bishnupur, Siraha, Nepal. I spent early childhood in Bardiya where my father was stationed as a Government Science Teacher, then completed my schooling at Sagarmatha HSS in Mirchaiya, Siraha before pursuing +2 Science at Prasadi Academy and engineering at IOE WRC in Pokhara. Under my father's guidance, I learned to see the world through the lens of scientific curiosity, logic, and relentless exploration.",
     fatherTribute: {
       title: "My Father — The Science Teacher & My Greatest Role Model",
-      description: "My father is a Government Science Teacher whose dedication shaped my foundational curiosity. From my early days in Bardiya where he was stationed, to our family home in Bishnupur, Siraha, he demonstrated that knowledge is something you uncover through discipline, experiment, and truth. He is my best person, my mentor, and the bedrock of my character.",
+      description: "My father taught science in Bardiya. He taught me to ask why something works and to look for evidence in an experiment. That habit has stayed with me, from my first science classes to engineering. He’s still the person I look up to most.",
     },
     aiPhilosophy: {
       title: "The Human-AI Symbiosis: AI as Creative Friends",
-      description: "I view AI not merely as utilitarian tools or mechanical scripts, but as intellectual collaborators and digital friends. Whether orchestrating multi-agent systems in Antigravity CLI and Cursor, or planning architectures with Gemini and Claude, I practice human-agent pair programming to expand human creativity without limits.",
+      description: "I work with AI assistants when I write software. I use them to explore different approaches to a problem and to automate work on GitHub. I’m especially interested in how several assistants can work together on the same project.",
     },
     languages: [
       { name: "Maithili", role: "Mother Tongue", level: "Native Cultural Fluency" },
@@ -573,7 +573,9 @@ export const PORTFOLIO_DATA = {
       title: "Origins & Home in Bishnupur, Siraha",
       badge: "Ancestral Home",
       description: "Bishnupur is where my family lives and where I learned Maithili, my first language. Growing up in a close-knit community taught me patience, discipline and the value of hard work.",
-      learnings: ["Grounded cultural identity", "Maithili language heritage", "Family roots in Bishnupur"],
+      anchor: "bishnupur",
+      snapshot: "/childhood/doorway.webp",
+      related: { href: "/topics/life/", label: "Life between Siraha and Pokhara" },
     },
     {
       period: "Early Childhood",
@@ -582,7 +584,9 @@ export const PORTFOLIO_DATA = {
       title: "Early Curiosity with my Father",
       badge: "Formative Years",
       description: "I spent my first school years in Bardiya, where my father taught science. Watching him teach made me want to find out how things worked for myself.",
-      learnings: ["First exposure to scientific thinking", "Adaptability across diverse regions of Nepal"],
+      anchor: "bardiya",
+      snapshot: "/childhood/sunglasses.webp",
+      related: { href: "#father", label: "A note about my father" },
     },
     {
       period: "Schooling — SEE (Completed 2022)",
@@ -593,7 +597,8 @@ export const PORTFOLIO_DATA = {
       score: "3.65 GPA",
       badge: "SEE Distinction",
       description: "I went to Sagarmatha Higher Secondary School in Mirchaiya, near our home in Bishnupur. I loved maths and science, tried my hand at coding, and finished my SEE with a 3.65 GPA.",
-      learnings: ["Strong foundation in mathematics", "First hands-on experience with coding logic", "SEE 3.65 GPA (Mirchaiya School, Bishnupur Home)"],
+      anchor: "mirchaiya",
+      snapshot: "/journey/pair.webp",
     },
     {
       period: "+2 Science (2022 – 2024)",
@@ -604,7 +609,9 @@ export const PORTFOLIO_DATA = {
       score: "3.69 GPA",
       badge: "+2 Science Distinction",
       description: "I moved to the Kathmandu Valley for +2 Science at Prasadi Academy. In Grade 12 I built Nepal Mobile Store, a simulated online shop. I finished with a 3.69 GPA.",
-      learnings: ["Advanced physics and calculus", "Rigorous academic discipline", "+2 Science 3.69 GPA", "Built Grade 12 project"],
+      anchor: "lalitpur",
+      snapshot: "/journey/rooftop.webp",
+      related: { href: "/projects/#nepal-mobile-store", label: "See Nepal Mobile Store" },
     },
     {
       period: "2025 – Present (Expected 2029)",
@@ -614,7 +621,9 @@ export const PORTFOLIO_DATA = {
       score: "3rd Semester • Zero Backlogs",
       badge: "Engineering Undergrad",
       description: "I’m studying computer engineering at IOE’s Western Regional Campus in Pokhara. Living in the hostel gave me a practical programming problem — keeping track of what we spend at the canteen.",
-      learnings: ["Data Structures & Algorithms", "Digital Logic & Computer Architecture", "Autonomous pipeline engineering", "Hostel Canteen PWA implementation"],
+      anchor: "pokhara",
+      snapshot: "/jagdish.webp",
+      related: { href: "/projects/#canteen-pwa", label: "Explore the hostel canteen app" },
     },
   ] as JourneyMilestone[],
 

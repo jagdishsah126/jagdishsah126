@@ -68,14 +68,6 @@ export default function Postcard() {
     <section className="postcard" aria-label="Postcard from Pokhara">
       {back ? (
         <div className="reverse" id="card-face" key="story">
-          <div className="story" aria-live="polite" aria-atomic="true">
-            <p className="kicker">{place.period}</p>
-            <h2 className="display">{place.location.split(",")[0]}</h2>
-            <p>{place.description}</p>
-            <Link href="/about/" className="text-link">
-              My full journey <ArrowRight size={16} />
-            </Link>
-          </div>
           <div className="route" role="group" aria-label="Stops on my journey">
             {journey.map((step, index) => (
               <button
@@ -88,6 +80,15 @@ export default function Postcard() {
                 <span>{step.location.split(",")[0]}</span>
               </button>
             ))}
+          </div>
+          <div className="story" aria-live="polite" aria-atomic="true">
+            <Image className="snapshot" src={place.snapshot} width={156} height={196} alt="" />
+            <p className="kicker">{place.period}</p>
+            <h2 className="display">{place.location.split(",")[0]}</h2>
+            <p>{place.description}</p>
+            <Link href={`/about/#${place.anchor}`} className="text-link">
+              See this stop in my journey <ArrowRight size={16} />
+            </Link>
           </div>
         </div>
       ) : (
@@ -120,7 +121,7 @@ export default function Postcard() {
                   aria-pressed={scene === index}
                   onClick={() => setScene(index)}
                 >
-                  <Icon size={19} aria-hidden="true" />
+                  <Icon size={20} aria-hidden="true" />
                 </button>
               ))}
             </div>
@@ -129,7 +130,20 @@ export default function Postcard() {
             </span>
           </>
         )}
-        <button className="pill flip" aria-controls="card-face" onClick={() => setBack(!back)}>
+        <button
+          className="pill flip"
+          aria-controls="card-face"
+          onClick={(event) => {
+            setBack(!back);
+            if (!back && event.detail === 0) {
+              requestAnimationFrame(() =>
+                document
+                  .querySelector<HTMLButtonElement>(".route button[aria-pressed=true]")
+                  ?.focus(),
+              );
+            }
+          }}
+        >
           <RotateCw size={17} />
           {back ? "See the lake" : "Flip for my story"}
         </button>

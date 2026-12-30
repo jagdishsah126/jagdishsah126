@@ -33,9 +33,17 @@ export default function JourneyTab() {
           <figcaption className="hand">Jagdish Sah</figcaption>
         </figure>
       </header>
+      <nav className="journey-stops" aria-label="Jump to a stop">
+        {journey.map((step, i) => (
+          <a key={step.anchor} href={"#" + step.anchor}>
+            <span aria-hidden="true">0{i + 1}</span>
+            {step.location.split(",")[0]}
+          </a>
+        ))}
+      </nav>
       <ol>
         {journey.map((step, index) => (
-          <li className="ruled" key={step.location}>
+          <li className="ruled journey-stop" id={step.anchor} key={step.anchor}>
             <div className="split">
               <div>
                 <p className="kicker">
@@ -45,14 +53,18 @@ export default function JourneyTab() {
               </div>
               <div>
                 <p>{step.description}</p>
-                <p className="stack">{step.learnings.join(" · ")}</p>
+                {step.related && (
+                  <Link className="text-link" href={step.related.href}>
+                    {step.related.label} <ArrowRight size={16} />
+                  </Link>
+                )}
               </div>
             </div>
             {step.album && <JourneyAlbum album={step.album} />}
           </li>
         ))}
       </ol>
-      <div className="split ruled">
+      <div className="split ruled" id="father">
         <h2 className="display">My father</h2>
         <p>{personal.fatherTribute.description}</p>
       </div>
@@ -71,7 +83,12 @@ export default function JourneyTab() {
       </div>
       <div className="split ruled">
         <h2 className="display">Working with AI</h2>
-        <p>{personal.aiPhilosophy.description}</p>
+        <div>
+          <p>{personal.aiPhilosophy.description}</p>
+          <Link className="text-link" href="/spaces/">
+            Explore my GitHub accounts <ArrowRight size={16} />
+          </Link>
+        </div>
       </div>
     </>
   );

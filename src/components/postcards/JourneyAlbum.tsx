@@ -41,6 +41,7 @@ const albums = {
 export default function JourneyAlbum({ album }: { album: keyof typeof albums }) {
   const { title, photos } = albums[album];
   const dialog = useRef<HTMLDialogElement>(null);
+  const touch = useRef<number[] | null>(null);
   const [index, setIndex] = useState(0);
   const photo = photos[index];
 
@@ -97,6 +98,21 @@ export default function JourneyAlbum({ album }: { album: keyof typeof albums }) 
             </button>
           </header>
           <Image
+            onTouchStart={({ touches }) => {
+              touch.current =
+                touches.length === 1 ? [touches[0].clientX, touches[0].clientY] : null;
+            }}
+            onTouchEnd={({ changedTouches }) => {
+              if (!touch.current) return;
+              const [x, y] = touch.current;
+              touch.current = null;
+              const dx = changedTouches[0].clientX - x;
+              const dy = changedTouches[0].clientY - y;
+              if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) move(dx < 0 ? 1 : -1);
+            }}
+            onTouchCancel={() => {
+              touch.current = null;
+            }}
             src={photo.src}
             data-wide={photo.src.width > photo.src.height}
             alt={photo.alt}

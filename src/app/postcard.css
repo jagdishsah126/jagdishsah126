@@ -105,6 +105,19 @@
 .stamp-label [lang=ne] { font: 600 1.08em/1 sans-serif; letter-spacing: 0; }
 .stamp-label [lang=ne]::after { content: "✦"; margin-left: .55em; }
 
+.intro > p a {
+  text-decoration-skip-ink: none;
+  text-decoration: underline; text-underline-offset: .2em; text-decoration-color: #b4371f99;
+}
+.intro > p a:hover { text-decoration-color: currentColor; }
+.snapshot {
+  width: clamp(100px, 12vw, 154px); aspect-ratio: 4/5; object-fit: cover; object-position: center 28%;
+  border: 7px solid var(--stock); border-bottom-width: 15px; transform: rotate(-4deg);
+  box-shadow: 0 2px 7px #38251933;
+}
+.story { display: grid; grid-template-columns: auto 1fr; column-gap: clamp(20px, 2.4vw, 34px); align-items: center; }
+.story .snapshot { grid-row: 1 / 5; }
+.story a { justify-self: start; }
 /* Two postcard faces share a frame so controls stay in place on a flip. */
 .postcard {
   background: var(--stock); border: 1px solid #aca697; padding: 12px 12px 0;
@@ -123,25 +136,25 @@
 .hand { font: 550 clamp(1.45rem, 2.25vw, 1.95rem)/1.1 var(--font-caveat), cursive; }
 .scene-control { display: flex; border: 1px solid var(--rule); border-radius: 30px; padding: 2px; }
 .scene-control button {
-  border-radius: 50%; display: grid; place-items: center; width: 38px; height: 38px;
+  border-radius: 50%; display: grid; place-items: center; width: 44px; height: 44px;
 }
 .scene-control button[aria-pressed=true], .sheet .flip { color: white; background: var(--red); }
 .scene-control button:last-child[aria-pressed=true], .sheet .flip:hover { background: var(--ink); }
 .flip { margin-left: auto; }
 .reverse {
-  display: grid; grid-template-columns: 1.55fr 1fr; align-items: center; gap: 6%;
-  padding: 24px 5%; background: #f4eedf;
+  display: grid; grid-template-columns: 2.2fr 1fr; align-items: center; gap: 4%;
+  padding: 24px 3.5%; background: #f4eedf;
 }
 .story h2.display { margin-block: 12px; font-size: clamp(2.3rem, 3.5vw, 3.15rem); }
 .story p:not(.kicker), .project-details p:first-child {
   font: 400 clamp(1.08rem, 1.5vw, 1.25rem)/1.55 Georgia, serif;
 }
-.route { border-left: 1px solid var(--rule); padding-left: 12%; }
+.route { grid-area: 1 / 2; border-left: 1px solid var(--rule); padding-left: 12%; }
 .route button {
   display: flex; gap: 16px; text-align: left; align-items: center; min-height: 48px;
   width: 100%; border-bottom: 1px solid var(--rule); font-weight: 600;
 }
-.route span:first-child { font: 500 .8rem var(--mono); }
+.route span:first-child { flex: none; font: 500 .8rem var(--mono); }
 .route button[aria-pressed=true] { color: var(--red); }
 .route button[aria-pressed=true]::after { content: "✦"; margin-left: auto; }
 
@@ -208,6 +221,7 @@ body:has(.universe) :is(.site-end, .masthead) { display: none; }
   .intro { grid-template-columns: auto 1fr 38%; }
   .reverse { padding: 22px; gap: 4%; }
   .route { padding-left: 7%; }
+  .route button { gap: 9px; font-size: .92rem; }
   .scene, .reverse { aspect-ratio: auto; min-height: 365px; }
   .toolbar { flex-direction: column; align-items: stretch; }
   .project-search { width: 100%; }
@@ -247,14 +261,17 @@ body:has(.universe) :is(.site-end, .masthead) { display: none; }
   .scene { aspect-ratio: 1.35; }
   .scene img { object-position: 49% center; }
   .postmark { display: none; }
-  .reverse { padding: 17px 12px; gap: 6px; }
+  .story { display: flow-root; width: 100%; }
+  .story .snapshot { float: right; width: clamp(66px, 20vw, 104px); margin: 3px 3px 10px 15px; transform: rotate(4deg); border-width: 4px 4px 9px; }
+  .story p:not(.kicker) { clear: both; }
+  .reverse { padding: 12px 12px 6px; gap: 18px; }
   .story h2.display { font-size: 2rem; }
   .caption { flex-wrap: wrap; padding: 10px 4px; gap: 9px 0; }
   .caption .hand { order: -1; width: 100%; text-align: center; }
   .caption .hand:only-of-type:first-child { width: auto; font-size: 1.2rem; max-width: 43%; }
   .sheet .flip { padding-inline: 14px; font-size: .84rem; }
-  .index-title { gap: 10px; flex-wrap: wrap; }
-  #work .display { font-size: clamp(1.87rem, 8vw, 2.5rem); }
+  .index-title { gap: 6px; flex-wrap: wrap; }
+  #work .display { font-size: clamp(1.52rem, 7.7vw, 2.5rem); }
   .index-title sup { font-size: .75rem; }
   .shuffle, .filters button { font-size: .82rem; }
   .toolbar { margin-top: 14px; }
@@ -267,4 +284,11 @@ body:has(.universe) :is(.site-end, .masthead) { display: none; }
 @media (max-width: 399px) {
   .stamp-label [lang=ne] { display: none; }
   .stamp-label { letter-spacing: .18em; }
+}
+@media (max-width: 350px) {
+  .wordmark { font-size: 1rem; gap: 5px; }
+  .wordmark svg { width: 33px; }
+  .intro { column-gap: 10px; }
+  .intro h1.display { font-size: 13vw; }
+  .filters { column-gap: 10px; }
 }

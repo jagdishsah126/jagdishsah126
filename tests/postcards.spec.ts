@@ -201,3 +201,37 @@ test("project link copy works and falls back to selectable text", async ({ page,
   await button.click();
   await expect(page.getByText(/Copy this link manually/)).toContainText(page.url());
 });
+
+test("a postcard stop links to the matching story and project", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Flip for my story" }).press("Enter");
+  await expect(page.getByRole("button", { name: /^Stop 1,/ })).toBeFocused();
+  for (const [i, step] of PORTFOLIO_DATA.journey.entries()) {
+    await page.getByRole("button", { name: new RegExp(`^Stop ${i + 1},`) }).click();
+    await expect(page.locator(".story a")).toHaveAttribute("href", "/about/#" + step.anchor);
+    await page.locator(".snapshot").evaluate((img: HTMLImageElement) => img.decode());
+  }
+  await page.locator(".story a").click();
+  await expect(page.locator("#pokhara")).toBeInViewport();
+  await page.getByRole("link", { name: "Explore the hostel canteen app" }).click();
+  await expect(page.locator("#canteen-pwa")).toHaveAttribute("aria-expanded", "true");
+});
+
+test("albums distinguish horizontal swipes from vertical scrolling", async ({ page }) => {
+  await page.goto("/about/#friends");
+  await page.locator("#friends button").first().click();
+  const photo = page.getByRole("dialog").getByRole("img");
+  for (const [x, y, expected] of [
+    [160, 20, "group"],
+    [25, 170, "pair"],
+    [290, 180, "group"],
+  ] as const) {
+    await photo.dispatchEvent("touchstart", {
+      touches: [{ identifier: 1, clientX: 170, clientY: 180 }],
+    });
+    await photo.dispatchEvent("touchend", {
+      changedTouches: [{ identifier: 1, clientX: x, clientY: y }],
+    });
+    await expect(photo).toHaveAttribute("src", new RegExp(expected));
+  }
+});

@@ -7,7 +7,7 @@ import Postcard from "./Postcard";
 import ProjectIndex from "../components/postcards/ProjectIndex";
 import JsonLd from "../components/seo/JsonLd";
 import { PORTFOLIO_DATA } from "../data/portfolioData";
-import { TOPICS } from "../data/topics";
+import { displayDate, TOPICS } from "../data/topics";
 import { breadcrumb } from "../utils/schema";
 
 export const metadata: Metadata = {
@@ -52,8 +52,10 @@ export default function Home() {
           </span>
         </Link>
         <p>
-          I study computer engineering at IOE WRC. I build tools for Nepal’s stock market, apps for
-          hostel life, and the occasional poem you can touch.
+          I study computer engineering at IOE WRC. I build tools for{" "}
+          <Link href="/nepse/">Nepal’s stock market</Link> and{" "}
+          <Link href="/projects/#canteen-pwa">my hostel canteen</Link>. I also wrote a{" "}
+          <Link href="/projects/#the-moon">poem you can touch</Link>.
         </p>
       </div>
       <Postcard />
@@ -68,7 +70,7 @@ export default function Home() {
           </div>
           <Link className="note-link" href={`/topics/${latest.topic.slug}/${latest.slug}/`}>
             <span className="kicker">
-              {latest.topic.title} · <time dateTime={latest.date}>{latest.date}</time>
+              {latest.topic.title} · <time dateTime={latest.date}>{displayDate(latest.date)}</time>
             </span>
             <h3>
               {latest.title} <ArrowRight />

@@ -13,6 +13,14 @@
 }
 .journey-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 32%; }
 .journey-photo .hand { margin-top: 6px; }
+.journey-stops { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 18px; padding-block: 10px; border-top: 1px solid; }
+.journey-stops a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: .9rem; font-weight: 600; }
+.journey-stops span { color: var(--red); font: 500 .78rem var(--mono); }
+.journey-stop:target h2 { color: var(--red); }
+.split p + .text-link { margin-top: 8px; }
+@media (max-width: 760px) {
+  .journey-stops { justify-content: start; }
+}
 .journey-album {
   display: flex; align-items: center; justify-content: center; gap: 6%;
   margin: 36px 0 18px; scroll-margin-top: 15vh;

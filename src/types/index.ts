@@ -88,7 +88,9 @@ export interface JourneyMilestone {
   score?: string;
   badge: string;
   description: string;
-  learnings: string[];
+  anchor: string;
+  snapshot: string;
+  related?: { href: string; label: string };
 }
 
 export interface GitHubSpace {

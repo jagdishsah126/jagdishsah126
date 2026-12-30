@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "../../../components/seo/JsonLd";
 import { breadcrumb, ogImage } from "../../../utils/schema";
-import { TOPICS, getTopic } from "../../../data/topics";
+import { displayDate, TOPICS, getTopic } from "../../../data/topics";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 /** Every topic page is prerendered; an unknown slug is a 404, not a runtime render. */
@@ -74,7 +74,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
                   {post.title} <ArrowRight size={20} />
                 </h3>
                 <p>{post.summary}</p>
-                <time dateTime={post.date}>{post.date}</time>
+                <time dateTime={post.date}>{displayDate(post.date)}</time>
               </Link>
             ))}
           </section>

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import JsonLd from "../../../../components/seo/JsonLd";
 import InlineText from "../../../../components/topics/InlineText";
 import { article, breadcrumb, ogImage } from "../../../../utils/schema";
-import { TOPICS, getPost, getTopic } from "../../../../data/topics";
+import { displayDate, TOPICS, getPost, getTopic } from "../../../../data/topics";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 export const dynamicParams = false;
@@ -81,7 +81,7 @@ export default async function TopicPostPage({
       <article>
         <h1 className="display">{post.title}</h1>
         <p className="kicker">
-          <time dateTime={post.date}>{post.date}</time> · {minutes} min read
+          <time dateTime={post.date}>{displayDate(post.date)}</time> · {minutes} min read
         </p>
         <p className="standfirst">{post.summary}</p>
         <div className="prose ruled">
@@ -91,6 +91,18 @@ export default async function TopicPostPage({
             </p>
           ))}
         </div>
+        {post.resources && (
+          <section className="ruled">
+            <h2 className="kicker">Tools in this note</h2>
+            <div className="reading-list">
+              {post.resources.map((item) => (
+                <a href={item.href} key={item.href}>
+                  {item.label} <ArrowRight size={16} />
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
         <Link className="text-link" href="/topics/">
           More writing <ArrowRight size={16} />
         </Link>

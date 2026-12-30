@@ -22,6 +22,7 @@ export type TopicPost = {
    * No HTML and no other markdown.
    */
   body: string[];
+  resources?: TopicLink[];
 };
 
 export type TopicLink = { label: string; href: string; external?: boolean };
@@ -38,17 +39,23 @@ export type Topic = {
   posts: TopicPost[];
 };
 
+export function displayDate(date: string) {
+  return new Date(date).toLocaleDateString("en-GB", {
+    day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+  });
+}
+
 export const TOPICS: Topic[] = [
   {
     slug: "nepse-tools",
     title: "NEPSE Tools",
-    tagline: "The software I built because NEPSE has no API.",
+    tagline: "How I turn daily trade records into charts I can explore.",
     description:
       "How I build NEPSE tooling: floorsheet scraping, storage backends, screening dashboards and the index of every NEPSE repository I maintain.",
     intro: [
-      "NEPSE does not publish an API. Everything the exchange shows you is HTML, paginated, and reshaped without warning. So before I could analyse anything, I had to build the machinery: a scraper that walks the floorsheet on every trading day, a database that keeps every transaction, and screens on top of it.",
-      "This section documents that machinery — the pipelines, the storage decisions, the dashboards, and the parts that broke. It is about code and architecture, not about which stock to buy.",
-      "Most of it is public on GitHub. Where a tool is still private, I write about how it works instead of pretending it does not exist.",
+      "A floorsheet lists the trades made on the exchange. I wanted to see how buying and selling through each broker changed over several weeks. That meant keeping a copy of each day’s trades.",
+      "I built an archive to collect those records and a viewer to plot them. I can start with a stock and compare brokers, or start with a broker and see which stocks it traded.",
+      "The project catalogue links to the tools and their source code where it’s public.",
     ],
     links: [
       { label: "NEPSE analysis overview", href: "/nepse/" },
@@ -66,13 +73,14 @@ export const TOPICS: Topic[] = [
         date: "2026-11-09",
         summary: "My workflow for comparing turnover, price zones and broker activity using Nepse Alpha charts and my NEPSE floorsheet viewer.",
         body: [
-          "I mostly use https://jagdishsah126.github.io/nepse-floorsheet-archive-Visual/ For **My Broker Analysis** and https://nepsealpha.com/trading/chart for **Charts**.",
-          "The first thing I check is **Top Turnover Stocks** and The script that came in **Top Gainer** and **Top Loser** Via Nepsealpha Chart.",
-          "The second is I check If it is at **Good Demand Zone** or **Supply Zone**.",
-          "If it is at **Demand Zone** I use https://jagdishsah126.github.io/nepse-floorsheet-archive-Visual/ which is my Custom made tool to analyze that script and If any **Broker Graph is Unusually High**.",
-          "If It Looks Suspicious that anyone has accumulated huge then **Buy It** with **risk Control** and **Tight SL** with **Averaging Once** and If Setup Failed Then Loss",
-          "If Success then Have A **Good Profit**",
-          "Please This Is My own Opinion and **Not Fully Guaranted** and Dont Invest Without Your Own Analysis.",
+          "I start with the **top turnover** list on Nepse Alpha. I also look at the day’s biggest gainers and losers. For each stock that catches my attention, I check where the price sits relative to the **demand and supply zones** on its chart.",
+          "When the price is near a demand zone, I open my **broker flow viewer**. I look for a broker whose net purchases stand out from the rest. A broker can trade for many clients, so the chart alone can’t tell me who is buying.",
+          "If I decide to take a position, I use a tight stop-loss and average in at most once. Even when the chart and the floorsheet seem to agree, the trade can still lose money.",
+          "This is my personal process. Please do your own research before making an investment decision.",
+        ],
+        resources: [
+          { label: "Nepse Alpha charts", href: "https://nepsealpha.com/trading/chart" },
+          { label: "My broker flow viewer", href: "https://jagdishsah126.github.io/nepse-floorsheet-archive-Visual/" },
         ],
       },
     ],
@@ -80,7 +88,7 @@ export const TOPICS: Topic[] = [
   {
     slug: "nepse-view",
     title: "My NEPSE View",
-    tagline: "How I read the market, including where I was wrong.",
+    tagline: "What I look for in turnover, liquidity and broker activity.",
     description:
       "My read on the Nepal Stock Exchange: broker concentration, sector momentum, liquidity and market regime, written before the outcome is known.",
     intro: [
@@ -98,7 +106,7 @@ export const TOPICS: Topic[] = [
   {
     slug: "nepse-strategy",
     title: "My NEPSE Strategy",
-    tagline: "The rules I execute, and the ones I break.",
+    tagline: "How I plan a trade and review it in my journal.",
     description:
       "My NEPSE trading framework: short-term swing horizon, liquidity filters, broker tracking, risk-reward discipline and a written journal.",
     intro: [

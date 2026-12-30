@@ -31,6 +31,7 @@ const projects = ALL_PROJECT_BODIES.map((project, index) => ({
   number: String(index + 1).padStart(2, "0"),
   keywords: [
     project.name,
+    categories[project.category],
     project.id.replace(/-/g, " "),
     project.githubUrl?.split("/").pop(),
     project.tagline,
@@ -65,6 +66,7 @@ export default function ProjectIndex({ standalone = false }: { standalone?: bool
       setQuery("");
       setFilter("All");
       setOpen(id);
+      setCopyMessage("");
       requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "start" }));
     }
     revealHash();
@@ -134,20 +136,18 @@ export default function ProjectIndex({ standalone = false }: { standalone?: bool
       </div>
       <div className="toolbar">
         <div className="filters" role="group" aria-label="Filter projects">
-          {["All", ...Object.values(categories), ...(standalone ? ["Featured"] : [])].map(
-            (label) => (
-              <button
-                key={label}
-                aria-pressed={filter === label}
-                onClick={() => {
-                  setFilter(label);
-                  select("");
-                }}
-              >
-                {label}
-              </button>
-            ),
-          )}
+          {["All", "Featured", ...Object.values(categories)].map((label) => (
+            <button
+              key={label}
+              aria-pressed={filter === label}
+              onClick={() => {
+                setFilter(label);
+                select("");
+              }}
+            >
+              {label}
+            </button>
+          ))}
         </div>
         <label className="project-search">
           <Search size={17} />
