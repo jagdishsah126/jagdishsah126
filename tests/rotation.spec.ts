@@ -4,10 +4,14 @@ const main = "https://jagdishsah.com.np";
 const legacy = "https://legacy.jagdishsah.com.np";
 const swarm = "https://swarm.jagdishsah.com.np";
 const postcard = "https://postcard.jagdishsah.com.np";
+const nature = "https://nature.jagdishsah.com.np";
+const nocturne = "https://nocturne.jagdishsah.com.np";
+const workbench = "https://workbench.jagdishsah.com.np";
+const cycle = [swarm, postcard, nature, nocturne, workbench, main, legacy];
 const desktop = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/136.0 Safari/537.36";
 
 // Exercise the production head script with real per-origin sessionStorage. Serve
-// it locally on the four hostnames so no test contacts a deployed portfolio.
+// it locally on the seven hostnames so no test contacts a deployed portfolio.
 async function serveGuard(page: Page) {
   const html = await (await page.request.get("/")).text();
   const head = html.split("</head>")[0];
@@ -34,16 +38,16 @@ async function refreshTo(page: Page, destination: string) {
 
 test.use({ userAgent: desktop });
 
-test("homepages include Postcards in every cycle and preserve referral data", async ({ page }) => {
+test("homepages rotate through all seven sites and preserve referral data", async ({ page }) => {
   const visits = await serveGuard(page);
   const suffix = "/?ref=mail&tag=one&tag=two#work";
   await page.goto(main + suffix);
   await expect(page).toHaveURL(main + suffix);
-  for (const site of [swarm, postcard, main, legacy, swarm, postcard]) {
+  for (const site of [...cycle, ...cycle]) {
     await refreshTo(page, site + suffix);
   }
   // One original load, then one reload and one handoff for each transition.
-  expect(visits).toHaveLength(13);
+  expect(visits).toHaveLength(1 + 4 * cycle.length);
 });
 
 test("a direct postcard visit stays put and a new tab starts independently", async ({
@@ -68,7 +72,9 @@ test("mobile's legacy entry, old step values, and inner pages are handled safely
   await expect(page).toHaveURL(legacy + "/?ref=mobile");
   await refreshTo(page, swarm + "/?ref=mobile");
   await refreshTo(page, postcard + "/?ref=mobile");
-  await refreshTo(page, main + "/?ref=mobile");
+  for (const site of [nature, nocturne, workbench, main, legacy]) {
+    await refreshTo(page, site + "/?ref=mobile");
+  }
   const before = visits.length;
   await page.goto(postcard + "/?r=3&ref=old#top");
   await expect(page).toHaveURL(postcard + "/?ref=old#top");
@@ -90,11 +96,13 @@ test("blocked storage leaves the postcard usable", async ({ page }) => {
   await refreshTo(page, postcard + "/?ref=test");
 });
 
-test("development and preview hosts do not redirect to production", async ({ page }) => {
+test("Glass and preview hosts do not redirect to production", async ({ page }) => {
   await serveGuard(page);
-  const preview = "https://postcard-preview.example/";
-  await page.goto(preview);
-  await refreshTo(page, preview);
+  for (const url of ["https://postcard-preview.example/", "https://glass.jagdishsah.com.np/"]) {
+    await page.goto(url);
+    await refreshTo(page, url);
+    expect(await page.evaluate(() => sessionStorage.getItem("__rot"))).toBeNull();
+  }
 });
 
 test.describe("crawlers", () => {
@@ -113,4 +121,13 @@ test("revisiting the primary address in one tab advances its own counter", async
   await refreshTo(page, swarm + "/");
   await page.goto(main, { waitUntil: "commit" });
   await expect(page).toHaveURL(postcard + "/");
+});
+
+test("new designs stay on their own address on first visit", async ({ page }) => {
+  await serveGuard(page);
+  for (const site of [nature, nocturne, workbench]) {
+    await page.goto(site + "/?ref=direct#work");
+    await expect(page).toHaveURL(site + "/?ref=direct#work");
+    await refreshTo(page, swarm + "/?ref=direct#work");
+  }
 });

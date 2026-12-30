@@ -1,8 +1,8 @@
 /**
- * Keep this inline guard in sync on main, Cursor-swarm, Postcards and main-legacy.
+ * Keep the same guard on all seven portfolio sites. Glass is independent.
  * The first visit stays on the requested site (main's middleware starts phones
  * on legacy with r=0). Subsequent homepage loads rotate in the order below.
- * Postcards comes before main, since reloading main on mobile starts legacy again.
+ * Keep main immediately before legacy so desktop and mobile follow the same cycle.
  *
  * sessionStorage is scoped to one tab and origin. Pass a one-based position in
  * ?r= across origins, consume it before paint and keep the remaining URL intact.
@@ -17,6 +17,9 @@ const SCRIPT = `(function () {
     var ORDER = [
       "https://swarm.jagdishsah.com.np",
       "https://postcard.jagdishsah.com.np",
+      "https://nature.jagdishsah.com.np",
+      "https://nocturne.jagdishsah.com.np",
+      "https://workbench.jagdishsah.com.np",
       "https://jagdishsah.com.np",
       "https://legacy.jagdishsah.com.np"
     ];
