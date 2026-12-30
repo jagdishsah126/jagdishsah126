@@ -10,10 +10,10 @@ export default function GithubPage() {
     <main className="min-h-screen py-12 md:py-16 px-4 max-w-7xl mx-auto">
       <div className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-          The 4 GitHub Dimensions
+          The {githubProfiles.length} GitHub Dimensions
         </h1>
         <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-          Rather than mixing every prototype, college assignment, financial experiment and AI script into one profile, my work is intentionally partitioned by purpose across four focused accounts.
+          Rather than mixing every prototype, college assignment, financial experiment and AI script into one profile, my work is intentionally partitioned by purpose across {githubProfiles.length} focused accounts.
         </p>
       </div>
 

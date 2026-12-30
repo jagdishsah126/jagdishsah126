@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -19,11 +19,12 @@ const navLinks = [
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const pathname = usePathname()
+  const menuButton = useRef<HTMLButtonElement>(null)
 
   const closeMenu = () => setIsOpen(false)
 
   return (
-    <header onKeyDown={(event) => { if (event.key === 'Escape') closeMenu() }} className="sticky top-0 z-50 w-full backdrop-blur-md bg-white/75 dark:bg-[#0a0a0a]/75 border-b border-gray-200 dark:border-gray-800 transition-colors">
+    <header onKeyDown={(event) => { if (event.key === 'Escape' && isOpen) { closeMenu(); menuButton.current?.focus() } }} className="sticky top-0 z-50 w-full backdrop-blur-md bg-white/75 dark:bg-[#0a0a0a]/75 border-b border-gray-200 dark:border-gray-800 transition-colors">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <Link
           href="/"
@@ -60,11 +61,12 @@ export default function Navbar() {
           <ThemeToggle />
           <button
             type="button"
+            ref={menuButton}
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={isOpen}
             aria-controls="mobile-navigation"
-            className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-500"
+            className="grid place-items-center min-h-11 min-w-11 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>

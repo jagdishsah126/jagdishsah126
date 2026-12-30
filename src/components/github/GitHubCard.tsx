@@ -30,7 +30,7 @@ export default function GitHubCard({ profile, index }: GitHubCardProps) {
       className="bg-white dark:bg-gray-800 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col"
     >
       <div className="p-6 border-b border-gray-100 dark:border-gray-700">
-        <div className="flex items-start justify-between gap-4 mb-4">
+        <div className="flex flex-wrap sm:flex-nowrap items-start justify-between gap-4 mb-4">
           <div className="flex items-center gap-4 min-w-0">
             <div className="w-16 h-16 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden shrink-0 relative">
               {profile.avatarUrl ? (
@@ -58,7 +58,7 @@ export default function GitHubCard({ profile, index }: GitHubCardProps) {
             href={profile.url}
             target="_blank"
             rel="me noopener noreferrer"
-            className="text-xs flex items-center gap-1 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 px-3 py-1.5 rounded transition-colors shrink-0"
+            className="text-xs flex items-center gap-1 min-h-10 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 px-3 py-1.5 rounded transition-colors shrink-0"
           >
             View Profile <ExternalLink className="w-3 h-3" />
           </a>
@@ -98,7 +98,7 @@ export default function GitHubCard({ profile, index }: GitHubCardProps) {
                   </a>
                 )}
               </div>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 line-clamp-2">
+              <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
                 {repo.description}
               </p>
               <div className="flex items-center gap-1.5 mt-2">

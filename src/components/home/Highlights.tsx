@@ -74,7 +74,7 @@ export default function Highlights() {
               key={project.id}
               className="p-6 rounded-xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-md transition-shadow flex flex-col"
             >
-              <div className="flex items-start justify-between gap-3 mb-2">
+              <div className="flex flex-wrap items-start justify-between gap-3 mb-2">
                 <div>
                   <h3 className="text-lg font-bold text-gray-900 dark:text-white">{project.title}</h3>
                   {project.codename && (
@@ -118,8 +118,8 @@ export default function Highlights() {
       <section>
         <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
           <div>
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">The 4 GitHub dimensions</h2>
-            <p className="text-gray-600 dark:text-gray-400 mt-1">Work is intentionally separated by purpose across four focused accounts.</p>
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">The {githubProfiles.length} GitHub dimensions</h2>
+            <p className="text-gray-600 dark:text-gray-400 mt-1">Work is intentionally separated by purpose across {githubProfiles.length} focused accounts.</p>
           </div>
           <Link href="/github" className="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1">
             Explore accounts <ArrowRight className="w-4 h-4" />

@@ -8,6 +8,7 @@ import RotationGuard from '../components/system/RotationGuard'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { EDUCATION, PERSONAL, SITE_URL, SOCIAL_LINKS } from '@/data/site'
+import { githubProfiles } from '@/data/github-profiles'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -77,7 +78,7 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'Person',
-      '@id': SITE_URL + '/#person',
+      '@id': PERSONAL.website + '/#person',
       name: PERSONAL.name,
       alternateName: [PERSONAL.preferredName],
       gender: 'Male',
@@ -94,7 +95,12 @@ const jsonLd = {
         '@type': 'Place',
         name: 'Pokhara, Nepal',
       },
-      alumniOf: EDUCATION.map((edu) => ({
+      affiliation: {
+        '@type': 'EducationalOrganization',
+        name: EDUCATION[0].institution,
+        location: EDUCATION[0].location,
+      },
+      alumniOf: EDUCATION.slice(1).map((edu) => ({
         '@type': 'EducationalOrganization',
         name: edu.institution,
         location: edu.location,
@@ -109,17 +115,14 @@ const jsonLd = {
         'Full-Stack Web Development',
         'Agentic AI Development',
       ],
-      url: SITE_URL,
+      url: PERSONAL.website,
       image: {
         '@type': 'ImageObject',
         url: SITE_URL + '/images/profile.webp',
         caption: PERSONAL.name,
       },
       sameAs: [
-        SOCIAL_LINKS.githubMain,
-        'https://github.com/DayaSah',
-        'https://github.com/Jagdishsah',
-        'https://github.com/YourZara',
+        ...githubProfiles.map((profile) => profile.url),
         SOCIAL_LINKS.linkedin,
         SOCIAL_LINKS.instagram,
         SOCIAL_LINKS.facebook,
@@ -133,7 +136,7 @@ const jsonLd = {
       name: 'Jagdish Sah — Legacy Portfolio',
       description: 'Portfolio, projects and official CV of Jagdish Sah',
       publisher: {
-        '@id': SITE_URL + '/#person',
+        '@id': PERSONAL.website + '/#person',
       },
     },
   ],
@@ -166,7 +169,7 @@ export default function RootLayout({
           enableSystem
         >
           <Navbar />
-          <div id="main-content" className="flex-grow">
+          <div id="main-content" tabIndex={-1} className="flex-grow">
             {children}
           </div>
           <Footer />

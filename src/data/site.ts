@@ -191,12 +191,12 @@ export const JOURNEY: JourneyItem[] = [
 
 export const NEPSE = {
   summary:
-    'As an active trader and data analyst in the Nepal Stock Exchange (NEPSE), I combine quantitative transaction data with disciplined execution. Rather than following rumours, I rely on smart-money footprints and broker accumulation.',
+    'As an active trader and data analyst in the Nepal Stock Exchange (NEPSE), I combine quantitative transaction data with disciplined execution. Rather than following rumours, I rely on observable broker-flow patterns and price/volume evidence.',
   tradingStyle: 'Short-Term Swing Trader (1 to 2 Week Horizons)',
   philosophyPoints: [
     {
       title: 'Smart Money & Broker Tracking',
-      desc: 'Monitoring high-volume broker accumulation and distribution patterns from raw floorsheet data to identify institutional positioning before price surges.',
+      desc: 'Monitoring high-volume broker accumulation and distribution patterns from raw floorsheet data to study broker-level flows; these are not proof of institutional ownership or future price moves.',
     },
     {
       title: 'Momentum & Liquidity Validation',
@@ -212,5 +212,5 @@ export const NEPSE = {
     },
   ] as PhilosophyPoint[],
   v2Vision:
-    "Preparing next-generation architecture: migrating personal analytical dashboards from Streamlit to a full React/Next.js real-time web interface, ready for Nepal's upcoming intraday trading and short-selling mechanisms.",
+    "Building lightweight end-of-day research tools around completed NEPSE sessions, with transparent data quality and reproducible evidence.",
 };

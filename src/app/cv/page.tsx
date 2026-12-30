@@ -12,7 +12,7 @@ export default function CVPage() {
   const { personalInfo, education, experience, skills, projects, interests, languages, aiUsage, careerDirection } = cvData;
 
   return (
-    <main className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8 md:py-12 px-4 print:py-0 print:bg-white print:text-black">
+    <main className="legacy-cv min-h-screen bg-gray-50 dark:bg-gray-900 py-8 md:py-12 px-4 print:py-0 print:bg-white print:text-black">
       <div className="max-w-4xl mx-auto">
         <div className="flex justify-end mb-6 print:hidden">
           <button
@@ -27,7 +27,7 @@ export default function CVPage() {
 
         <div className="bg-white dark:bg-gray-800 shadow-xl print:shadow-none rounded-2xl print:rounded-none overflow-hidden border border-gray-200 dark:border-gray-700 print:border-none">
           {/* Header */}
-          <div className="bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 text-white p-6 sm:p-10 print:bg-white print:text-black print:border-b-2 print:border-gray-300">
+          <div className="bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 text-white p-6 sm:p-10 print:bg-white print:bg-none print:text-black print:border-b-2 print:border-gray-300">
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-2 tracking-tight">{personalInfo.name}</h1>
             <h2 className="text-base sm:text-xl text-blue-400 print:text-gray-600 mb-6 font-medium">{personalInfo.title}</h2>
 

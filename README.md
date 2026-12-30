@@ -217,3 +217,28 @@ I operate as an active quantitative swing trader in the Nepal Stock Exchange (NE
 *✨ Feel free to explore my repositories or star this hub if you find my planetary projects inspiring!*
 
 </div>
+
+### Legacy portfolio development
+
+The `main-legacy` branch is the classic blue/indigo portfolio design.
+Keep the shared seven-site homepage rotation guard unchanged when refining this
+branch; the canonical portfolio remains `https://jagdishsah.com.np/` and the
+alternate design is intentionally marked noindex, follow.
+
+The homepage uses a static constellation instead of a continuously running
+canvas. Catalogue counts are derived from the displayed data, and project
+search combines category and free-text filters. Contact prepares a local email
+draft or a copyable preview; the site does not send messages.
+
+Run with Node.js 24 and the lockfile:
+```sh
+npm ci
+npm run lint
+npm run build
+node --test tests/legacy.test.mjs
+```
+
+The dependency-free tests cover catalogue assets and filters, safe mailto draft
+encoding, canonical policy, and all seven homepage handoffs including query
+parameters, fragments, and crawler/inner-route exclusions. They do not replace
+visual, browser, mail-client or production deployment checks.

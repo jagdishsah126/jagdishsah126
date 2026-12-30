@@ -1,21 +1,35 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Send, Globe, CheckCircle2, MessageSquare } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Globe, MessageSquare } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, FacebookIcon, InstagramIcon, WhatsAppIcon } from '@/components/icons/BrandIcons';
 import { useState } from 'react';
 import { PERSONAL, SOCIAL_LINKS } from '@/data/site';
+import { prepareContactDraft } from '@/lib/contact-draft';
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState('');
+  const draft = prepareContactDraft(PERSONAL.email, formData);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const mailtoUrl = `mailto:${PERSONAL.email}?subject=${encodeURIComponent(formData.subject || 'Portfolio Contact')}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)}`;
-    window.open(mailtoUrl, '_blank');
-    setSent(true);
-    setFormData({ name: '', email: '', subject: '', message: '' });
+    if (!draft) {
+      setStatus('Please enter your name, email and message.');
+      return;
+    }
+    setStatus('Email draft requested. Nothing is sent by this website; if your mail app did not open, copy the draft below.');
+    window.location.href = draft.url;
+  };
+
+  const copyDraft = async () => {
+    if (!draft) return;
+    try {
+      await navigator.clipboard.writeText(draft.text);
+      setStatus('Draft copied. Paste it into your email app to send.');
+    } catch {
+      setStatus('Copy was unavailable. Select and copy the draft text below.');
+    }
   };
 
   return (
@@ -161,15 +175,16 @@ export default function ContactPage() {
           className="lg:col-span-2"
         >
           <div className="bg-white dark:bg-gray-800 p-6 sm:p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 h-full">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Send a Direct Message</h2>
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Prepare an Email</h2>
 
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <p className="mb-6 text-sm text-gray-600 dark:text-gray-400">This form prepares a draft locally. It does not send or store your message on a server.</p>
+            <form onSubmit={handleSubmit} onChange={() => setStatus('')} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Your Name</label>
                   <input
                     type="text"
-                    id="name"
+                    id="name" name="name" autoComplete="name" maxLength={120}
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -181,7 +196,7 @@ export default function ContactPage() {
                   <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Your Email</label>
                   <input
                     type="email"
-                    id="email"
+                    id="email" name="email" autoComplete="email" maxLength={254}
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -192,11 +207,10 @@ export default function ContactPage() {
               </div>
 
               <div>
-                <label htmlFor="subject" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Subject</label>
+                <label htmlFor="subject" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Subject (optional)</label>
                 <input
                   type="text"
-                  id="subject"
-                  required
+                  id="subject" name="subject" maxLength={160}
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                   className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all dark:text-white"
@@ -207,7 +221,7 @@ export default function ContactPage() {
               <div>
                 <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Message</label>
                 <textarea
-                  id="message"
+                  id="message" name="message" maxLength={2500}
                   required
                   rows={5}
                   value={formData.message}
@@ -222,22 +236,19 @@ export default function ContactPage() {
                   type="submit"
                   className="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-xl flex items-center justify-center gap-2 transition-all shadow-md active:scale-95"
                 >
-                  Send Message
+                  Open email draft
                   <Send size={18} />
                 </button>
-                <p
-                  role="status"
-                  aria-live="polite"
-                  className={`text-sm text-green-600 dark:text-green-400 flex items-center gap-1.5 ${sent ? '' : 'sr-only'}`}
-                >
-                  {sent && (
-                    <>
-                      <CheckCircle2 size={16} />
-                      Thanks! Your email draft has been prepared.
-                    </>
-                  )}
-                </p>
+                <button type="button" onClick={copyDraft} disabled={!draft} className="min-h-12 px-5 rounded-xl border border-gray-300 dark:border-gray-600 font-medium disabled:opacity-50">Copy draft</button>
               </div>
+              <p role="status" aria-live="polite" className="text-sm text-gray-700 dark:text-gray-300">{status}</p>
+              {draft && (
+                <details className="rounded-lg border border-gray-200 dark:border-gray-700 p-3">
+                  <summary className="cursor-pointer text-sm font-semibold">Preview or manually copy draft</summary>
+                  <label htmlFor="draft-preview" className="sr-only">Prepared email draft</label>
+                  <textarea id="draft-preview" readOnly value={draft.text} rows={7} className="mt-3 w-full rounded-lg bg-gray-50 dark:bg-gray-900 p-3 text-sm" />
+                </details>
+              )}
             </form>
           </div>
         </motion.div>

@@ -32,7 +32,7 @@ export const projects: Project[] = [
     description:
       'An autonomous, version-controlled data pipeline that extracts the complete daily transaction floorsheet from the Nepal Stock Exchange and archives it into structured CSV files without third-party fees.',
     highlights: [
-      '100% daily NEPSE floorsheet transaction capture',
+      'Daily NEPSE floorsheet transaction archive',
       'Version-controlled open CSV data repositories',
       'Automated cron workflows running autonomously',
     ],
@@ -131,7 +131,7 @@ export const projects: Project[] = [
     highlights: [
       'Trade-by-trade behavioural and mathematical analytics',
       'Automated profit-loss, tax and SEBON commission accounting',
-      'Designed for upcoming intraday and short-selling regimes',
+      'Research tools for completed trading sessions',
     ],
     techStack: ['Python', 'FastAPI', 'SQLite', 'Data Analysis'],
     githubAccount: 'DayaSah',
@@ -472,3 +472,16 @@ export const projects: Project[] = [
     status: 'Active',
   },
 ];
+
+/** Search the displayed catalogue; every query term must match. */
+export function filterProjects(category: 'All' | ProjectCategory, query: string): Project[] {
+  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return projects.filter((project) => {
+    if (category !== 'All' && project.category !== category) return false;
+    const haystack = [
+      project.title, project.codename, project.description, project.githubAccount,
+      projectCategories[project.category], ...project.techStack, ...(project.highlights ?? []),
+    ].filter(Boolean).join(' ').toLowerCase();
+    return terms.every((term) => haystack.includes(term));
+  });
+}

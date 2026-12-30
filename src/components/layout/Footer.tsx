@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { Mail, Globe, ExternalLink } from 'lucide-react'
 import { GithubIcon, LinkedinIcon, FacebookIcon, InstagramIcon, WhatsAppIcon } from '../icons/BrandIcons'
 import { PERSONAL, SOCIAL_LINKS } from '@/data/site'
+import { githubProfiles } from '@/data/github-profiles'
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
@@ -43,10 +44,9 @@ export default function Footer() {
           <div className="space-y-4">
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white">GitHub Dimensions</h3>
             <ul className="space-y-2">
-              <li><a href="https://github.com/jagdishsah126" target="_blank" rel="me noopener noreferrer" className="text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-500 transition-colors">@jagdishsah126 (Flagship Citadel)</a></li>
-              <li><a href="https://github.com/DayaSah" target="_blank" rel="me noopener noreferrer" className="text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-500 transition-colors">@DayaSah (Financial Observatory)</a></li>
-              <li><a href="https://github.com/jagdishsah" target="_blank" rel="me noopener noreferrer" className="text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-500 transition-colors">@jagdishsah (Personal Workshop)</a></li>
-              <li><a href="https://github.com/YourZara" target="_blank" rel="me noopener noreferrer" className="text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-500 transition-colors">@YourZara (AI Agent Horizon)</a></li>
+              {githubProfiles.map((profile) => (
+                <li key={profile.username}><a href={profile.url} target="_blank" rel="me noopener noreferrer" className="text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">@{profile.username} ({profile.role})</a></li>
+              ))}
             </ul>
           </div>
 

@@ -1,211 +1,57 @@
-'use client';
-
-import { useEffect, useState, useMemo } from 'react';
-import { motion } from 'framer-motion';
-import Particles from '@tsparticles/react';
-import { loadSlim } from '@tsparticles/slim';
 import Link from 'next/link';
 import Image from 'next/image';
-import { PERSONAL } from '@/data/site';
+import { PERSONAL, EDUCATION } from '@/data/site';
+import { projects } from '@/data/projects';
+import { githubProfiles } from '@/data/github-profiles';
 
 export default function HeroSection() {
-  const [init, setInit] = useState(false);
-  const [textIndex, setTextIndex] = useState(0);
-
-  const texts = useMemo(
-    () => [
-      'Computer Engineering Student',
-      'Full-Stack Developer',
-      'NEPSE Market Analyst',
-      'AI-Assisted Builder',
-    ],
-    []
-  );
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setTextIndex((prev) => (prev + 1) % texts.length);
-    }, 3000);
-    return () => clearInterval(interval);
-  }, [texts.length]);
-
-  useEffect(() => {
-    let isMounted = true;
-    import('@tsparticles/engine').then(async ({ tsParticles }) => {
-      await loadSlim(tsParticles);
-      if (isMounted) {
-        setInit(true);
-      }
-    });
-    return () => {
-      isMounted = false;
-    };
-  }, []);
-
-  const particlesOptions = useMemo(() => ({
-    background: {
-      color: { value: 'transparent' },
-    },
-    fpsLimit: 120,
-    interactivity: {
-      events: {
-        onHover: { enable: true, mode: 'grab' as const },
-      },
-      modes: {
-        grab: { distance: 140, links: { opacity: 1 } },
-      },
-    },
-    particles: {
-      color: { value: '#3b82f6' },
-      links: {
-        color: '#6366f1',
-        distance: 150,
-        enable: true,
-        opacity: 0.4,
-        width: 1,
-      },
-      move: {
-        direction: 'none' as const,
-        enable: true,
-        outModes: { default: 'bounce' as const },
-        random: false,
-        speed: 1,
-        straight: false,
-      },
-      number: {
-        density: { enable: true },
-        value: 70,
-      },
-      opacity: { value: 0.5 },
-      shape: { type: 'circle' },
-      size: { value: { min: 1, max: 4 } },
-    },
-    detectRetina: true,
-  }), []);
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.15 },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: { duration: 0.5 },
-    },
-  };
+  const stats = [
+    { value: String(githubProfiles.length), label: 'GitHub profiles' },
+    { value: String(projects.length), label: 'Projects listed' },
+    { value: EDUCATION[0].score?.split('•')[0].trim() ?? 'BCT', label: 'IOE WRC Pokhara' },
+  ];
 
   return (
-    <section className="relative min-h-[85vh] py-16 flex items-center justify-center overflow-hidden">
-      {init && (
-        <Particles
-          id="tsparticles"
-          options={particlesOptions}
-          className="absolute inset-0 -z-10"
-        />
-      )}
-
-      {/*
-        The hero is the LCP element. It used to start at opacity 0
-        (`initial="hidden"`), so nothing was painted until the stagger finished
-        — that is what pushed mobile LCP into double digits. `initial={false}`
-        renders it visible on the first paint.
-      */}
-      <motion.div
-        className="text-center px-4 z-10 max-w-4xl mx-auto"
-        variants={containerVariants}
-        initial={false}
-        animate="visible"
-      >
-        {/* Profile Photo */}
-        <motion.div variants={itemVariants} className="mb-8 flex justify-center">
-          <div className="relative w-44 h-44 sm:w-52 sm:h-52 rounded-full border-4 border-blue-500 overflow-hidden shadow-[0_0_25px_rgba(59,130,246,0.6)] ring-4 ring-blue-500/30">
-            <Image
-              src="/images/profile.webp"
-              alt="Jagdish Sah"
-              fill
-              sizes="(max-width: 640px) 176px, 208px"
-              className="object-cover"
-              priority
-            />
+    <section className="legacy-hero relative isolate overflow-hidden px-4 py-12 sm:py-20 lg:py-24">
+      <div aria-hidden="true" className="legacy-starfield absolute inset-0 -z-10 pointer-events-none" />
+      <div className="max-w-6xl mx-auto grid items-center gap-10 lg:grid-cols-[1fr_0.72fr]">
+        <div className="text-center lg:text-left min-w-0">
+          <p className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-800 dark:border-blue-900 dark:bg-blue-950/70 dark:text-blue-300">
+            <span className="size-2 rounded-full bg-blue-500" aria-hidden="true" />
+            {PERSONAL.location}
+          </p>
+          <h1 className="mt-5 text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-tight">
+            Hi, I&apos;m <span className="text-blue-700 dark:text-blue-400">{PERSONAL.name}</span>
+          </h1>
+          <p className="mt-4 text-xl sm:text-2xl font-semibold text-gray-800 dark:text-gray-200">
+            Computer engineering student, creative builder &amp; NEPSE analyst.
+          </p>
+          <p className="mt-4 max-w-xl mx-auto lg:mx-0 text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed italic">
+            &ldquo;{PERSONAL.motto}&rdquo;
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3 justify-center lg:justify-start">
+            <Link href="/portfolio" className="inline-flex items-center justify-center min-h-12 px-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-colors">Explore Portfolio</Link>
+            <Link href="/cv" className="inline-flex items-center justify-center min-h-12 px-6 border border-blue-600 text-blue-700 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/30 font-semibold rounded-xl transition-colors">View My CV</Link>
+            <Link href="/github" className="inline-flex items-center justify-center min-h-12 px-6 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 font-semibold rounded-xl transition-colors">GitHub Profiles</Link>
           </div>
-        </motion.div>
-
-        {/* Location tag */}
-        <motion.p variants={itemVariants} className="text-xs sm:text-sm font-medium text-gray-500 dark:text-gray-400 mb-3">
-          Pokhara / Bishnupur, Siraha, Nepal
-        </motion.p>
-
-        {/* Heading */}
-        <motion.h1 variants={itemVariants} className="text-4xl sm:text-6xl md:text-7xl font-extrabold mb-4 tracking-tight">
-          Hi, I&apos;m{' '}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500">
-            {PERSONAL.name}
-          </span>
-        </motion.h1>
-
-        {/* Typewriter Effect */}
-        <motion.div variants={itemVariants} className="text-xl sm:text-2xl md:text-3xl font-medium mb-6 min-h-10">
-          <span className="text-gray-700 dark:text-gray-300">I am a </span>
-          <motion.span
-            key={textIndex}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="text-blue-600 dark:text-blue-400 font-semibold inline-block"
-          >
-            {texts[textIndex]}
-          </motion.span>
-        </motion.div>
-
-        {/* Cosmic Philosophy Quote */}
-        <motion.p variants={itemVariants} className="text-sm sm:text-base text-gray-600 dark:text-gray-400 italic max-w-2xl mx-auto mb-8">
-          &ldquo;{PERSONAL.motto}&rdquo;
-        </motion.p>
-
-        {/* CTA Buttons */}
-        <motion.div variants={itemVariants} className="flex flex-wrap gap-4 justify-center mb-12">
-          <Link
-            href="/portfolio"
-            className="px-7 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-all shadow-lg hover:shadow-blue-500/30 active:scale-95"
-          >
-            Explore Portfolio
-          </Link>
-          <Link
-            href="/cv"
-            className="px-7 py-3.5 border-2 border-blue-600 text-blue-600 dark:text-blue-400 hover:bg-blue-600 hover:text-white dark:hover:text-white font-semibold rounded-xl transition-all active:scale-95"
-          >
-            View My CV
-          </Link>
-          <Link
-            href="/github"
-            className="px-7 py-3.5 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200 font-semibold rounded-xl transition-all active:scale-95"
-          >
-            GitHub Profiles (5)
-          </Link>
-        </motion.div>
-
-        {/* Stats */}
-        <motion.div variants={itemVariants} className="grid grid-cols-3 gap-4 sm:gap-8 max-w-lg mx-auto bg-white/60 dark:bg-gray-800/60 backdrop-blur-md p-4 sm:p-6 rounded-2xl border border-gray-200/60 dark:border-gray-700/60 shadow-sm">
-          {[
-            { value: '5', label: 'GitHub Profiles' },
-            { value: '27', label: 'Projects Built' },
-            { value: '3rd', label: 'BCT Semester · 0 Backlogs' },
-          ].map((stat) => (
-            <div key={stat.label} className="text-center">
-              <div className="text-2xl sm:text-3xl font-extrabold text-blue-600 dark:text-blue-400 mb-0.5">
-                {stat.value}
+          <dl className="mt-8 grid grid-cols-3 gap-2 sm:gap-4 max-w-xl mx-auto lg:mx-0 rounded-2xl border border-gray-200 dark:border-gray-700 bg-white/70 dark:bg-gray-900/70 p-3 sm:p-5">
+            {stats.map((stat) => (
+              <div key={stat.label} className="text-center min-w-0">
+                <dt className="text-xs font-medium text-gray-600 dark:text-gray-400">{stat.label}</dt>
+                <dd className="mt-1 text-lg sm:text-2xl font-bold text-blue-700 dark:text-blue-300">{stat.value}</dd>
               </div>
-              <div className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 font-medium">{stat.label}</div>
+            ))}
+          </dl>
+        </div>
+        <div className="order-first lg:order-last flex justify-center">
+          <div className="legacy-portrait relative grid place-items-center size-44 sm:size-56 lg:size-80 rounded-full border border-blue-300/50 dark:border-blue-500/30">
+            <div aria-hidden="true" className="absolute inset-2 rounded-full border border-dashed border-indigo-400/40" />
+            <div className="relative size-[77%] rounded-full overflow-hidden ring-4 ring-blue-500/30 shadow-lg">
+              <Image src="/images/profile.webp" alt={PERSONAL.name} fill sizes="(min-width: 1024px) 246px, (min-width: 640px) 172px, 136px" className="object-cover" priority />
             </div>
-          ))}
-        </motion.div>
-      </motion.div>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
