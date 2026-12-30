@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PROFILE, PROJECTS, STATS } from "@/data/portfolio";
 
 const previews = [
@@ -43,9 +43,21 @@ export default function Hero() {
   const current = previews[selected];
   const video = current.media.endsWith(".gif");
 
+  useEffect(() => {
+    function sync() {
+      const id = new URLSearchParams(location.search).get("preview");
+      const index = previews.findIndex(item => item.id === id);
+      if (index >= 0) open(index);
+    }
+    sync();
+  }, []);
+
   function open(index: number) {
+    const url = new URL(location.href);
+    url.searchParams.set("preview", previews[index].id);
+    history.replaceState(history.state, "", url);
     select(index);
-    play(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    play(!window.matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)").matches);
     const modal = dialog.current;
     if (modal && !modal.open) modal.showModal();
     modal?.scrollTo(0, 0);
@@ -122,7 +134,12 @@ export default function Hero() {
         className="preview"
         ref={dialog}
         aria-labelledby="preview-title"
-        onClose={() => play(false)}
+        onClose={() => {
+          play(false);
+          const url = new URL(location.href);
+          url.searchParams.delete("preview");
+          history.replaceState(history.state, "", url);
+        }}
         onClick={(e) => {
           if (e.target === e.currentTarget) dialog.current?.close();
         }}
@@ -143,6 +160,7 @@ export default function Hero() {
           </h2>
           <p>{current.prompt}</p>
           <div className="preview-screen">
+            {video && !playing && <img src="/media/meal.jpg" alt="Daily hostel meal tracker" />}
             {(!video || playing) && (
               <img src={"/media/" + current.media} alt={current.alt} loading="lazy" />
             )}
