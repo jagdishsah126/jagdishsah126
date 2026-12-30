@@ -15,7 +15,7 @@ export default function LoveCV(){
       <header><span>From Jagdish Sah</span><span aria-hidden="true">♥</span><span>For my life partner</span></header>
       <h1>A curriculum <em>amoris</em></h1>
       <p className="salute">My love,</p>
-      <p>If you held my life up to the light, you’d see a watermark running through every page. It’s a little table by a window, with a place for you.</p>
+      <p>I saved a cherry blossom between these pages for you. Come closer. That faint pink line down the middle is where I folded a whole spring to fit inside an envelope.</p>
       {vows.map(([title,text])=><section key={title}><h2>{title}</h2><p>{text}</p></section>)}
       <p className="question">Will you grow old with me, one ordinary day at a time?</p>
       <p className="salute">Yours, Jagdish</p>

@@ -128,3 +128,48 @@
 @media (min-width:721px){.scrap .journey-album{width:49%}}
 .chapters .kicker{flex:none;white-space:nowrap}
 .chapters svg,.examples h3 svg{display:inline-block;vertical-align:baseline;color:var(--accent)}
+.sakuraRain{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden;contain:strict}
+.sakuraRain span{position:absolute;top:-10vh;animation:sakuraFall linear infinite}
+.sakuraRain i,.sakuraRain b,.sakuraRain svg{display:block;width:var(--size);height:var(--size)}
+.sakuraRain i{animation:sakuraSway var(--spin) ease-in-out infinite alternate}
+.sakuraRain b{background:linear-gradient(125deg,#fff4ed 15%,#ffafc1 56%,#dc4876);clip-path:polygon(0 0,46% 0,54% 27%,75% 0,100% 0,100% 100%,0 100%);border-radius:64% 42% 72% 22%;animation:sakuraFlutter var(--spin) linear infinite}
+.sakuraRain svg{animation:sakuraSpin 13s linear infinite}
+.sakuraRain[data-still=true] *,.masthead:has(dialog[open]) .sakuraRain *{animation-play-state:paused}
+.sakuraRain[data-still=true] span:not(:nth-child(6n+1)){display:none}
+@keyframes sakuraFall{to{transform:translate3d(0,122vh,0)}}
+@keyframes sakuraSway{from{transform:translateX(-12px) rotate(-26deg)}to{transform:translateX(var(--sway)) rotate(60deg)}}
+@keyframes sakuraFlutter{to{transform:perspective(110px) rotateY(360deg) rotateZ(320deg)}}
+@keyframes sakuraSpin{to{transform:rotate(360deg)}}
+.masthead .wind{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--rule);background:#351326b5;margin-right:auto;margin-left:14px}
+.valentine .shore button{gap:6px;font-size:.86rem}
+.shore button svg{filter:drop-shadow(0 0 9px #ffadc295)}
+.petalNote{margin:auto;width:min(430px,90vw);max-height:85svh;text-align:center;padding:48px 29px 30px;background:radial-gradient(ellipse at top,#fff6ee,#ffd6dc);color:#562138;border-radius:48% 48% 14px 14px / 50px 50px 14px 14px;box-shadow:0 20px 60px #0008}
+.petalNote::backdrop{background:#1c0a1bc9;backdrop-filter:blur(6px)}
+.petalNote>.seal{position:absolute;top:21px;right:20px;width:42px;height:42px;display:grid;place-items:center}
+.petalNote>svg{width:52px;margin:0 auto 12px}
+.petalNote .kicker,.masthead .petalNote button:hover{color:#922b49}
+#whisper{margin:19px auto;font:italic clamp(1.23rem,4vw,1.6rem)/1.47 var(--serif)}
+.petalNote button.hand{font:2rem var(--font-caveat);color:#8c2649}
+.invitation h1.display{font-size:clamp(3rem,6.4vw,6.8rem)}
+@media(max-width:900px){
+  .masthead .wind{margin:0 auto}
+  .invitation h1.display{font-size:clamp(2.35rem,10.65vw,5rem)}
+  .sakuraRain span:nth-child(even){display:none}
+  .valentine .shore :is(a,button){font-size:.77rem}
+}
+@media(max-width:380px){.masthead .wind{width:34px;height:34px}.masthead .wordmark svg{width:25px}}
+@media print{.sakuraRain,.wind,.petalNote{display:none!important}}
+.sakuraRain span{animation-duration:var(--fall)}
+@media(prefers-reduced-motion:reduce){
+  .sakuraRain[data-still=true]{display:none}
+  .sakuraRain[data-still=false] *{animation-iteration-count:infinite!important}
+  .sakuraRain span{animation-duration:var(--fall)!important}
+  .sakuraRain :is(i,b){animation-duration:var(--spin)!important}
+  .sakuraRain svg{animation-duration:13s!important}
+}
+/* Keep the rain luminous over the water and faint over the writing. */
+.sakuraRain{mask-image:linear-gradient(90deg,black,#0003 15%,#0003 85%,black)}
+.masthead[data-home=true] .sakuraRain{mask-image:linear-gradient(90deg,black,#0004 9%,#0004 39%,black 64%)}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+  .masthead[data-home=true] .sakuraRain{mask-image:linear-gradient(black 36%,#0003 54%,#0003 89%,black)}
+}

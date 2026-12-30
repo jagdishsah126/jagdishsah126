@@ -61,3 +61,28 @@ test("old finance, article and unrelated project routes are gone",async({request
   for(const path of ["/nepse/","/topics/career/","/universe/","/spaces/","/share/nepse/"])
     expect((await request.get(path)).status()).toBe(404);
 });
+test("a still spring, optional rainfall and seven blossom notes",async({page})=>{
+  await page.goto("/");
+  await expect(page.locator(".sakuraRain")).toBeHidden();
+  await page.getByRole("button",{name:"Start sakura rain"}).click();
+  await expect(page.locator(".sakuraRain")).toBeVisible();
+  await page.getByRole("button",{name:"Pause sakura rain"}).click();
+  await page.getByRole("button",{name:"Catch a blossom"}).click();
+  const messages=new Set();
+  for(let i=0;i<7;i++){
+    messages.add(await page.locator("#whisper").innerText());
+    await page.getByText("Catch another").click();
+  }
+  expect(messages.size).toBe(7);
+  await page.keyboard.press("Escape");
+  await expect(page.locator("[data-catch]")).toBeFocused();
+});
+test("a drifting sakura opens a note without stealing clicks on links",async({page})=>{
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.goto("/");
+  await page.getByRole("button",{name:"Pause sakura rain"}).click();
+  const point=await page.locator(".sakuraRain svg").evaluateAll(flowers=>flowers.map(f=>f.getBoundingClientRect()).map(r=>({x:r.left+r.width/2,y:r.top+r.height/2})).find(({x,y})=>x>10&&x<innerWidth-10&&y>100&&y<innerHeight-50&&!document.elementFromPoint(x,y)?.closest("button,a")));
+  expect(point).toBeTruthy();
+  await page.mouse.click(point!.x,point!.y);
+  await expect(page.locator(".petalNote")).toBeVisible();
+});

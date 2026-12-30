@@ -1,5 +1,6 @@
 "use client";
 
+import { Blossom } from "./Sakura";
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useRef } from "react";
@@ -30,19 +31,19 @@ export default function Letters() {
       <div className="embers" aria-hidden="true">{Array.from({length:26},(_,i)=>
         <i key={i} style={{left:(i*37%99)+"%",top:(i*73%97)+"%",animationDelay:-i*1.17+"s"}} />)}</div>
       <div className="sheet invitation">
-        <p className="hand">With love,</p>
-        <h1 className="display">Jagdish <em>Sah</em></h1>
+        <p className="hand">A spring for two</p>
+        <h1 className="display">For you, <em>always.</em></h1>
         <p className="dedication">My love, I could give you the moon. But I’d rather sit beside you and watch it turn to a thousand little coins on Phewa Lake.</p>
         <div className="openers">
           <button className="pill" aria-haspopup="dialog" onClick={()=>reader.current?.showModal()}><Mail size={19}/> Open a letter</button>
           <a href="https://moon.jagdishsah.com.np/">The Lit Side <ArrowUpRight size={17}/></a>
         </div>
         <div className="byline">
-          <Link href="/about/" aria-label="My story — About Jagdish Sah"><Image src={portrait} alt="" sizes="80px"/> My story</Link>
+          <Link href="/about/" aria-label="My story — About Jagdish Sah"><Image src={portrait} alt="" sizes="80px"/> From Jagdish</Link>
           <Link className="cv-shortcut" href="/cv/">My love CV</Link>
         </div>
       </div>
-      <div className="shore sheet"><a href="#selected">Made with love <ArrowDown size={16}/></a><span>Pokhara · Nepal</span></div>
+      <div className="shore sheet"><a href="#selected">Our story <ArrowDown size={16}/></a><button type="button" data-catch aria-haspopup="dialog"><Blossom/> Catch a blossom</button></div>
       <dialog ref={reader} className="letterpaper" aria-labelledby="letter-title" onKeyDown={e=>{
         if(e.key==="ArrowLeft")turn(-1);
         if(e.key==="ArrowRight")turn(1);

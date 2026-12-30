@@ -1,5 +1,6 @@
 "use client";
 
+import Sakura from "../../app/Sakura";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
@@ -37,6 +38,7 @@ export default function Masthead() {
         <svg width="32" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 39Q2 23 8 14Q15 5 24 16Q33 5 40 14Q46 23 24 39" fill="currentColor"/><path d="M23 18Q19 28 31 27Q20 35 17 24Q16 20 23 18" fill="#541930"/></svg>
         <span>Love <em>Letters</em></span>
       </Link>
+      <Sakura />
       <button
         ref={toggle}
         className="menu-toggle"
