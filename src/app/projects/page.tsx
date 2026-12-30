@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <div className="sheet">
+    <>
       <JsonLd
         data={breadcrumb([
           { name: "Home", path: "/" },
@@ -27,6 +27,6 @@ export default function ProjectsPage() {
       />
       <JsonLd data={projectItemList(ALL_PROJECT_BODIES)} />
       <ProjectIndex standalone />
-    </div>
+    </>
   );
 }

@@ -23,8 +23,8 @@ export default function Home() {
     <>
       <JsonLd data={breadcrumb([{ name: "Home", path: "/" }])} />
       <Grove />
+      <ProjectIndex />
       <div className="sheet">
-        <ProjectIndex />
         {latest && (
           <section className="latest split">
             <div>

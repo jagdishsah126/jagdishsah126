@@ -234,3 +234,30 @@ test("albums distinguish horizontal swipes from vertical scrolling", async ({ pa
     await expect(photo).toHaveAttribute("src", new RegExp(expected));
   }
 });
+
+test("each project has a distinct scene and the wildlife trail is searchable", async ({ page }) => {
+  await page.goto("/projects/");
+  const scenes = page.locator(".habitat img");
+  await expect(scenes).toHaveCount(ALL_PROJECT_BODIES.length);
+  const tiles = await scenes.evaluateAll(async (images) =>
+    Promise.all(images.map(async (node) => {
+      const image = node as HTMLImageElement;
+      image.loading = "eager";
+      await image.decode();
+      return [image.src, image.style.left, image.style.top].join(" ");
+    })),
+  );
+  expect(new Set(tiles).size).toBe(tiles.length);
+  await page.getByRole("button", { name: "Wildlife" }).click();
+  await expect(scenes).toHaveCount(7);
+  await page.getByRole("searchbox").fill("red panda");
+  await expect(scenes).toHaveCount(1);
+  const card = page.locator("#project-zara");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await card.hover({ position: { x: 60, y: 45 } });
+  await expect(card).toHaveAttribute("style", /rotateX/);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(card).toHaveCSS("transform", "none");
+  await card.click();
+  await expect(page.locator("#details-project-zara")).toBeVisible();
+});
