@@ -6,11 +6,11 @@ import { useRef, useState } from "react";
 import { Mail, Menu, X } from "lucide-react";
 
 const sections = [
-  ["Projects", "/projects/"],
-  ["About", "/about/"],
-  ["Writing", "/topics/"],
-  ["CV", "/cv/"],
-  ["Contact", "/contact/"],
+  ["Keepsakes", "/projects/"],
+  ["My story", "/about/"],
+  ["Emotions", "/topics/"],
+  ["Love CV", "/cv/"],
+  ["Write back", "/contact/"],
 ];
 
 export default function Masthead() {
@@ -46,11 +46,11 @@ export default function Masthead() {
       >
         {open ? <X size={20} /> : <Menu size={20} />} {open ? "Close" : "Menu"}
       </button>
-      <nav aria-label="Portfolio" id="main-nav" data-open={open}>
+      <nav aria-label="Love Letters" id="main-nav" data-open={open}>
         {sections.map(([label, href]) => (
           <Link
             key={href}
-            href={pathname === "/" && href === "/projects/" ? "#work" : href}
+            href={href}
             aria-current={
               pathname === href ? "page" : pathname.startsWith(href) ? "location" : undefined
             }

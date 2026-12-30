@@ -32,14 +32,14 @@ export default function Letters() {
       <div className="sheet invitation">
         <p className="hand">With love,</p>
         <h1 className="display">Jagdish <em>Sah</em></h1>
-        <p className="dedication">I study computer engineering in Pokhara. Sometimes I write code just to see if I can make someone blush.</p>
+        <p className="dedication">My love, I could give you the moon. But I’d rather sit beside you and watch it turn to a thousand little coins on Phewa Lake.</p>
         <div className="openers">
           <button className="pill" aria-haspopup="dialog" onClick={()=>reader.current?.showModal()}><Mail size={19}/> Open a letter</button>
           <a href="https://moon.jagdishsah.com.np/">The Lit Side <ArrowUpRight size={17}/></a>
         </div>
         <div className="byline">
           <Link href="/about/" aria-label="My story — About Jagdish Sah"><Image src={portrait} alt="" sizes="80px"/> My story</Link>
-          <Link className="cv-shortcut" href="/cv/">View CV</Link>
+          <Link className="cv-shortcut" href="/cv/">My love CV</Link>
         </div>
       </div>
       <div className="shore sheet"><a href="#selected">Made with love <ArrowDown size={16}/></a><span>Pokhara · Nepal</span></div>
@@ -49,7 +49,7 @@ export default function Letters() {
       }}>
         <button className="seal" aria-label="Close letter" onClick={()=>reader.current?.close()}><X size={21}/></button>
         <Heart size={26} fill="currentColor" aria-hidden="true"/>
-        <div aria-live="polite" aria-atomic="true" key={index} className="stationery">
+        <div aria-live="polite" aria-atomic="true" className="stationery">
           <p className="kicker">Letter 0{index+1} / 06 · {movement}</p>
           <h2 id="letter-title">{title}</h2>
           <p>{letter}</p>

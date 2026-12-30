@@ -1,44 +1,22 @@
-import type { Metadata } from "next";
-import JourneyTab from "../../components/tabs/JourneyTab";
-import JsonLd from "../../components/seo/JsonLd";
-import { breadcrumb, ogImage, profilePage } from "../../utils/schema";
-
-export const metadata: Metadata = {
-  title: "About Jagdish Sah — IOE WRC Student from Siraha",
-  description:
-    "Journey of Jagdish Sah: roots in Bishnupur, Siraha, +2 Science at Prasadi Academy, and Computer Engineering at IOE WRC Pokhara, Nepal.",
-  alternates: {
-    canonical: "https://jagdishsah.com.np/about/",
-  },
-  openGraph: {
-    title: "About Jagdish Sah — IOE WRC Student from Siraha",
-    description:
-      "Roots in Bishnupur, Siraha, +2 Science at Prasadi Academy, and Computer Engineering at IOE WRC Pokhara.",
-    url: "https://jagdishsah.com.np/about/",
-    siteName: "Love Letters",
-    type: "profile",
-    images: [ogImage("about", "About Jagdish Sah — from Siraha to IOE WRC Pokhara")],
-  },
-};
-
-export default function AboutPage() {
-  return (
-    <div className="sheet inside">
-      <JsonLd
-        data={profilePage(
-          "About Jagdish Sah",
-          "/about/",
-          "Journey of Jagdish Sah from Bishnupur, Siraha to IOE WRC Pokhara.",
-        )}
-      />
-      <JsonLd
-        data={breadcrumb([
-          { name: "Home", path: "/" },
-          { name: "About", path: "/about/" },
-        ])}
-      />
-
-      <JourneyTab />
-    </div>
-  );
+import Image from "next/image";
+import Link from "next/link";
+import JourneyAlbum from "../../components/postcards/JourneyAlbum";
+import portrait from "../../../public/jagdish.webp";
+export const metadata = {title:"Before you knew me"};
+const leaves = [
+  ["childhood","The boy in the sunglasses","I grew up in Bishnupur, Siraha. Sometimes I wish you could meet this boy. He’d put on his best sunglasses, forget his very best line and grin at you. I still do two of those things."],
+  ["friends","The people in the frame","When we look at old photographs together, tell me who was behind the camera. Tell me who made you laugh just before the shutter clicked. I want to know the people who gave you that laugh."],
+  ["outings","A space beside me","One day I’d like to hand a stranger my phone, hurry back to your side and find, when we look at the picture, that we were both looking at each other."],
+] as const;
+export default function Story(){
+  return <div className="sheet binding">
+    <Image className="locket" src={portrait} alt="Jagdish smiling beneath the trees" width={130} height={130}/>
+    <h1 className="display">Before you <em>knew me</em></h1>
+    <p>Come sit beside me. I’ll turn the pages slowly. You can laugh at my hair if I get to hear a story about yours.</p>
+    {leaves.map(([album,title,words])=><section className="scrap" key={album}>
+      <div><h2>{title}</h2><p>{words}</p></div>
+      <JourneyAlbum album={album}/>
+    </section>)}
+    <Link className="text-link" href="/cv/">The page I saved for you →</Link>
+  </div>
 }

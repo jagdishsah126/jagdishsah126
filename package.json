@@ -5,11 +5,10 @@
   "packageManager": "pnpm@12.14.0",
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/generate-sitemap.mjs && next build",
+    "build": "next build",
     "start": "next start",
     "lint": "eslint src",
-    "test:e2e": "playwright test",
-    "sitemap": "node scripts/generate-sitemap.mjs"
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

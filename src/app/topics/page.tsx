@@ -1,74 +1,28 @@
-import Scene, { covers } from "../../components/Scene";
-import ForestFrame from "../../components/ForestFrame";
-import type { Metadata } from "next";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import JsonLd from "../../components/seo/JsonLd";
-import { breadcrumb, ogImage, topicItemList } from "../../utils/schema";
-import { TOPICS } from "../../data/topics";
-import { ArrowRight } from "lucide-react";
-
-export const metadata: Metadata = {
-  title: "Topics — Jagdish Sah | NEPSE, Code and Life",
-  description:
-    "Five sections by Jagdish Sah: NEPSE tools, my market view, my trading strategy, life in Nepal, and a computer engineering career.",
-  alternates: { canonical: "https://jagdishsah.com.np/topics/" },
-  openGraph: {
-    title: "Topics — Jagdish Sah",
-    description:
-      "NEPSE tools, market views, trading strategy, life and career — written from Nepal.",
-    url: "https://jagdishsah.com.np/topics/",
-    images: [ogImage("topics", "Topics — NEPSE, code, life and career")],
-  },
-};
-
-export default function TopicsPage() {
-  return (
-    <div className="sheet inside">
-      <JsonLd
-        data={breadcrumb([
-          { name: "Home", path: "/" },
-          { name: "Writing", path: "/topics/" },
-        ])}
-      />
-      <JsonLd data={topicItemList(TOPICS)} />
-      <ForestFrame>
-        <header className="page-intro panorama notebook">
-          <p className="kicker">Writing from Pokhara</p>
-          <h1 className="display">
-            Field <em>notes</em>
-          </h1>
-          <p>
-            Notes on building software, reading Nepal’s stock market, and growing up between Siraha
-            and Pokhara.
-          </p>
-        </header>
-      </ForestFrame>
-      <div className="shelf">
-        {TOPICS.map((topic) => (
-          <ForestFrame key={topic.slug}>
-            <article className="book">
-              <Link className="topic-link" href={`/topics/${topic.slug}/`}>
-                <Scene tile={covers[topic.slug]} />
-                <h2 className="display">
-                  {topic.title} <ArrowRight />
-                </h2>
-              </Link>
-              <div>
-                <p>{topic.tagline}</p>
-                {topic.posts.map((post) => (
-                  <Link
-                    key={post.slug}
-                    className="text-link"
-                    href={`/topics/${topic.slug}/${post.slug}/`}
-                  >
-                    {post.title} <ArrowRight size={16} />
-                  </Link>
-                ))}
-              </div>
-            </article>
-          </ForestFrame>
-        ))}
-      </div>
-    </div>
-  );
+export const metadata = { title: "Emotions Unexpressed" };
+const anthology = "https://emotion.jagdishsah.com.np/";
+const chapters = [
+  ["quiet-moments","Room 204","A room with four walls and a fifth made of all the things I didn’t say."],
+  ["Her_Perception","Her Perception","I turn the desk around and imagine the silence from the other side."],
+  ["My_Confession","The Road Not Taken","The teacher reads on. This time, in the margin of the poem, I find my voice."],
+  ["Crossover","Kathmandu Crossover","Of all the streets in Kathmandu, of all the buses, this one."],
+  ["Her_Silent_war","Her Silent War","What might she have carried that day, besides the things I could see?"],
+  ["Void","Screaming into the Void","At midnight the cursor blinks like a distant window answering mine."],
+  ["Special_Question","The Special Question","A whole lifetime balanced on the lip of a question."],
+  ["Paradise","In Another Universe","Somewhere, the clocks are kinder. Step inside that other life."],
+  ["The_Sacred_Echo","The Sacred Echo","Four hours beside Ganga Sagar. The bells fall quiet, and something in me comes to rest."],
+];
+export default function Anthology(){
+  return <div className="sheet binding">
+    <p className="kicker">The things I kept for you</p>
+    <h1 className="display">Emotions <em>Unexpressed</em></h1>
+    <p>Some pages are memories. Some are doors I drew where there was once a wall. When I imagine her side of the story, the words are mine. Only she knows what she felt.</p>
+    <a href={anthology} className="text-link">Open the original anthology ↗</a>
+    <ol className="chapters">{chapters.map(([path,title,note],i)=>
+      <li key={path}><a href={anthology+path+".html"}>
+        <span className="kicker">0{i+1}</span><div><h2>{title} <ArrowUpRight size={19} aria-hidden="true"/></h2><p>{note}</p></div>
+      </a></li>)}</ol>
+    <Link className="text-link" href="/cv/">What I hope comes next →</Link>
+  </div>
 }

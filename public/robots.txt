@@ -1,4 +1,2 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://jagdishsah.com.np/sitemap.xml

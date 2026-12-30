@@ -1,33 +1,13 @@
-import type { Metadata } from "next";
-import ContactTab from "../../components/tabs/ContactTab";
-import JsonLd from "../../components/seo/JsonLd";
-import { breadcrumb, ogImage } from "../../utils/schema";
-
-export const metadata: Metadata = {
-  title: "Contact Jagdish Sah — Email, GitHub & Direct",
-  description:
-    "Reach Jagdish Sah for engineering opportunities, NEPSE data collaborations or agentic AI projects. Email, GitHub and direct contact.",
-  alternates: { canonical: "https://jagdishsah.com.np/contact/" },
-  openGraph: {
-    title: "Contact Jagdish Sah",
-    description:
-      "Open for engineering opportunities, NEPSE data collaborations and agentic AI projects.",
-    url: "https://jagdishsah.com.np/contact/",
-    images: [ogImage("contact", "Contact Jagdish Sah")],
-  },
-};
-
-export default function ContactPage() {
-  return (
-    <div className="sheet inside">
-      <JsonLd
-        data={breadcrumb([
-          { name: "Home", path: "/" },
-          { name: "Contact", path: "/contact/" },
-        ])}
-      />
-
-      <ContactTab />
-    </div>
-  );
+"use client";
+import {useState} from "react";
+export default function Reply(){
+  const [note,setNote]=useState("");
+  return <div className="sheet binding">
+    <p className="kicker">A page in your handwriting</p>
+    <h1 className="display">Dear <em>Jagdish,</em></h1>
+    <label htmlFor="reply">If we had a whole Sunday to ourselves, where would we wake up?</label>
+    <textarea id="reply" value={note} maxLength={900} onChange={e=>setNote(e.target.value)} placeholder="I picture us…" rows={6}/>
+    <a className="pill" href={"mailto:jagdishsah126@gmail.com?subject=A%20Sunday%20for%20two&body="+encodeURIComponent("Dear Jagdish,\n\n"+note)}>Open my email app ↗</a>
+    <small>Your words stay here until you open your email app. You choose when to send them to jagdishsah126@gmail.com.</small>
+  </div>
 }

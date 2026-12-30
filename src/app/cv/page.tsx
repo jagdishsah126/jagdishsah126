@@ -1,44 +1,25 @@
-import type { Metadata } from "next";
-import CvTab from "../../components/tabs/CvTab";
-import JsonLd from "../../components/seo/JsonLd";
-import { breadcrumb, ogImage, profilePage } from "../../utils/schema";
+import Link from "next/link";
+import Print from "./Print";
 
-export const metadata: Metadata = {
-  title: "CV — Jagdish Sah | Computer Engineering & NEPSE",
-  description:
-    "Curriculum Vitae of Jagdish Sah: Computer Engineering undergraduate at TU IOE WRC Pokhara, NEPSE data analyst, and builder of autonomous pipelines.",
-  alternates: {
-    canonical: "https://jagdishsah.com.np/cv/",
-  },
-  openGraph: {
-    title: "CV — Jagdish Sah | Computer Engineering & NEPSE",
-    description:
-      "Computer Engineering undergraduate at TU IOE WRC Pokhara, NEPSE data analyst, and builder of autonomous pipelines.",
-    url: "https://jagdishsah.com.np/cv/",
-    siteName: "Love Letters",
-    type: "profile",
-    images: [ogImage("cv", "Curriculum Vitae — Jagdish Sah, Computer Engineering at IOE WRC")],
-  },
-};
-
-export default function CvPage() {
-  return (
-    <div className="sheet inside">
-      <JsonLd
-        data={profilePage(
-          "CV of Jagdish Sah",
-          "/cv/",
-          "Curriculum Vitae of Jagdish Sah, Computer Engineering student at TU IOE WRC Pokhara.",
-        )}
-      />
-      <JsonLd
-        data={breadcrumb([
-          { name: "Home", path: "/" },
-          { name: "Official CV", path: "/cv/" },
-        ])}
-      />
-
-      <CvTab />
-    </div>
-  );
+export const metadata = {title:"A CV for my life partner"};
+const vows = [
+  ["My mother tongue", "I grew up speaking Maithili in Bishnupur. One evening, teach me the word your family uses for the last little bit of daylight. I want our home to have a dictionary only we can write."],
+  ["What I learned in Room 204", "Silence can hold a whole poem. It can also leave someone guessing. So here, in the plainest words I know, I love you. I want a life with you."],
+  ["What I bring to our kitchen", "Two cups, the patience to peel an orange in one long ribbon, and a perfectly selfish wish to be the person you tell first when something funny happens."],
+  ["On the days we lose our way", "If I hurt you, I’ll stay long enough to hear the whole sentence. I’ll say what I’m sorry for. And when tomorrow comes, I’ll give that apology hands."],
+  ["Where I see us at eighty", "Beside Phewa, counting the moons a single oar can make. You’ll have heard my favourite story a hundred times. I hope you’ll interrupt and tell the part I always get wrong."],
+];
+export default function LoveCV(){
+  return <div className="sheet folio">
+    <article className="vellum">
+      <header><span>From Jagdish Sah</span><span aria-hidden="true">♥</span><span>For my life partner</span></header>
+      <h1>A curriculum <em>amoris</em></h1>
+      <p className="salute">My love,</p>
+      <p>If you held my life up to the light, you’d see a watermark running through every page. It’s a little table by a window, with a place for you.</p>
+      {vows.map(([title,text])=><section key={title}><h2>{title}</h2><p>{text}</p></section>)}
+      <p className="question">Will you grow old with me, one ordinary day at a time?</p>
+      <p className="salute">Yours, Jagdish</p>
+    </article>
+    <div className="paperActions no-print"><Print/><Link href="/contact/">Write back →</Link></div>
+  </div>
 }
