@@ -5,7 +5,7 @@ import { PROFILE, SOCIAL_LINKS } from "@/data/portfolio";
 import Reveal from "./Reveal";
 
 export default function Contact() {
-  const [toast, setToast] = useState(false);
+  const [toast, setToast] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(
@@ -15,16 +15,18 @@ export default function Contact() {
     [],
   );
 
-  const showToast = () => {
-    setToast(true);
+  const showToast = (copied: boolean) => {
+    setToast(
+      copied ? "Email copied" : "Copy failed. Select the email address to copy it manually.",
+    );
     if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => setToast(false), 2600);
+    timer.current = setTimeout(() => setToast(""), 4400);
   };
 
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
-      showToast();
+      showToast(true);
     } catch {
       const input = document.createElement("textarea");
       input.value = PROFILE.email;
@@ -34,8 +36,9 @@ export default function Contact() {
       document.body.appendChild(input);
       input.select();
       try {
-        document.execCommand("copy");
-        showToast();
+        showToast(document.execCommand("copy"));
+      } catch {
+        showToast(false);
       } finally {
         document.body.removeChild(input);
       }
@@ -60,16 +63,17 @@ export default function Contact() {
               </span>
 
               <h2 className="contact-title">
-                Let&apos;s build something{" "}
-                <span className="metal">that outlives the demo.</span>
+                Let&apos;s build something <span className="metal">that outlives the demo.</span>
               </h2>
               <p className="contact-sub">
-                Internships, freelance data work, or a system that needs an owner — the
-                inbox is open.
+                Internships, freelance data work, or a system that needs an owner — the inbox is
+                open.
               </p>
 
               <div className="email-row">
-                <span className="email-text">{PROFILE.email}</span>
+                <span className="email-text" data-banna-skip="">
+                  {PROFILE.email}
+                </span>
                 <button type="button" className="copy-btn" onClick={copy}>
                   Copy address
                 </button>
@@ -107,9 +111,19 @@ export default function Contact() {
                 <span className="contact-meta-value">{PROFILE.hometown}</span>
               </div>
               <div className="contact-meta">
-                <span className="contact-meta-label">Phone / Viber</span>
+                <span className="contact-meta-label">Phone</span>
                 <a className="contact-meta-value" href={`tel:${PROFILE.phone.replace(/\s/g, "")}`}>
                   {PROFILE.phone}
+                </a>
+              </div>
+              <div className="contact-meta">
+                <a
+                  className="contact-meta-value"
+                  href={
+                    "viber://chat?number=" + encodeURIComponent(PROFILE.phone.replace(/\s/g, ""))
+                  }
+                >
+                  Open Viber ↗
                 </a>
               </div>
               <div className="contact-meta">
@@ -143,8 +157,14 @@ export default function Contact() {
         </div>
       </Reveal>
 
-      <div className="toast" data-show={toast} role="status" aria-live="polite">
-        <b>✓</b> Copied — {PROFILE.email}
+      <div
+        className="toast"
+        data-banna-skip=""
+        data-show={Boolean(toast)}
+        role="status"
+        aria-live="polite"
+      >
+        {toast}
       </div>
     </section>
   );

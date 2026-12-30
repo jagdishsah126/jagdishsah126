@@ -31,6 +31,7 @@ Other scripts:
 ```bash
 npm run typecheck   # tsc --noEmit
 npm run build       # production build
+node scripts/check-swarm.mjs   # verify the production HTML and homepage handoff
 npm start           # serve the production build on :3000
 ```
 
@@ -42,10 +43,10 @@ npm start           # serve the production build on :3000
 
 | Section | What it holds |
 | --- | --- |
-| Hero | Name, role, portrait, capability cards, headline stats |
+| Hero | Portrait with three interactive cursor previews, CV, introduction and project count |
 | About | Origin story, motto, principles, father tribute, AI philosophy, living status, education and credentials, languages |
 | Systems | Flagship pipeline with a four-layer anatomy explorer, plus two product cards |
-| Matrix | All sixteen projects, filterable by category with counts, highlights and source/live links |
+| Matrix | Searchable project list with filters, expandable technical notes, permalinks and public links |
 | NEPSE | Market methodology — trading horizon, four principles and the V2 engine vision |
 | Spaces | The four GitHub dimensions and social links, styled uniformly |
 | Contact | Email with copy-to-clipboard, mailto, social links and coordinates |
@@ -80,9 +81,14 @@ public/
 
 Almost everything visible is data, not markup. `src/data/portfolio.ts` holds the
 profile block, social links, stats, principles, now status, credentials,
-education, NEPSE methodology, all sixteen projects, the four GitHub spaces and the
+education, NEPSE methodology, the project list, the four GitHub spaces and the
 filter groups. Add a project by appending to `PROJECTS`; it appears in the Matrix
 grid and, if it carries a category already in `FILTERS`, under that filter too.
+
+Press `/` to focus project search. Each project ID doubles as a shareable
+fragment, for example `/#project-zara`. Omit `githubUrl` for private projects.
+The preview buttons in `Hero.tsx` reference existing project IDs and local media.
+The canteen demo waits for a Play action when reduced motion is enabled.
 
 Colour, spacing and type live as custom properties at the top of
 `src/app/globals.css`:
@@ -106,7 +112,7 @@ every load, including refreshes, and steps aside under these conditions:
 | Build stalls or a tab is throttled | on-screen elements are revealed by the stuck-element guard |
 
 Tuning lives on the script tag in `src/app/layout.tsx`: `data-speed` (1 is the
-library default, this site runs slower), `data-agents` (number of cursors),
+library default, this site runs slightly faster), `data-agents` (number of cursors),
 `data-max-layers` (how many elements animate) and `data-max-wait` (seconds per
 element before it is shown anyway).
 
@@ -117,7 +123,7 @@ element before it is shown anyway).
   `prefers-reduced-motion` both force everything visible.
 - The starfield pauses when the tab is hidden and paints one static frame for
   reduced-motion visitors.
-- Navigation is a plain anchor list with active-section state and a mobile menu
+- The navigation dock is an anchor list with active-section state and a mobile menu
   button (`aria-expanded`, Escape to close); the project filters are real buttons
   with `aria-pressed`; the layer explorer supports arrow keys; the copy action
   announces its result to screen readers.

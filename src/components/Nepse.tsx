@@ -13,7 +13,7 @@ export default function Nepse() {
       <Reveal className="section-head" delay={40}>
         <span className="section-kicker">Market Methodology</span>
         <h2 className="section-title">
-          Trade the record, <span className="metal">not the rumour.</span>
+          How I read <span className="metal">NEPSE.</span>
         </h2>
         <p className="section-desc">{NEPSE.summary}</p>
         <span className="nepse-style">

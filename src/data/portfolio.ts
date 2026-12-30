@@ -15,7 +15,7 @@ export type Project = {
   tagline: string;
   description: string;
   techStack: string[];
-  githubUrl: string;
+  githubUrl?: string;
   githubAccount: string;
   liveUrl?: string;
   status: string;
@@ -73,13 +73,6 @@ export const PROFILE = {
     { name: "Hindi", role: "Regional", level: "Fluent Conversational & Comprehension" },
   ],
 };
-
-export const STATS = [
-  { value: "16", label: "Shipped Systems" },
-  { value: "04", label: "GitHub Spaces" },
-  { value: "3.69", label: "+2 Science GPA" },
-  { value: "00", label: "Backlogs" },
-];
 
 export const PRINCIPLES = [
   {
@@ -173,7 +166,7 @@ export const NEPSE = {
   philosophyPoints: [
     {
       title: "Smart Money & Broker Tracking",
-      desc: "Monitoring high-volume broker accumulation and distribution patterns from raw floorsheet data to identify institutional positioning before price surges.",
+      desc: "I compare net quantities across brokers and trading days. A broker can serve many clients, so its activity alone cannot identify a particular investor.",
     },
     {
       title: "Momentum & Liquidity Validation",
@@ -189,7 +182,7 @@ export const NEPSE = {
     },
   ],
   v2Vision:
-    "Preparing next-generation architecture: migrating personal analytical dashboards from Streamlit to a full React/Next.js real-time web interface, ready for Nepal's upcoming intraday trading and short-selling mechanisms.",
+    "I’m moving my personal analysis dashboards from Streamlit to Next.js so I can compare broker activity and price movement in one view.",
 };
 
 export const FLAGSHIPS: Project[] = [
@@ -272,6 +265,26 @@ export const FLAGSHIPS: Project[] = [
 export const PROJECTS: Project[] = [
   ...FLAGSHIPS,
   {
+    id: "project-zara",
+    name: "Project Zara",
+    codename: "Earth",
+    category: "creative",
+    categoryLabel: "Generative PWA",
+    tagline: "An offline constellation of memories, letters and sound.",
+    description: "Explore a 550-star memory map, read letters across time and save a personal time capsule in the browser.",
+    techStack: ["HTML5", "CSS3", "JavaScript", "Canvas 2D", "Web Audio API", "PWA"],
+    githubUrl: "https://github.com/YourZara/Project-Zara",
+    githubAccount: "YourZara",
+    liveUrl: "https://project.myzara.us.ci/",
+    status: "Active",
+    highlights: [
+      "A canvas constellation with depth and ambient sound",
+      "Six chapters of letters and an interactive companion terminal",
+      "A quote studio with high-resolution PNG export",
+    ],
+    metric: [{ label: "Stars", value: "550" }],
+  },
+  {
     id: "insta-analyzer",
     name: "Insta Analyzer",
     codename: "Mars",
@@ -305,7 +318,6 @@ export const PROJECTS: Project[] = [
     description:
       "A private analytics dashboard that reads broker turnover concentration, sector momentum, and accumulation patterns from raw floorsheet data.",
     techStack: ["Python", "Streamlit", "Pandas", "NumPy", "Matplotlib"],
-    githubUrl: "https://github.com/DayaSah/Nepse_Data",
     githubAccount: "DayaSah",
     status: "Active",
     highlights: [
@@ -327,15 +339,14 @@ export const PROJECTS: Project[] = [
     categoryLabel: "Trading Journal",
     tagline: "Every trade, with the psychology attached.",
     description:
-      "A personal ledger recording entry and exit logic, emotional state, commission, tax, and risk-to-reward — designed for Nepal's upcoming intraday regime.",
+      "A personal ledger recording entry and exit logic, emotional state, commission, tax, and risk-to-reward.",
     techStack: ["Python", "FastAPI", "SQLite", "Data Analysis"],
-    githubUrl: "https://github.com/DayaSah/My_Nepse_Diary",
     githubAccount: "DayaSah",
     status: "Active",
     highlights: [
       "Trade-by-trade behavioral and mathematical analytics",
       "Automated P&L, tax and SEBON commission accounting",
-      "Future-proofed for intraday and short-selling",
+      "Review of entry and exit decisions alongside results",
     ],
     metric: [
       { label: "Entries", value: "Per trade" },
@@ -395,7 +406,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "linux-data-monitor",
-    name: "Linux_Data_Monitor",
+    name: "Linux Data Monitor",
     codename: "Planet IX",
     category: "system",
     categoryLabel: "Panel Telemetry",
@@ -468,7 +479,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "the-moon",
-    name: "The_Moon",
+    name: "The Lit Side (The Moon)",
     codename: "Moon of Earth",
     category: "creative",
     categoryLabel: "Interactive Poetry Satellite",
@@ -646,8 +657,6 @@ export const GITHUB_SPACES = [
     bio: "Experimental research workshop focused on the Nepal Stock Exchange (NEPSE), distributed databases, APIs and algorithmic market intelligence.",
     url: "https://github.com/DayaSah",
     repos: [
-      { name: "Nepse_Data", language: "Python" },
-      { name: "My_Nepse_Diary", language: "Python" },
       { name: "Floorsheet_cockroachlabs", language: "Python" },
       { name: "Fast_API", language: "Python" },
     ],
@@ -664,7 +673,7 @@ export const GITHUB_SPACES = [
       { name: "nepse-smc-dashboard", language: "Python" },
       { name: "Nepse-AI-Intelligence", language: "Python" },
       { name: "Warp-Drive", language: "JavaScript" },
-      { name: "The-Eternal-Memory", language: "Markdown" },
+      { name: "Project-Zara", language: "JavaScript" },
       { name: "Study", language: "HTML" },
     ],
   },
@@ -677,4 +686,11 @@ export const SOCIAL_LINKS = [
   { label: "Instagram", href: PROFILE.instagram },
   { label: "WhatsApp", href: PROFILE.whatsapp },
   { label: "Links Hub", href: PROFILE.linksHub },
+];
+
+export const STATS = [
+  { value: String(PROJECTS.length), label: "Projects" },
+  { value: String(GITHUB_SPACES.length).padStart(2, "0"), label: "GitHub Spaces" },
+  { value: "3.69", label: "+2 Science GPA" },
+  { value: "00", label: "Backlogs" },
 ];

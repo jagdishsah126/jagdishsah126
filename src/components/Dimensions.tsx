@@ -16,9 +16,7 @@ export default function Dimensions() {
           One builder, <span className="metal">four focused orbits.</span>
         </h2>
         <p className="section-desc">
-          Rather than mixing every prototype, college assignment, financial experiment
-          and AI script into one profile, my work is partitioned by purpose across four
-          accounts.
+          I keep my portfolio, college experiments, market research and AI collaborations in separate GitHub accounts.
         </p>
       </Reveal>
 

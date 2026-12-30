@@ -1,156 +1,172 @@
-import { PROFILE, STATS } from "@/data/portfolio";
+"use client";
 
-const HUD = [
-  {
-    index: "01",
-    tag: "DATA",
-    title: "Autonomous Pipelines",
-    desc: "Scheduled extraction that commits real market data to public archives — no subscription, no manual run.",
-  },
-  {
-    index: "02",
-    tag: "WEB",
-    title: "Offline-First Products",
-    desc: "Client-side software that keeps working when the network does not — zero cloud, zero downtime.",
-  },
-  {
-    index: "03",
-    tag: "MARKETS",
-    title: "NEPSE Intelligence",
-    desc: "Broker-flow and floorsheet analysis translated into disciplined, rules-based positioning.",
-  },
-];
+import { useRef, useState } from "react";
+import { PROFILE, PROJECTS, STATS } from "@/data/portfolio";
 
-const STACK = [
-  "Python",
-  "Next.js",
-  "TypeScript",
-  "Pandas",
-  "FastAPI",
-  "GitHub Actions",
-  "Linux",
-];
+const previews = [
+  {
+    id: "floorsheet-visual",
+    name: "Broker Flow",
+    label: "Markets",
+    media: "broker-flow.jpg",
+    alt: "NEPSE Broker Flow Visualizer showing cumulative net shares by broker",
+    prompt:
+      "Pick one stock and compare daily and cumulative quantities. A steep rise can come from a single busy session.",
+  },
+  {
+    id: "canteen-pwa",
+    name: "WRC Canteen",
+    label: "Campus",
+    media: "canteen.gif",
+    alt: "Screen recording of the WRC meal tracker and monthly bill",
+    prompt:
+      "See how I track hostel meals offline. Add an omelette and a portion of masu, then check the monthly bill.",
+  },
+  {
+    id: "the-moon",
+    name: "The Lit Side",
+    label: "Creative",
+    media: "moon.jpg",
+    alt: "The Lit Side landing page with a half-lit moon",
+    prompt:
+      "An interactive poem in six movements. Tap the wall in the first scene and try dragging the moon.",
+  },
+].map((preview) => ({
+  ...preview,
+  project: PROJECTS.find((project) => project.id === preview.id)!,
+}));
 
 export default function Hero() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [selected, select] = useState(0);
+  const [playing, play] = useState(false);
+  const current = previews[selected];
+  const video = current.media.endsWith(".gif");
+
+  function open(index: number) {
+    select(index);
+    play(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const modal = dialog.current;
+    if (modal && !modal.open) modal.showModal();
+    modal?.scrollTo(0, 0);
+  }
+
   return (
     <section id="hero" className="hero shell">
-      <div className="hero-wordmark" aria-hidden="true">
-        <svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMid meet">
-          <defs>
-            <linearGradient id="wordmark-metal" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#fff7dc" />
-              <stop offset="38%" stopColor="#d8b45a" />
-              <stop offset="62%" stopColor="#6f551d" />
-              <stop offset="100%" stopColor="#f3d98b" />
-            </linearGradient>
-          </defs>
-          <text
-            x="0"
-            y="190"
-            fontFamily="Space Grotesk, sans-serif"
-            fontWeight="700"
-            fontSize="240"
-            letterSpacing="-12"
-            textLength="1000"
-            lengthAdjust="spacingAndGlyphs"
-            fill="url(#wordmark-metal)"
-            opacity="0.32"
-          >
-            PORTFOLIO
-          </text>
-        </svg>
-      </div>
-
       <div className="hero-stage">
         <div className="hero-left">
-          <p className="hero-pill">
-            <span className="dot" aria-hidden="true" />
-            BCT 3rd Sem @ IOE WRC Pokhara · 0 Backlogs
+          <p className="hero-location">
+            <span className="dot" aria-hidden="true" /> Pokhara, Nepal · IOE WRC
           </p>
-          <p className="hero-script">Hello, I&apos;m</p>
-          <h1 className="hero-name metal" aria-label={PROFILE.name}>JAGDISH</h1>
-
-          <div className="hero-role">
-            <span className="dot" aria-hidden="true" />
-            <span>{PROFILE.role}</span>
-          </div>
-
+          <h1 className="hero-name">
+            Jagdish <span className="metal">Sah</span>
+          </h1>
           <p className="hero-desc">
-            {PROFILE.tagline}{" "}
-            <strong>Computer Engineering student</strong> at IOE WRC Pokhara,
-            building autonomous NEPSE pipelines and offline-first products from
-            Bishnupur, Siraha.
+            I study <strong>computer engineering</strong> and build tools for the places I know
+            best, from Nepal’s stock exchange to my hostel canteen.
           </p>
-
           <div className="hero-actions">
-            <a href="#flagships" className="btn btn-gold">
-              Explore Systems
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.4"
-                aria-hidden="true"
-              >
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
+            <a href="#matrix" className="btn btn-gold">
+              Explore projects ↓
             </a>
-            <a href="#matrix" className="btn btn-ghost">
-              Browse the Matrix
+            <a href={PROFILE.canonicalWebsite + "/cv/"} className="btn btn-ghost">
+              View CV ↗
             </a>
-          </div>
-
-          <div className="hero-stats">
-            {STATS.map((stat) => (
-              <div className="stat" key={stat.label}>
-                <div className="stat-value">{stat.value}</div>
-                <div className="stat-label">{stat.label}</div>
-              </div>
-            ))}
           </div>
         </div>
-
-        <div className="hero-portrait">
+        <div className="orbit" role="group" aria-label="Project previews">
+          <div className="orbit-rim" aria-hidden="true" />
           <img
             src="/media/github-avatar.webp"
-            alt="Portrait of Jagdish Sah"
+            alt="Jagdish Sah"
             className="portrait-img"
             width={460}
             height={460}
-            loading="eager"
             fetchPriority="high"
             decoding="async"
           />
-          <div className="portrait-badge">
-            <i aria-hidden="true" />
-            <span>SIGNAL ACTIVE · POKHARA</span>
-          </div>
-        </div>
-
-        <div className="hero-right">
-          <div className="hud-stack">
-            {HUD.map((item) => (
-              <article className="hud" key={item.index}>
-                <div className="hud-head">
-                  <b>{item.index}.</b>
-                  <span>{item.tag}</span>
-                </div>
-                <h2 className="hud-title">{item.title}</h2>
-                <p className="hud-desc">{item.desc}</p>
-              </article>
-            ))}
-            <div className="chips" aria-label="Core stack">
-              {STACK.map((tech) => (
-                <span className="chip" key={tech}>
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
+          {previews.map((preview, index) => (
+            <button
+              className="satellite"
+              key={preview.id}
+              type="button"
+              aria-haspopup="dialog"
+              aria-label={preview.label + " · Preview " + preview.name}
+              onClick={() => open(index)}
+            >
+              <svg viewBox="0 0 20 23" width="21" height="24" aria-hidden="true">
+                <path
+                  d="M2 2L18 15L10 15L5 21Z"
+                  stroke="#06101a"
+                  strokeWidth="1.6"
+                  strokeLinejoin="round"
+                  fill="currentColor"
+                />
+              </svg>
+              <span>
+                <b>{preview.label} ↗</b>
+              </span>
+            </button>
+          ))}
         </div>
       </div>
+      <div className="hero-stats">
+        {STATS.map((stat) => (
+          <div className="stat" key={stat.label}>
+            <div className="stat-value">{stat.value}</div>
+            <div className="stat-label">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+      <dialog
+        className="preview"
+        ref={dialog}
+        aria-labelledby="preview-title"
+        onClose={() => play(false)}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) dialog.current?.close();
+        }}
+      >
+        <div className="preview-inner">
+          <div className="preview-tools">
+            <span className="section-kicker">Preview / 0{selected + 1}</span>
+            <button
+              type="button"
+              onClick={() => dialog.current?.close()}
+              aria-label="Close preview"
+            >
+              ✕
+            </button>
+          </div>
+          <h2 id="preview-title" aria-live="polite">
+            {current.name}
+          </h2>
+          <p>{current.prompt}</p>
+          <div className="preview-screen">
+            {(!video || playing) && (
+              <img src={"/media/" + current.media} alt={current.alt} loading="lazy" />
+            )}
+            {video && (
+              <button className="btn btn-ghost" type="button" onClick={() => play(!playing)}>
+                {playing ? "Stop demo" : "Play demo"}
+              </button>
+            )}
+          </div>
+          <div className="preview-tools">
+            <a
+              href={current.project.liveUrl}
+              className="btn btn-gold"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open live ↗
+            </a>
+            <button type="button" onClick={() => open((selected + 1) % previews.length)}>
+              Next project →
+            </button>
+          </div>
+        </div>
+      </dialog>
     </section>
   );
 }

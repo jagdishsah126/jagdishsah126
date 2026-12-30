@@ -19,7 +19,7 @@ export default function CosmicCanvas() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     let width = 0;
     let height = 0;
@@ -27,7 +27,8 @@ export default function CosmicCanvas() {
     let stars: Star[] = [];
     let backdrop: HTMLCanvasElement | null = null;
     let frame = 0;
-    let running = true;
+    let running = false;
+    let lastPaint = 0;
 
     const paintBackdrop = () => {
       backdrop = document.createElement("canvas");
@@ -90,7 +91,7 @@ export default function CosmicCanvas() {
       seed();
     };
 
-    const draw = (t: number) => {
+    const draw = (t: number, elapsed = 0) => {
       ctx.clearRect(0, 0, width, height);
       if (backdrop) ctx.drawImage(backdrop, 0, 0, width, height);
 
@@ -102,8 +103,8 @@ export default function CosmicCanvas() {
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fill();
 
-        if (!reduced) {
-          s.y -= s.v;
+        if (elapsed) {
+          s.y -= s.v * elapsed * 0.06;
           if (s.y < -2) {
             s.y = height + 2;
             s.x = Math.random() * width;
@@ -115,13 +116,18 @@ export default function CosmicCanvas() {
 
     const loop = (t: number) => {
       if (!running) return;
-      draw(t);
+      const elapsed = t - lastPaint;
+      if (elapsed >= 1000 / 30 - 1) {
+        draw(t, Math.min(elapsed, 100));
+        lastPaint = t;
+      }
       frame = requestAnimationFrame(loop);
     };
 
     const start = () => {
       if (running) return;
       running = true;
+      lastPaint = performance.now();
       frame = requestAnimationFrame(loop);
     };
 
@@ -130,30 +136,29 @@ export default function CosmicCanvas() {
       cancelAnimationFrame(frame);
     };
 
-    resize();
-    draw(0);
-
-    if (!reduced) {
-      running = false;
-      start();
-
-      const onVisibility = () => (document.hidden ? stop() : start());
-      document.addEventListener("visibilitychange", onVisibility);
-      window.addEventListener("resize", resize);
-
-      return () => {
-        stop();
-        document.removeEventListener("visibilitychange", onVisibility);
-        window.removeEventListener("resize", resize);
-      };
-    }
-
     const onResize = () => {
       resize();
       draw(0);
     };
+    const sync = () => {
+      if (motion.matches || document.hidden) stop();
+      else start();
+      if (motion.matches) {
+        (window as Window & { Banna?: { skip: () => void } }).Banna?.skip();
+        draw(0);
+      }
+    };
+    onResize();
+    sync();
+    motion.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
     window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
+    return () => {
+      stop();
+      motion.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
+      window.removeEventListener("resize", onResize);
+    };
   }, []);
 
   return <canvas ref={ref} className="cosmic-canvas" aria-hidden="true" />;

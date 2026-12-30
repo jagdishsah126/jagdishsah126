@@ -117,10 +117,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         */}
         <script
           src="/vendor/banna.js"
-          data-speed="0.85"
+          data-speed="1.15"
           data-agents="6"
+          data-exclude=".hero-actions, .satellite, .explorer, .email-row"
           data-max-layers="400"
-          data-max-wait="2.5"
+          data-max-wait="1.5"
           data-credit="false"
         />
         {/*
@@ -135,31 +136,35 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{
             __html: `
 (function () {
-  var seen = new WeakMap();
-  var started = Date.now();
-  var timer = setInterval(function () {
-    var waiting = document.querySelectorAll(".sb-wait");
-    if (!waiting.length || Date.now() - started > 120000) {
-      clearInterval(timer);
+  // Banna registers its DOMContentLoaded listener first. Observe its initial
+  // work list once instead of measuring every hidden element twice a second.
+  function watch() {
+    var pending = document.querySelectorAll(".sb-wait");
+    if (!pending.length) return;
+    if (!window.IntersectionObserver) {
+      pending.forEach(function (el) { el.classList.remove("sb-wait"); });
       return;
     }
-    var now = Date.now();
-    for (var i = 0; i < waiting.length; i++) {
-      var el = waiting[i];
-      var r = el.getBoundingClientRect();
-      var onScreen = r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
-      if (!onScreen) {
-        seen.delete(el);
-        continue;
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        observer.unobserve(el);
+        setTimeout(function () { el.classList.remove("sb-wait"); }, 2000);
+      });
+    });
+    pending.forEach(function (el) { observer.observe(el); });
+    var host = document.getElementById("sb-host");
+    if (!host) return;
+    var cleanup = new MutationObserver(function () {
+      if (!host.isConnected) {
+        observer.disconnect();
+        cleanup.disconnect();
       }
-      var since = seen.get(el) || now;
-      seen.set(el, since);
-      if (now - since > 2000) {
-        el.classList.remove("sb-wait");
-        seen.delete(el);
-      }
-    }
-  }, 500);
+    });
+    cleanup.observe(host.parentNode, { childList: true });
+  }
+  document.addEventListener("DOMContentLoaded", watch, { once: true });
 })();
 `.trim(),
           }}

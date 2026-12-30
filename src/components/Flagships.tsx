@@ -9,7 +9,7 @@ const EXPLORER = [
     id: "pipeline",
     label: "Pipeline",
     kicker: "Layer 01 — Extraction",
-    title: "A scraper that never misses a session",
+    title: "After the market closes",
     body: "A scheduled GitHub Action wakes after market close, pulls the complete floorsheet for the day, normalises the columns, and commits the result. No server to babysit, no vendor to pay.",
   },
   {
@@ -17,7 +17,7 @@ const EXPLORER = [
     label: "Archive",
     kicker: "Layer 02 — Storage",
     title: "Version-controlled, human-readable data",
-    body: "Every trading day lands as a dated CSV in the repository. Git history doubles as an audit log, and anyone can clone the last three years of NEPSE transactions.",
+    body: "Every trading day lands as a dated CSV in the repository. Git history doubles as an audit log, and anyone can clone the archive to compare trading days.",
   },
   {
     id: "access",
@@ -72,8 +72,7 @@ export default function Flagships() {
           Built to keep running <span className="metal">without me.</span>
         </h2>
         <p className="section-desc">
-          Three systems in production use: one autonomous data pipeline, one offline
-          product, one native utility. All sixteen systems live in the matrix below.
+          A market archive, a hostel meal tracker and a Markdown reader. Explore the four steps behind the archive or open a project below.
         </p>
       </Reveal>
 
