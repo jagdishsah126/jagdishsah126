@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+import localFont from 'next/font/local'
 import '../styles/globals.css'
 import Navbar from '../components/layout/Navbar'
 import Footer from '../components/layout/Footer'
@@ -10,7 +10,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import { EDUCATION, PERSONAL, SITE_URL, SOCIAL_LINKS } from '@/data/site'
 import { githubProfiles } from '@/data/github-profiles'
 
-const inter = Inter({ subsets: ['latin'] })
+const inter = localFont({src:'./fonts/inter.woff2',weight:'100 900',display:'swap'})
 
 const OG_IMAGE = {
   url: '/images/og-legacy.jpg',
@@ -68,8 +68,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
+    { media: '(prefers-color-scheme: light)', color: '#f7faff' },
+    { media: '(prefers-color-scheme: dark)', color: '#081222' },
   ],
 }
 

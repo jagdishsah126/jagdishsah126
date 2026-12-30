@@ -152,7 +152,7 @@ export default function Highlights() {
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">NEPSE framework</h2>
             <p className="text-gray-600 dark:text-gray-400 mt-1">{NEPSE.tradingStyle}</p>
           </div>
-          <Link href="/about" className="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1">
+          <Link href="/about#nepse" className="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1">
             How I read the market <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

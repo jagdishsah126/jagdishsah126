@@ -8,15 +8,15 @@ export default function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-gray-50 dark:bg-[#111111] border-t border-gray-200 dark:border-gray-800 mt-auto transition-colors">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+    <footer className="bg-gray-50 dark:bg-[#0b172b] border-t border-gray-200 dark:border-gray-800 mt-auto transition-colors">
+      <div className="max-w-6xl mx-auto px-4 py-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           <div className="space-y-4">
             <h2 className="text-xl font-bold text-gray-900 dark:text-white">Jagdish Sah</h2>
             <p className="text-sm text-gray-600 dark:text-gray-400">
               Computer Engineering student at IOE WRC Pokhara and NEPSE market analyst, from Bishnupur, Siraha, Nepal.
             </p>
-            <p className="text-xs text-gray-500 italic">
+            <p className="text-xs text-gray-600 dark:text-gray-400 italic">
               &ldquo;An explorer navigating the frontiers of a boundless universe.&rdquo;
             </p>
           </div>
@@ -60,13 +60,13 @@ export default function Footer() {
               <a href={SOCIAL_LINKS.githubMain} target="_blank" rel="me noopener noreferrer" className="text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors" aria-label="GitHub"><GithubIcon className="w-5 h-5" /></a>
               <a href={`mailto:${PERSONAL.email}`} className="text-gray-600 dark:text-gray-400 hover:text-red-500 transition-colors" aria-label="Email"><Mail size={20} /></a>
             </div>
-            <div className="pt-2 text-xs text-gray-500 flex items-center gap-1.5">
+            <div className="pt-2 text-xs text-gray-600 dark:text-gray-400 flex items-center gap-1.5">
               <Globe size={14} />
               <a href={PERSONAL.website} target="_blank" rel="noopener noreferrer" className="hover:underline">
                 {PERSONAL.domain}
               </a>
             </div>
-            <p className="text-xs text-gray-500">{PERSONAL.location}</p>
+            <p className="text-xs text-gray-600 dark:text-gray-400">{PERSONAL.location}</p>
           </div>
         </div>
 
@@ -75,7 +75,7 @@ export default function Footer() {
             &copy; {currentYear} Jagdish Sah. All rights reserved.
           </p>
           <p className="text-sm text-gray-600 dark:text-gray-400">
-            Built with Next.js, Tailwind CSS &amp; Framer Motion
+            Built with Next.js &amp; Tailwind CSS
           </p>
         </div>
       </div>

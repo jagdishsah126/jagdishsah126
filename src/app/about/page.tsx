@@ -1,7 +1,4 @@
-'use client';
-
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import SkillsGrid from '@/components/about/SkillsGrid';
 import Timeline from '@/components/about/Timeline';
 import { Database, LineChart, Code2, Sparkles, Quote, Heart, Bot } from 'lucide-react';
@@ -33,23 +30,16 @@ export default function AboutPage() {
 
   return (
     <main className="min-h-screen py-12 md:py-16 px-4 max-w-6xl mx-auto">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
+      <div
         className="mb-12 md:mb-16 text-center"
       >
-        <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">About &amp; Journey</h1>
+        <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">About me</h1>
         <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-          Computer Engineering student at IOE WRC Pokhara, NEPSE market analyst and builder from Bishnupur, Siraha, Nepal. Currently in 3rd semester with zero backlogs.
-        </p>
-      </motion.div>
-
-      <section className="mb-16 md:mb-20">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          From Bishnupur, Siraha to computer engineering at IOE WRC in Pokhara.
+        </p><nav aria-label="About sections" className="flex flex-wrap justify-center gap-3 mt-6">{['Skills','Journey','NEPSE'].map(label=><a key={label} className="chip" href={'#'+label.toLowerCase()}>{label} ↓</a>)}</nav>
+      </div>
+      <section id="bio" className="mb-16 md:mb-20">
+        <div
           className="prose dark:prose-invert max-w-none text-lg text-gray-700 dark:text-gray-300 space-y-6 bg-white dark:bg-gray-800 p-6 sm:p-10 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm"
         >
           <blockquote className="border-l-4 border-blue-500 pl-4 italic text-lg sm:text-xl text-blue-600 dark:text-blue-400 font-medium">
@@ -104,20 +94,20 @@ export default function AboutPage() {
               ))}
             </div>
           </div>
-        </motion.div>
+        </div>
       </section>
 
-      <section className="mb-16 md:mb-20">
+      <section id="skills" className="mb-16 md:mb-20">
         <div className="text-center mb-10">
           <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-3">Technical Skills</h2>
           <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            Every skill is linked to the projects where I have actually used it.
+            Explore the projects where I’ve used each skill.
           </p>
         </div>
         <SkillsGrid />
       </section>
 
-      <section className="mb-16 md:mb-20">
+      <section id="journey" className="mb-16 md:mb-20">
         <div className="text-center mb-10">
           <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-3">Academic &amp; Project Journey</h2>
           <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
@@ -127,7 +117,7 @@ export default function AboutPage() {
         <Timeline />
       </section>
 
-      <section className="mb-16 md:mb-20">
+      <section id="nepse" className="mb-16 md:mb-20">
         <div className="text-center mb-10">
           <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-3">NEPSE Approach</h2>
           <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
@@ -135,18 +125,14 @@ export default function AboutPage() {
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {NEPSE.philosophyPoints.map((point, idx) => (
-            <motion.div
+          {NEPSE.philosophyPoints.map((point) => (
+            <div
               key={point.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: Math.min(idx, 3) * 0.08 }}
               className="p-6 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700"
             >
               <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">{point.title}</h3>
               <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{point.desc}</p>
-            </motion.div>
+            </div>
           ))}
         </div>
         <p className="mt-6 text-sm text-gray-600 dark:text-gray-400 bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-900/40 rounded-xl p-4">
@@ -158,15 +144,11 @@ export default function AboutPage() {
       <section>
         <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-10 text-center">Core Interests</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {interests.map((interest, idx) => {
+          {interests.map((interest) => {
             const Icon = interest.icon;
             return (
-              <motion.div
+              <div
                 key={interest.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: Math.min(idx, 3) * 0.08 }}
                 className="p-6 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 text-center hover:-translate-y-2 transition-transform"
               >
                 <div className="w-12 h-12 mx-auto bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mb-4">
@@ -174,7 +156,7 @@ export default function AboutPage() {
                 </div>
                 <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">{interest.title}</h3>
                 <p className="text-gray-600 dark:text-gray-400 text-sm">{interest.desc}</p>
-              </motion.div>
+              </div>
             );
           })}
         </div>

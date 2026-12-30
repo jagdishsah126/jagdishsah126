@@ -60,8 +60,8 @@ Each core project in my universe corresponds to an orbital body in our solar sys
 | ♀️ **Venus** | **[Canteen (WRC Hostel PWA)](https://github.com/jagdishsah126/Canteen)** <br/> *(Crafted Daily Utility)* | Handcrafted offline-first Progressive Web App resolving monthly mess billing discrepancies for IOE WRC hostellers. | `Vanilla JS`, `Service Workers`, `PWA`, `CSS3` | [Repo](https://github.com/jagdishsah126/Canteen) • [Live App](https://canteen-wrc.vercel.app/) |
 | ♁ **Earth** | **[MD_File_Reader](https://github.com/jagdishsah126/MD_File_Reader)** <br/> *(Grounded Linux Native)* | Ultra-lightweight native Linux Markdown previewer consuming <25MB RAM, opening markdown files instantly from file manager. | `Python`, `Linux .desktop`, `GTK`, `Markdown` | [Repo](https://github.com/jagdishsah126/MD_File_Reader) |
 | ♂️ **Mars** | **[Insta_Analyzer_V1](https://github.com/jagdishsah126/Insta_Analyzer_V1)** <br/> *(Analytical Probe)* | Privacy-centric Chrome/Brave Manifest V3 extension computing follower/following differentials locally without credential leakage. | `JavaScript`, `Manifest V3`, `Chrome API` | [Repo](https://github.com/jagdishsah126/Insta_Analyzer_V1) |
-| ♃ **Jupiter** | **[Nepse_Data](https://github.com/DayaSah/Nepse_Data)** <br/> *(Giant Analytical Core)* | Private market screening dashboard analyzing broker turnover concentration, sector momentum, and smart money accumulation. | `Python`, `Streamlit`, `Pandas`, `NumPy` | [Repo](https://github.com/DayaSah/Nepse_Data) |
-| ♄ **Saturn** | **[My_Nepse_Diary](https://github.com/DayaSah/My_Nepse_Diary)** <br/> *(Ring of Records)* | Granular trading journal tracking entry/exit psychology, risk-reward ratios, and tax/broker commission analytics. | `Python`, `FastAPI`, `SQLite`, `Analytics` | [Repo](https://github.com/DayaSah/My_Nepse_Diary) |
+| ♃ **Jupiter** | **Nepse_Data** <br/> *(Giant Analytical Core)* | Private market screening dashboard analyzing broker turnover concentration, sector momentum, and smart money accumulation. | `Python`, `Streamlit`, `Pandas`, `NumPy` | Private |
+| ♄ **Saturn** | **My_Nepse_Diary** <br/> *(Ring of Records)* | Granular trading journal tracking entry/exit psychology, risk-reward ratios, and tax/broker commission analytics. | `Python`, `FastAPI`, `SQLite`, `Analytics` | Private |
 | ♅ **Uranus** | **[Nepal_Mobile_store](https://github.com/Jagdishsah/Nepal_Mobile_store)** <br/> *(Academic Genesis)* | Class 12 Capstone e-commerce simulation built at Prasadi Academy, marking my formative foundation in web programming. | `HTML5`, `CSS3`, `JavaScript`, `GitHub Pages` | [Repo](https://github.com/Jagdishsah/Nepal_Mobile_store) • [Live Demo](https://jagdishsah.github.io/Nepal_Mobile_store/) |
 | ♆ **Neptune** | **[Ask Her](https://github.com/jagdishsah126/merge-conflict-with-love)** <br/> *(Creative Outer Horizon)* | Playful coder-themed interactive web experience with evasive physics buttons, Web Audio API chimes, and confetti. | `HTML5`, `CSS Animations`, `Web Audio API` | [Repo](https://github.com/jagdishsah126/merge-conflict-with-love) • [Live Site](https://askher.jagdishsah.com.np/) |
 | 🪐 **Planet IX** | **[Linux_Data_Monitor](https://github.com/jagdishsah126/Linux_Data_Monitor)** <br/> *(Panel Telemetry)* | Measurement-only XFCE panel monitor for daily network data usage with per-application breakdown and 30-day history. | `Python`, `XFCE Genmon`, `SQLite`, `nethogs` | [Repo](https://github.com/jagdishsah126/Linux_Data_Monitor) |
@@ -227,10 +227,12 @@ alternate design is intentionally marked noindex, follow.
 
 The homepage uses a static constellation instead of a continuously running
 canvas. Catalogue counts are derived from the displayed data, and project
-search combines category and free-text filters. Contact prepares a local email
+search combines category, free-text and live-link filters. Project links use
+permanent IDs such as `/portfolio#project-26`. Contact prepares a local email
 draft or a copyable preview; the site does not send messages.
 
-Run with Node.js 24 and the lockfile:
+Use Node.js 24 and the checked-in lockfile.
+
 ```sh
 npm ci
 npm run lint

@@ -36,7 +36,7 @@ export interface CVData {
   education: Education[];
   experience: Experience[];
   skills: { category: string; items: string[] }[];
-  projects: { name: string; description: string; tech: string; url: string; liveUrl?: string }[];
+  projects: { name: string; description: string; tech: string; url?: string; liveUrl?: string }[];
   interests: string[];
   languages: { name: string; role: string; level: string }[];
   aiUsage: string[];
@@ -54,7 +54,7 @@ export const cvData: CVData = {
     github: PERSONAL.githubMain,
     linkedin: SOCIAL_LINKS.linkedin,
     summary:
-      'Computer Engineering (BCT) student at Tribhuvan University, IOE Western Regional Campus (WRC), Pokhara — currently in 3rd semester with zero backlogs. Roots in Bishnupur, Siraha; early childhood in Bardiya; +2 Science at Prasadi Academy (3.69 GPA) and SEE at Sagarmatha Higher Secondary School, Mirchaiya (3.65 GPA). I build autonomous NEPSE data pipelines, full-stack web applications and human-AI collaborative workflows. Strongest at Python and data analysis, with hands-on experience in Next.js, TypeScript, PostgreSQL and cloud databases.',
+      'Computer engineering student at IOE Western Regional Campus, Pokhara. I use Python and SQL to archive NEPSE transactions and build tools for market research. I also built an offline canteen billing app for hostel students and work with Next.js and TypeScript.',
   },
   education: EDUCATION.map((edu) => ({
     id: edu.id,
@@ -156,13 +156,11 @@ export const cvData: CVData = {
       name: 'Nepse_Data',
       description: 'Private market screening dashboard analyzing broker turnover, sector momentum and smart-money accumulation.',
       tech: 'Python, Streamlit, Pandas, NumPy',
-      url: 'https://github.com/DayaSah/Nepse_Data',
     },
     {
       name: 'My_Nepse_Diary',
       description: 'Granular NEPSE trading journal with risk-reward, tax and broker commission analytics.',
       tech: 'Python, FastAPI, SQLite',
-      url: 'https://github.com/DayaSah/My_Nepse_Diary',
     },
     {
       name: 'Nepal_Mobile_store',

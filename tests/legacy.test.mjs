@@ -41,17 +41,17 @@ const order = [...script.matchAll(/"https:\/\/([^"]+)"/g)].map(match => 'https:/
 function run(origin, path='/', search='', hash='', stored=null, userAgent='Mozilla/5.0') {
   let redirect, replaced, value=stored;
   runInNewContext(script, {
-    location:{origin,pathname:path,search,hash,replace(url){redirect=url;}},
+    location:{origin,hostname:new URL(origin).hostname,pathname:path,search,hash,replace(url){redirect=url;}},
     navigator:{userAgent}, URLSearchParams,
     sessionStorage:{getItem(){return value;},setItem(_,v){value=v;}},
     history:{state:null,replaceState(_state,_title,url){replaced=url;}}
   });
   return {redirect,replaced,value};
 }
-test('rotation script is byte-identical to original and excludes Glass', () => {
-  assert.equal(guardSha, '0c2f4d953ccf30387b6fe93f3a1b1c778b3dcb1e');
+test('rotation script is byte-identical to the deployed Nature-first version and excludes Glass', () => {
+  assert.equal(guardSha, '1c157873a5db5a1d0e2d42b09c1593e7c3e00c65');
   assert.equal(order.length,7);
-  assert.equal(order[6],'https://legacy.jagdishsah.com.np');
+  assert.deepEqual(order, ['nature','nocturne','workbench','legacy','swarm','postcard',''].map(sub=>'https://'+(sub ? sub+'.' : '')+'jagdishsah.com.np'));
   assert.ok(!order.some(x => x.includes('glass')));
 });
 test('all seven refresh handoffs preserve referral and hash; receiving origin consumes token', () => {
@@ -67,8 +67,15 @@ test('all seven refresh handoffs preserve referral and hash; receiving origin co
   }
 });
 test('direct visit, mobile zero token, crawler and inner routes remain unchanged', () => {
-  const legacy=order[6];
-  assert.equal(run(legacy).redirect,undefined);
+  const legacy=order[3];
+  const first=run(legacy);
+  assert.equal(first.redirect,undefined);
+  assert.equal(first.value,'4');
+  assert.equal(run(legacy,'/','','',first.value).redirect,order[4]+'/?r=5');
+  assert.equal(run(order[4],'/','?preview=1','','5').redirect,undefined);
+  assert.equal(run(legacy,'/','?r=7').value,'4');
+  assert.equal(run('https://glass.jagdishsah.com.np','/','','','2').redirect,undefined);
+  assert.equal(run('http://localhost:3000','/','','','2').redirect,undefined);
   assert.equal(run(legacy,'/','?r=0&ref=test','#top').replaced,'/?ref=test#top');
   assert.equal(run(legacy,'/portfolio','?r=1','#p','7').redirect,undefined);
   assert.equal(run(legacy,'/','','','7','Googlebot').redirect,undefined);
@@ -83,3 +90,18 @@ test('canonical alternate-design SEO policy is maintained', () => {
   }
   assert.ok(existsSync('public/images/og-legacy.jpg'));
 });
+
+test('selected project anchors, screenshots and demo correspond to the catalogue',()=>{
+  const hero=readFileSync('src/components/home/HeroSection.tsx','utf8');
+  for(const [id,title] of [['2','Canteen (WRC Hostel PWA)'],['24','The_Moon'],['26','NEPSE Floorsheet Archive Visual']]){
+    assert.equal(projects.find(p=>p.id===id)?.title,title)
+    assert.ok(hero.includes("'"+id+"'"))
+  }
+  for(const file of ['broker-flow.jpg','moon.jpg','canteen.gif']) assert.ok(existsSync('public/images/projects/'+file))
+})
+test('private analytics projects do not publish source links',()=>{
+ for(const id of ['5','6']) assert.ok(!projects.find(p=>p.id===id)?.githubUrl)
+ for(const repo of githubProfiles.flatMap(p=>p.repos)){
+   if(['Nepse_Data','My_Nepse_Diary'].includes(repo.name)) assert.ok(!repo.url)
+ }
+})

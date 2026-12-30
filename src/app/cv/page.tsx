@@ -12,7 +12,7 @@ export default function CVPage() {
   const { personalInfo, education, experience, skills, projects, interests, languages, aiUsage, careerDirection } = cvData;
 
   return (
-    <main className="legacy-cv min-h-screen bg-gray-50 dark:bg-gray-900 py-8 md:py-12 px-4 print:py-0 print:bg-white print:text-black">
+    <main className="resume min-h-screen bg-gray-50 dark:bg-gray-900 py-8 md:py-12 px-4 print:py-0 print:bg-white print:text-black">
       <div className="max-w-4xl mx-auto">
         <div className="flex justify-end mb-6 print:hidden">
           <button
@@ -27,7 +27,7 @@ export default function CVPage() {
 
         <div className="bg-white dark:bg-gray-800 shadow-xl print:shadow-none rounded-2xl print:rounded-none overflow-hidden border border-gray-200 dark:border-gray-700 print:border-none">
           {/* Header */}
-          <div className="bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 text-white p-6 sm:p-10 print:bg-white print:bg-none print:text-black print:border-b-2 print:border-gray-300">
+          <div className="resume-head bg-linear-to-r from-gray-900 via-gray-800 to-gray-900 text-white p-6 sm:p-10 print:bg-white print:text-black print:border-b-2 print:border-gray-300">
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-2 tracking-tight">{personalInfo.name}</h1>
             <h2 className="text-base sm:text-xl text-blue-400 print:text-gray-600 mb-6 font-medium">{personalInfo.title}</h2>
 
@@ -112,22 +112,22 @@ export default function CVPage() {
             </section>
 
             {/* Key Projects */}
-            <section>
+            <section className="project-history">
               <h2 className="text-sm font-bold text-gray-900 dark:text-white print:text-black mb-4 pb-2 border-b-2 border-gray-200 dark:border-gray-700 print:border-gray-300 uppercase tracking-wider">Featured Projects</h2>
-              <div className="space-y-4 text-sm">
+              <div className="resume-projects space-y-4 text-sm">
                 {projects.map((proj) => (
                   <div key={proj.name}>
                     <div className="flex flex-wrap justify-between items-baseline gap-1 mb-1">
-                      <h3 className="font-bold text-gray-900 dark:text-white print:text-black">{proj.name}</h3>
+                      <h3 className="font-bold text-gray-900 dark:text-white print:text-black">{proj.url?<a href={proj.url} target="_blank" rel="noopener noreferrer">{proj.name}</a>:proj.name}</h3>
                       <span className="text-blue-600 dark:text-blue-400 font-medium">{proj.tech}</span>
                     </div>
                     <p className="text-gray-700 dark:text-gray-300 print:text-black">
                       {proj.description}{' '}
-                      <a href={proj.url} className="text-blue-500 underline" target="_blank" rel="noopener noreferrer">{proj.url.replace('https://', '')}</a>
+                      {proj.url?<a href={proj.url} className="text-blue-700 dark:text-blue-300 underline" target="_blank" rel="noopener noreferrer">{proj.url.replace('https://', '')}</a>:<span>Private repository</span>}
                       {proj.liveUrl && (
                         <>
-                          {' · '}
-                          <a href={proj.liveUrl} className="text-blue-500 underline" target="_blank" rel="noopener noreferrer">Live</a>
+                          <span className="print:hidden"> · </span>
+                          <a href={proj.liveUrl} className="text-blue-700 dark:text-blue-300 underline" target="_blank" rel="noopener noreferrer">Live</a>
                         </>
                       )}
                     </p>

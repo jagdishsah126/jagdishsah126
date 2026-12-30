@@ -2,7 +2,7 @@ export interface Repo {
   name: string;
   description: string;
   language: string;
-  url: string;
+  url?: string;
   liveUrl?: string;
 }
 
@@ -173,13 +173,11 @@ export const githubProfiles: GitHubProfile[] = [
         name: 'Nepse_Data',
         description: 'Analyzing NEPSE data and market indicators through Python and APIs.',
         language: 'Python',
-        url: 'https://github.com/DayaSah/Nepse_Data',
       },
       {
         name: 'My_Nepse_Diary',
         description: 'Trading journal recording all NEPSE transactions and activity via Supabase.',
         language: 'Python',
-        url: 'https://github.com/DayaSah/My_Nepse_Diary',
       },
       {
         name: 'Floorsheet_cockroachlabs',

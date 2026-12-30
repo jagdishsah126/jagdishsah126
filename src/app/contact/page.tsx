@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Send, Globe, MessageSquare } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, FacebookIcon, InstagramIcon, WhatsAppIcon } from '@/components/icons/BrandIcons';
 import { useState } from 'react';
@@ -18,7 +17,7 @@ export default function ContactPage() {
       setStatus('Please enter your name, email and message.');
       return;
     }
-    setStatus('Email draft requested. Nothing is sent by this website; if your mail app did not open, copy the draft below.');
+    setStatus('Finish sending in your email app. If it didn’t open, copy the draft below.');
     window.location.href = draft.url;
   };
 
@@ -42,10 +41,7 @@ export default function ContactPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5 }}
+        <div
           className="lg:col-span-1 space-y-8"
         >
           <div className="bg-white dark:bg-gray-800 p-6 sm:p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700">
@@ -65,7 +61,7 @@ export default function ContactPage() {
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-green-50 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-full flex items-center justify-center shrink-0">
+                <div className="w-12 h-12 bg-green-50 dark:bg-green-900/30 text-green-800 dark:text-green-400 rounded-full flex items-center justify-center shrink-0">
                   <Phone size={24} />
                 </div>
                 <div>
@@ -74,7 +70,7 @@ export default function ContactPage() {
                     {PERSONAL.phone}
                   </a>
                   <div className="flex flex-wrap items-center gap-3 mt-1">
-                    <a href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className="text-xs text-green-600 dark:text-green-400 hover:underline flex items-center gap-1">
+                    <a href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className="text-xs text-green-800 dark:text-green-400 hover:underline flex items-center gap-1">
                       <WhatsAppIcon className="w-3.5 h-3.5" /> WhatsApp
                     </a>
                     <a href="viber://chat?number=%2B9779702406668" className="text-xs text-purple-600 dark:text-purple-400 hover:underline flex items-center gap-1">
@@ -149,7 +145,7 @@ export default function ContactPage() {
                   href={SOCIAL_LINKS.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 bg-green-50 dark:bg-green-900/20 text-green-600 hover:bg-green-600 hover:text-white rounded-full flex items-center justify-center transition-all shadow-sm"
+                  className="w-10 h-10 bg-green-50 dark:bg-green-900/20 text-green-800 hover:bg-green-600 hover:text-white rounded-full flex items-center justify-center transition-all shadow-sm"
                   aria-label="WhatsApp"
                 >
                   <WhatsAppIcon className="w-5 h-5" />
@@ -166,12 +162,9 @@ export default function ContactPage() {
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5 }}
+        <div
           className="lg:col-span-2"
         >
           <div className="bg-white dark:bg-gray-800 p-6 sm:p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 h-full">
@@ -226,7 +219,7 @@ export default function ContactPage() {
                   rows={5}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all resize-none dark:text-white"
+                  className="w-full px-4 py-3 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all resize-y dark:text-white"
                   placeholder="Tell me about your project or message..."
                 ></textarea>
               </div>
@@ -251,7 +244,7 @@ export default function ContactPage() {
               )}
             </form>
           </div>
-        </motion.div>
+        </div>
       </div>
     </main>
   );

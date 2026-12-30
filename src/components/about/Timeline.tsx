@@ -1,6 +1,3 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import { JOURNEY } from '@/data/site';
 
 export default function Timeline() {
@@ -14,11 +11,7 @@ export default function Timeline() {
           const alignRight = index % 2 === 1;
           return (
             <li key={item.title} className="relative">
-              <motion.div
-                initial={{ opacity: 0, x: alignRight ? 30 : -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: Math.min(index, 4) * 0.08 }}
+              <div
                 className={`relative pl-12 md:pl-0 md:w-1/2 ${
                   alignRight ? 'md:ml-auto md:pl-10' : 'md:pr-10'
                 }`}
@@ -31,7 +24,7 @@ export default function Timeline() {
                 />
                 <div className="p-6 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-md transition-shadow">
                   <div className="flex flex-wrap items-center gap-2 mb-3">
-                    <span className="inline-block py-1 px-3 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-sm font-semibold">
+                    <span className="inline-block py-1 px-3 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-400 text-sm font-semibold">
                       {item.period}
                     </span>
                     <span className="inline-block py-1 px-2.5 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 text-xs font-medium">
@@ -43,7 +36,7 @@ export default function Timeline() {
                     {item.institution ? `${item.institution} · ${item.location}` : item.location}
                   </p>
                   {item.score && (
-                    <p className="text-sm font-semibold text-blue-600 dark:text-blue-400 mb-2">{item.score}</p>
+                    <p className="text-sm font-semibold text-blue-800 dark:text-blue-400 mb-2">{item.score}</p>
                   )}
                   <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm mb-3">
                     {item.description}
@@ -56,7 +49,7 @@ export default function Timeline() {
                     ))}
                   </ul>
                 </div>
-              </motion.div>
+              </div>
             </li>
           );
         })}
