@@ -110,6 +110,14 @@ export default function HomeTab({ onSelectProject }: HomeTabProps) {
             ✦ Interactive Orbital Canvas • {PORTFOLIO_DATA.planets.length} Planets • {PORTFOLIO_DATA.moons.length} Moons • Halley&apos;s Comet ✦
           </span>
         </div>
+        <details className="mx-auto my-3 max-w-3xl px-4 text-sm text-cyan-100">
+          <summary className="cursor-pointer py-3">Browse all projects as a list</summary>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {ALL_PROJECT_BODIES.map(project => <li key={project.id}>
+              <button className="py-2 text-left underline" onClick={() => onSelectProject(project)}>{project.name}</button>
+            </li>)}
+          </ul>
+        </details>
         <CosmicCanvas onSelectProject={onSelectProject} />
       </section>
 

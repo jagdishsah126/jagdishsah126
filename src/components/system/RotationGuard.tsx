@@ -1,34 +1,28 @@
-/**
- * Keep the same guard on all seven portfolio sites. Glass is independent.
- * The first visit stays on the requested site (main's middleware starts phones
- * on legacy with r=0). Subsequent homepage loads rotate in the order below.
- * Keep main immediately before legacy so desktop and mobile follow the same cycle.
- *
- * sessionStorage is scoped to one tab and origin. Pass a one-based position in
- * ?r= across origins, consume it before paint and keep the remaining URL intact.
- */
+// Shared by the seven rotating sites. Main hands off to Nature on fresh
+// visits and comes last so refreshing the space edition restarts the cycle.
 const SCRIPT = `(function () {
   try {
     if (location.pathname !== "/") return;
 
     var ua = navigator.userAgent || "";
-    if (/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|pinterest|whatsapp|linkedinbot|google-inspectiontool|headlesschrome|curl|wget|python-requests|axios|node-fetch|go-http-client/i.test(ua)) return;
+    if (/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|pinterest|whatsapp|linkedinbot|google-inspectiontool|go-http-client/i.test(ua)) return;
 
     var ORDER = [
-      "https://swarm.jagdishsah.com.np",
-      "https://postcard.jagdishsah.com.np",
       "https://nature.jagdishsah.com.np",
       "https://nocturne.jagdishsah.com.np",
       "https://workbench.jagdishsah.com.np",
-      "https://jagdishsah.com.np",
-      "https://legacy.jagdishsah.com.np"
+      "https://legacy.jagdishsah.com.np",
+      "https://swarm.jagdishsah.com.np",
+      "https://postcard.jagdishsah.com.np",
+      "https://jagdishsah.com.np"
     ];
     var current = ORDER.indexOf(location.origin);
     if (current === -1) return;
 
-    var key = "__rot";
+    var key = "__rotNature";
     var params = new URLSearchParams(location.search);
     var incoming = params.get("r");
+    if (location.hostname === "swarm.jagdishsah.com.np" && params.has("preview")) return;
     var stored = null;
     try { stored = sessionStorage.getItem(key); } catch (e) {}
 
@@ -48,8 +42,8 @@ const SCRIPT = `(function () {
     }
 
     if (!valid(stored)) {
-      // A direct visit to the first site already counts as its turn.
-      sessionStorage.setItem(key, current === 0 ? "1" : "0");
+      // A direct visit to any edition already counts as its turn.
+      sessionStorage.setItem(key, String(current + 1));
       return;
     }
 
