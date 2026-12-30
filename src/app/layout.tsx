@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import RotationGuard from "../components/system/RotationGuard";
 import "./workbench.css";
 import "./collection.css";
 import { Frame } from "@/components/workbench/Frame";
@@ -171,6 +172,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <RotationGuard />
+      </head>
       <body>
         <script
           type="application/ld+json"
