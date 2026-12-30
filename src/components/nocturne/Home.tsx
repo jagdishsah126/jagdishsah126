@@ -52,6 +52,7 @@ export default function Home() {
             <a className="letter" href="#selected">
               Explore my work <ArrowRight size={17} />
             </a>
+            <Link href="/cv/">View CV <ArrowUpRight size={16} /></Link>
             <Link href="/about/">
               My story <ArrowUpRight size={16} />
             </Link>
@@ -88,6 +89,7 @@ export default function Home() {
                   <Link href={"/projects/#" + item.id}>{item.title}</Link>
                 </h3>
                 <p>{item.about}</p>
+                {item.id === "floorsheet-visual" && <Link className="inkLink" href="/topics/nepse-tools/my-tools/">Read how I use the charts →</Link>}
                 {project?.liveUrl && (
                   <a href={project.liveUrl}>
                     Open live <ArrowUpRight size={16} />
