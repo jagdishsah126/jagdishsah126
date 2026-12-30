@@ -29,6 +29,7 @@ export default function HeroSection() {
           <p className="mt-4 max-w-xl mx-auto lg:mx-0 text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed italic">
             &ldquo;{PERSONAL.motto}&rdquo;
           </p>
+          <a href="https://nature.jagdishsah.com.np/projects/" className="mt-4 inline-block underline underline-offset-4">Browse project screenshots and case notes →</a>
           <div className="mt-7 flex flex-wrap gap-3 justify-center lg:justify-start">
             <Link href="/portfolio" className="inline-flex items-center justify-center min-h-12 px-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-colors">Explore Portfolio</Link>
             <Link href="/cv" className="inline-flex items-center justify-center min-h-12 px-6 border border-blue-600 text-blue-700 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/30 font-semibold rounded-xl transition-colors">View My CV</Link>
