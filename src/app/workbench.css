@@ -658,7 +658,7 @@ html:has(dialog[open]) {
     gap: 8px;
   }
   .post .desk {
-    width: min(98%, 440px);
+    width: min(88%, 320px); margin-inline:auto;
   }
   .post .desk figcaption small,
   .post .desk figcaption a {

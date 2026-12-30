@@ -93,6 +93,11 @@ export default function Home() {
                   <Link href={"/projects/#" + item.id}>{item.title}</Link>
                 </h3>
                 <p>{item.about}</p>
+                <p><strong>Try it </strong>{item.id === "floorsheet-visual"
+                  ? "Choose a stock and compare cumulative net shares across brokers over the same dates."
+                  : item.id === "canteen-pwa"
+                  ? "Compare a day’s meal choices with the monthly bill. The ledger works offline."
+                  : "Move through the six scenes at your own pace and watch the light change."}</p>
                 {project?.liveUrl && (
                   <a href={project.liveUrl}>
                     Open live <ArrowUpRight size={16} />
