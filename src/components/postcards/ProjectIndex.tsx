@@ -16,8 +16,8 @@ import {
 } from "lucide-react";
 import { ALL_PROJECT_BODIES } from "../../data/portfolioData";
 import type { ProjectCategory } from "../../types";
-import brokerFlow from "../../../profile/broker-flow.jpg";
-import moon from "../../../profile/moon.jpg";
+import { previewFor } from "../../data/previews";
+
 
 const categories: Record<ProjectCategory, string> = {
   data: "Markets",
@@ -27,20 +27,6 @@ const categories: Record<ProjectCategory, string> = {
   extension: "Extensions",
   academic: "Coursework",
 };
-
-const previews = new Map([
-  [
-    "floorsheet-visual",
-    {
-      image: brokerFlow,
-      alt: "Cumulative shares by broker over 60 trading days",
-    },
-  ],
-  [
-    "the-moon",
-    { image: moon, alt: "Opening scene of the interactive poem The Lit Side" },
-  ],
-]);
 
 function tilt(event: PointerEvent<HTMLButtonElement>) {
   if (
@@ -237,7 +223,7 @@ export default function ProjectIndex({
           {visible.map((p) => {
             const [tile, subject, wildlife] = scenes[p.id] ?? [17, "Butterfly"];
             const active = p.id === open;
-            const preview = previews.get(p.id);
+            const preview = previewFor(p);
             return (
               <div className="entry" key={p.id}>
                 <button
@@ -316,12 +302,10 @@ export default function ProjectIndex({
                     )}
                   </div>
                   {active && preview && (
-                    <Image
-                      className="preview"
-                      src={preview.image}
-                      alt={preview.alt}
-                      sizes="(max-width: 760px) 90vw, 320px"
-                    />
+                    <a className="preview" href={preview.src} target="_blank" rel="noopener noreferrer">
+                      <Image src={preview.src} width={preview.width} height={preview.height} unoptimized alt={preview.alt} />
+                      <span>Full screenshot ↗</span>
+                    </a>
                   )}
                 </div>
               </div>

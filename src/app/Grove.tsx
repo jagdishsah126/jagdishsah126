@@ -71,9 +71,10 @@ export default function Grove() {
             apps for hostel life, and the occasional interactive poem.
           </p>
           <div className="trails">
-            <a className="pill" href="#work">
+            <a className="pill" href="#selected">
               Explore my work <ArrowDown size={18} />
             </a>
+            <Link className="cv-shortcut" href="/cv/">View CV <ArrowUpRight size={16} /></Link>
             <Link href="/about/" aria-label="My story — About Jagdish Sah">
               <span>
                 <Image src={portrait} alt="" sizes="100px" />

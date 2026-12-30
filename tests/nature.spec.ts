@@ -312,3 +312,19 @@ test("the woodland extends behind page margins, cards, forms and the footer", as
   await page.emulateMedia({ media: "print" });
   expect(await page.evaluate(() => getComputedStyle(document.body, "::before").backgroundImage)).toBe("none");
 });
+
+test("showcase links, public screenshots and cover-only fallbacks", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".cv-shortcut")).toHaveAttribute("href", "/cv/");
+  await expect(page.locator("#selected img")).toHaveCount(3);
+  for (const p of ALL_PROJECT_BODIES) {
+    await page.locator("#" + p.id).click();
+    const screenshot = page.locator("#details-" + p.id + " .preview img");
+    if (!p.liveUrl || p.privateSource || p.liveUrl.startsWith("https://github.com/")) {
+      await expect(screenshot).toHaveCount(0);
+    } else {
+      await screenshot.scrollIntoViewIfNeeded();
+      await screenshot.evaluate((img: HTMLImageElement) => img.decode());
+    }
+  }
+});

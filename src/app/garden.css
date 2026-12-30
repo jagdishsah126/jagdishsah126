@@ -232,3 +232,16 @@ body:has(.universe) :is(.site-end, .masthead) { display: none; }
   #work .caption { font-size:1.35rem; }
   #work .filters { gap:2px; }
 }
+.showcase { padding-top:clamp(36px,6vw,76px); }
+.examples { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; margin-top:26px; }
+.examples article { display:flex; flex-direction:column; background:var(--stock); border:1px solid var(--rule); border-radius:18px; padding:12px; }
+.examples img { width:100%; height:auto; border-radius:10px; }
+.examples h3 { font-size:clamp(1.35rem,2vw,1.85rem); margin:20px 8px 10px; }
+.examples p { flex:1; margin:0 8px 14px; line-height:1.65; color:var(--muted); }
+.examples .text-link { margin:0 8px; }
+#work .preview { flex-shrink:0; border:0; box-shadow:none; font-weight:600; font-size:.9rem; }
+#work .preview img { width:100%; height:auto; border-radius:10px; margin-bottom:10px; }
+@media(max-width:760px) {
+  .examples {grid-template-columns:1fr;}
+  #work .preview {display:block;}
+}

@@ -7,7 +7,7 @@ const postcard = "https://postcard.jagdishsah.com.np";
 const nature = "https://nature.jagdishsah.com.np";
 const nocturne = "https://nocturne.jagdishsah.com.np";
 const workbench = "https://workbench.jagdishsah.com.np";
-const cycle = [swarm, postcard, nature, nocturne, workbench, main, legacy];
+const cycle = [nature, nocturne, workbench, legacy, swarm, postcard, main];
 const desktop = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/136.0 Safari/537.36";
 
 // Exercise the production head script with real per-origin sessionStorage. Serve
@@ -57,7 +57,7 @@ test("a direct postcard visit stays put and a new tab starts independently", asy
   await serveGuard(page);
   await page.goto(postcard);
   await expect(page).toHaveURL(postcard + "/");
-  await refreshTo(page, swarm + "/");
+  await refreshTo(page, main + "/");
   const second = await context.newPage();
   await serveGuard(second);
   await second.goto(postcard);
@@ -70,9 +70,9 @@ test("mobile's legacy entry, old step values, and inner pages are handled safely
   const visits = await serveGuard(page);
   await page.goto(legacy + "/?r=0&ref=mobile");
   await expect(page).toHaveURL(legacy + "/?ref=mobile");
-  await refreshTo(page, swarm + "/?ref=mobile");
-  await refreshTo(page, postcard + "/?ref=mobile");
-  for (const site of [nature, nocturne, workbench, main, legacy]) {
+  await refreshTo(page, nature + "/?ref=mobile");
+
+  for (const site of cycle.slice(1)) {
     await refreshTo(page, site + "/?ref=mobile");
   }
   const before = visits.length;
@@ -101,7 +101,7 @@ test("Glass and preview hosts do not redirect to production", async ({ page }) =
   for (const url of ["https://postcard-preview.example/", "https://glass.jagdishsah.com.np/"]) {
     await page.goto(url);
     await refreshTo(page, url);
-    expect(await page.evaluate(() => sessionStorage.getItem("__rot"))).toBeNull();
+    expect(await page.evaluate(() => sessionStorage.getItem("__rotNature"))).toBeNull();
   }
 });
 
@@ -111,16 +111,16 @@ test.describe("crawlers", () => {
     await serveGuard(page);
     await page.goto(postcard);
     await refreshTo(page, postcard + "/");
-    expect(await page.evaluate(() => sessionStorage.getItem("__rot"))).toBeNull();
+    expect(await page.evaluate(() => sessionStorage.getItem("__rotNature"))).toBeNull();
   });
 });
 
 test("revisiting the primary address in one tab advances its own counter", async ({ page }) => {
   await serveGuard(page);
   await page.goto(main);
-  await refreshTo(page, swarm + "/");
+  await refreshTo(page, nature + "/");
   await page.goto(main, { waitUntil: "commit" });
-  await expect(page).toHaveURL(postcard + "/");
+  await expect(page).toHaveURL(nocturne + "/");
 });
 
 test("new designs stay on their own address on first visit", async ({ page }) => {
@@ -128,6 +128,6 @@ test("new designs stay on their own address on first visit", async ({ page }) =>
   for (const site of [nature, nocturne, workbench]) {
     await page.goto(site + "/?ref=direct#work");
     await expect(page).toHaveURL(site + "/?ref=direct#work");
-    await refreshTo(page, swarm + "/?ref=direct#work");
+    await refreshTo(page, cycle[cycle.indexOf(site) + 1] + "/?ref=direct#work");
   }
 });
