@@ -31,7 +31,7 @@
   .journey-stops .habitat {border-radius:14px; aspect-ratio:1.5;}
   .journey-stop {scroll-margin-top:18px; border:0; margin-bottom:20px; background:var(--stock); padding:clamp(20px,3vw,42px); border-radius:20px;}
   .journey-stop:target {box-shadow:0 0 0 2px #779452;}
-  .next-stop {width:fit-content; margin:24px 0 0 auto; display:flex; align-items:center; gap:10px; font-size:.9rem; font-weight:650; min-height:44px; padding:0 18px; border-radius:40px; background:#deedbb;}
+  .next-stop {width:fit-content; margin:24px 0 0 auto; display:flex; align-items:center; gap:10px; font-size:.9rem; font-weight:650; min-height:44px; padding:0 18px; border-radius:40px; background:#295239;}
   .page-intro.notebook {--slice:50%; --spread:1060px; padding-right:50%;}
   .notebook::after {background:linear-gradient(90deg,#031a13ed,#031a13cd 49%,transparent 70%);}
   .shelf {display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:24px; margin-top:32px;}
@@ -48,14 +48,14 @@
   .inside .cv {max-width:1060px;}
   .lake {--slice:100%; --spread:1250px; padding:clamp(26px,3vw,42px);}
   .lake::after {background:linear-gradient(90deg,#041d16f5,#041d16c9 63%,#041d1622);}
-  .lake .pill {background:#def1a1; color:var(--ink);}
-  .lake .pill:hover {background:white; color:var(--ink);}
+  .lake .pill {background:#def1a1; color:#08251b;}
+  .lake .pill:hover {background:#b7db82; color:#08251b;}
   .lake .cv-actions {border-color:#ffffff50; margin-bottom:22px; padding-bottom:14px;}
   .lake .cv-heading > div {max-width:64%;}
   .lake .cv-heading img {border:5px solid var(--stock); border-radius:70px 70px 12px 12px;}
   .cv-nav {display:flex; gap:8px; flex-wrap:wrap; margin:22px 0;}
-  .cv-nav a {padding:10px 18px; background:#dfeaca; font-size:.9rem; font-weight:650; border-radius:40px;}
-  .cv-nav a:hover {background:var(--ink); color:white;}
+  .cv-nav a {padding:10px 18px; background:#27503c; font-size:.9rem; font-weight:650; border-radius:40px;}
+  .cv-nav a:hover {background:#385f46; color:var(--accent);}
   .cv section {padding:clamp(20px,3vw,40px); margin-top:20px; border:none; background:var(--stock); border-radius:20px; scroll-margin-top:16px;}
   .cv section:target {box-shadow:0 0 0 2px #779452;}
   .cv-work .cv-item {display:flow-root;}
@@ -100,3 +100,83 @@
   .journey-stops strong {font-size:.82rem;}
 }
 @media print { .chapter {display:none;} }
+
+/* The page canvas and all reading surfaces share one screen palette.
+   Keep the paper palette for printing and the planetarium's own sky. */
+@media screen {
+  :root:not(:has(.universe)) {
+    color-scheme: dark;
+    --paper: #06231c;
+    --stock: #10382eee;
+    --ink: #f5f6de;
+    --muted: #c2d7c8;
+    --accent: #dbefa3;
+    --petal: #ff9077;
+    --rule: #b5dea449;
+    --focus: #ffda72;
+    scrollbar-color: #659778 var(--paper);
+  }
+
+  body:not(:has(.universe)) {
+    isolation: isolate;
+    background: var(--paper);
+  }
+
+  body:not(:has(.universe))::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+      linear-gradient(90deg, transparent, #021e18b8 max(5%, 50% - 560px) min(95%, 50% + 560px), transparent),
+      linear-gradient(#011a15ad, transparent 26% 76%, #011a1599),
+      url(/woodland.webp) center / 100% 100% no-repeat;
+  }
+
+  ::selection { color: #09281b; background: #d6eca0; }
+  .skip-link, .masthead[data-home=false] .pill, .inside .pill {
+    color: #0a2c20;
+    background: var(--accent);
+  }
+  .masthead[data-home=false] .pill:hover, .inside .pill:hover {
+    color: #0a2c20;
+    background: #b3dc83;
+  }
+  .masthead, .latest, .site-end, .cv-actions { border-color: var(--rule); }
+  .sheet .signoff::before, .sheet .latest::before { filter: drop-shadow(0 4px 7px #001d17); }
+  .sheet :is(.journey-stop, .book, .cv section, .entry-title, .project-details, .contact form) {
+    box-shadow: inset 0 0 0 1px #b3e3a938, 0 8px 28px #00150f55;
+  }
+  .sheet :is(.journey-stop, .cv section):target { outline: 2px solid #92bb69; }
+  .journey-photo, .journey-prints button, .photo-viewer { background: #214e3e; }
+  .contact form { border-radius: 20px; }
+  .contact :is(input, textarea) {
+    color: var(--ink);
+    background: #061f1ab5;
+    border-color: #80a795;
+    border-radius: 8px;
+  }
+  .contact :is(input, textarea)::placeholder { color: var(--muted); }
+  .reading article {
+    padding: clamp(18px, 3vw, 40px);
+    margin-top: 12px;
+    background: #06271fdb;
+    border-radius: 22px;
+    border: 1px solid var(--rule);
+  }
+  .reading .chapter { margin-top: 0; }
+  .sheet :is(.next-stop,.cv-nav a):hover { background: #386445; color: var(--accent); }
+  .journey-stop h2::after { background: #a9cf76; }
+}
+@media screen and (max-aspect-ratio: 6/5) {
+  body:not(:has(.universe))::before {
+    background:
+      linear-gradient(#031f19b8, #031f19c2),
+      url(/woodland.webp) 8% center / cover no-repeat;
+  }
+}
+@media screen and (max-width: 620px) {
+  .masthead[data-home=false] nav .pill { background: transparent; color: var(--ink); }
+  .masthead[data-home=false] nav .pill:is(:hover,[aria-current]) { background: transparent; color: var(--accent); }
+}

@@ -91,8 +91,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#102f23",
-  colorScheme: "light",
+  themeColor: "#06231c",
+  colorScheme: "dark",
 };
 
 const jsonLd = {

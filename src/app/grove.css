@@ -41,7 +41,7 @@
 .trails { gap:30px; margin-top:34px; flex-wrap:wrap; }
 .trails a { gap:10px; min-height:50px; font-size:.94rem; font-weight:650; }
 .grove .trails .pill { padding:0 23px; gap:15px; background:var(--accent); color:#132e1e; text-shadow:none; }
-.grove .trails .pill:hover { background:var(--cream); }
+.grove .trails .pill:hover { background:#c1df84; }
 .trails span { width:38px; height:38px; border-radius:50%; overflow:hidden; border:1.5px solid var(--cream); position:relative; }
 .trails img { position:absolute; width:240%; max-width:none; left:50%; top:50%; transform:translate(-53%,-31%); }
 .grove-controls { position:absolute; bottom:max(32px,env(safe-area-inset-bottom)); width:100%; justify-content:space-between; }
@@ -50,7 +50,7 @@
 .listen[aria-pressed=true] { color:var(--accent); }
 .light { padding:3px; }
 .light button { border-radius:50%; width:44px; height:44px; display:grid; place-items:center; }
-.light button[aria-pressed=true] { background:var(--cream); color:#133324; }
+.light button[aria-pressed=true] { background:var(--lime); color:#133324; }
 @media (prefers-reduced-motion:no-preference) {
   .greeting > * { animation:emerge .85s both; }
   .greeting h1 { animation-delay:.1s; }

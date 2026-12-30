@@ -290,3 +290,25 @@ test("illustrated trail, topic covers and CV links work on a phone", async ({ pa
   await page.emulateMedia({ media: "print" });
   await expect(page.locator(".cv-art:visible, .cv-nav:visible")).toHaveCount(0);
 });
+
+test("the woodland extends behind page margins, cards, forms and the footer", async ({ page }) => {
+  for (const [path, surface] of [
+    ["/", ".site-end"],
+    ["/projects/", ".entry-title"],
+    ["/about/", ".journey-stop"],
+    ["/topics/", ".book"],
+    ["/topics/life/", ".reading article"],
+    ["/cv/", "#education"],
+    ["/contact/", ".contact form"],
+    ["/missing/", ".page-intro"],
+  ]) {
+    await page.goto(path);
+    const trees = await page.evaluate(() => getComputedStyle(document.body, "::before").backgroundImage);
+    expect(trees).toContain("woodland.webp");
+    const bg = await page.locator(surface).first().evaluate(el => getComputedStyle(el).backgroundColor);
+    expect(bg).toMatch(/^rgba?\((0|[1-9][0-9]?), /);
+  }
+  await page.goto("/cv/");
+  await page.emulateMedia({ media: "print" });
+  expect(await page.evaluate(() => getComputedStyle(document.body, "::before").backgroundImage)).toBe("none");
+});
