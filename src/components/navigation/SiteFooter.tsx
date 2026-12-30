@@ -20,9 +20,9 @@ export default function SiteFooter() {
     <footer className="site-end sheet no-print" id="write">
       <div className="signoff">
         <div>
-          <p className="kicker">Return address · {personal.hometown}</p>
+          <p className="kicker">Rooted in {personal.hometown}</p>
           <h2 className="display">
-            Write <em>back.</em>
+            Get in <em>touch.</em>
           </h2>
         </div>
         <div>

@@ -11,7 +11,7 @@ export default function JourneyTab() {
     <>
       <header className="page-intro about-intro">
         <div>
-          <p className="kicker">About Jagdish Sah</p>
+          <p className="kicker">My roots · About Jagdish Sah</p>
           <h1 className="display">
             My journey <em>through Nepal</em>
           </h1>

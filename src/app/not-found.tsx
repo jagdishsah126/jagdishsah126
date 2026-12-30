@@ -11,9 +11,9 @@ export default function NotFound() {
   return (
     <div className="sheet inside">
       <div className="page-intro">
-        <p className="kicker">404 · Return to sender</p>
+        <p className="kicker">404 · Off the trail</p>
         <h1 className="display">
-          Address <em>unknown</em>
+          A hidden <em>path</em>
         </h1>
         <p>
           I couldn’t find that page. Try the project index or take a detour through the planetarium.

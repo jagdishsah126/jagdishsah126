@@ -21,6 +21,7 @@ export default function Masthead() {
   return (
     <header
       className="masthead sheet no-print"
+      data-home={pathname === "/"}
       id="top"
       onKeyDown={(event) => {
         if (open && event.key === "Escape") {
@@ -33,17 +34,32 @@ export default function Masthead() {
       }}
     >
       <Link className="wordmark" href="/" onClick={() => setOpen(false)}>
-        <svg viewBox="0 0 60 44" width="54" aria-hidden="true">
-          <circle cx="38" cy="13" r="11" fill="var(--red)" />
-          <path fill="currentColor" d="M0 36 15 15l5 3L28 5l13 20 5-7 14 18Z" />
+        <svg aria-hidden="true" viewBox="0 0 44 48" width="38">
           <path
-            fill="var(--paper)"
-            d="m9 29 6-11 5 4 8-13 8 14-7-7 1 6-4-3-6 8-5-5Zm32 3 5-11 7 10-7-6Z"
+            d="M21 46Q19 24 31 13M23 38Q15 28 9 26M24 29Q31 24 38 24"
+            stroke="currentColor"
+            fill="none"
+            strokeWidth="1.8"
           />
-          <path stroke="currentColor" strokeWidth="2" d="M4 40h49" />
+          <path
+            fill="currentColor"
+            d="M21 35Q6 37 2 20Q18 20 21 35M24 29Q32 15 44 20Q38 32 24 29M20 23Q8 19 12 5Q23 10 20 23"
+          />
+          {[0, 72, 144, 216, 288].map((a) => (
+            <ellipse
+              key={a}
+              transform={"rotate(" + a + " 31 12)"}
+              cx="31"
+              cy="6"
+              rx="4.7"
+              ry="6"
+              fill="var(--petal)"
+            />
+          ))}
+          <circle cx="31" cy="12" r="3.3" fill="#ffda73" />
         </svg>
         <span>
-          Postcards <em>from Nepal</em>
+          Forest <em>Notes</em>
         </span>
       </Link>
       <button

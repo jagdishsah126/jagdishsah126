@@ -30,8 +30,8 @@ export default function TopicsPage() {
       />
       <JsonLd data={topicItemList(TOPICS)} />
       <header className="page-intro">
-        <p className="kicker">Notes from Pokhara</p>
-        <h1 className="display">Writing</h1>
+        <p className="kicker">Writing from Pokhara</p>
+        <h1 className="display">Field <em>notes</em></h1>
         <p>
           Notes on building software, reading Nepal’s stock market, and growing up between Siraha
           and Pokhara.

@@ -126,9 +126,10 @@ export default function ProjectIndex({ standalone = false }: { standalone?: bool
 
   return (
     <section id="work" aria-labelledby="project-heading">
+      <p className="kicker garden-title">Things I’ve built</p>
       <div className="index-title">
         <Heading id="project-heading" className="display">
-          Project index <sup aria-hidden="true">{projects.length}</sup>
+          Project <em>garden</em> <sup aria-hidden="true">{projects.length}</sup>
         </Heading>
         <button className="shuffle" onClick={surprise} disabled={!visible.length}>
           <Shuffle size={17} /> Surprise me

@@ -11,11 +11,11 @@ export const dynamicParams = false;
 const titles = new Map<string, string>([
   ["home", PORTFOLIO_DATA.personal.name],
   ["about", "My journey through Nepal"],
-  ["projects", "Project index"],
+  ["projects", "Project garden"],
   ["spaces", "Digital spaces"],
   ["cv", "Curriculum vitae"],
   ["contact", "Send a note"],
-  ["topics", "Writing"],
+  ["topics", "Field notes"],
   ["nepse", "NEPSE research"],
   ...TOPICS.map(({ slug, title }) => [slug, title] as const),
 ]);
@@ -30,8 +30,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ sec
   if (!title) return new Response(null, { status: 404 });
 
   // The OG renderer decodes JPEG and PNG, while the website uses WebP.
-  const lake = await sharp(path.join(process.cwd(), "public", "phewa.webp"))
-    .resize(1104)
+  const forest = await sharp(path.join(process.cwd(), "public", "grove.webp"))
+    .resize(1104, 368, { position: "centre" })
     .jpeg({ quality: 92 })
     .toBuffer();
   return new ImageResponse(
@@ -42,8 +42,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ sec
         display: "flex",
         flexDirection: "column",
         padding: "32px 48px",
-        background: "#f8f4e9",
-        color: "#122f38",
+        background: "#f6f5e9",
+        color: "#163e2d",
       }}
     >
       <div
@@ -51,12 +51,12 @@ export async function GET(_request: Request, { params }: { params: Promise<{ sec
           display: "flex",
           justifyContent: "space-between",
           fontSize: 26,
-          color: "#b4371f",
+          color: "#466630",
           borderBottom: "2px solid #122f38",
           paddingBottom: 15,
         }}
       >
-        <span>Postcards from Nepal</span>
+        <span>Forest Notes</span>
         <span>{section === "home" ? "Pokhara, Nepal" : PORTFOLIO_DATA.personal.name}</span>
       </div>
       <div
@@ -72,10 +72,10 @@ export async function GET(_request: Request, { params }: { params: Promise<{ sec
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element -- This is rendered to PNG, outside the browser. */}
       <img
-        src={`data:image/jpeg;base64,${lake.toString("base64")}`}
+        src={`data:image/jpeg;base64,${forest.toString("base64")}`}
         width="1104"
         height="368"
-        alt="Phewa Lake"
+        alt="Himalayan forest"
       />
     </div>,
     { width: 1200, height: 630 },

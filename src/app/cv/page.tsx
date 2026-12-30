@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     description:
       "Computer Engineering undergraduate at TU IOE WRC Pokhara, NEPSE data analyst, and builder of autonomous pipelines.",
     url: "https://jagdishsah.com.np/cv/",
-    siteName: "Postcards from Nepal",
+    siteName: "Forest Notes",
     type: "profile",
     images: [ogImage("cv", "Curriculum Vitae — Jagdish Sah, Computer Engineering at IOE WRC")],
   },

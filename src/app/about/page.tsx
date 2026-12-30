@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     description:
       "Roots in Bishnupur, Siraha, +2 Science at Prasadi Academy, and Computer Engineering at IOE WRC Pokhara.",
     url: "https://jagdishsah.com.np/about/",
-    siteName: "Postcards from Nepal",
+    siteName: "Forest Notes",
     type: "profile",
     images: [ogImage("about", "About Jagdish Sah — from Siraha to IOE WRC Pokhara")],
   },

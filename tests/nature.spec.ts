@@ -2,13 +2,13 @@ import { expect, test } from "@playwright/test";
 import { ALL_PROJECT_BODIES, PORTFOLIO_DATA } from "../src/data/portfolioData";
 import { TOPICS } from "../src/data/topics";
 
-test("the portrait stamp opens the larger photo on About", async ({ page }) => {
+test("the portrait link opens the larger photo on About", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto("/");
-  const stamp = page.getByRole("link", { name: "About Jagdish Sah" });
-  await expect(stamp).toHaveAttribute("href", "/about/");
-  await stamp.locator("img").evaluate((image: HTMLImageElement) => image.decode());
-  await stamp.press("Enter");
+  const portraitLink = page.getByRole("link", { name: "About Jagdish Sah" });
+  await expect(portraitLink).toHaveAttribute("href", "/about/");
+  await portraitLink.locator("img").evaluate((image: HTMLImageElement) => image.decode());
+  await portraitLink.press("Enter");
   await expect(page).toHaveURL(/\/about\/$/);
   const portrait = page.getByRole("img", { name: /Jagdish Sah smiling/ });
   await expect(portrait).toBeVisible();
@@ -73,22 +73,23 @@ test("all nine portraits and group photos load on About", async ({ page }) => {
   }
 });
 
-test("both lake views survive flipping through the journey", async ({ page }) => {
+test("forest light and optional sound controls", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("canvas")).toHaveCount(0);
-  await expect(page.getByRole("img", { name: /sunrise/ })).toBeVisible();
-  await page.getByRole("button", { name: "Moonrise" }).click();
-  await expect(page.getByRole("img", { name: /Moonlight/ })).toHaveJSProperty("complete", true);
-  await page.getByRole("button", { name: "Flip for my story" }).click();
-  for (const [i, stop] of PORTFOLIO_DATA.journey.entries()) {
-    await page.getByRole("button", { name: new RegExp(`^Stop ${i + 1},`) }).click();
-    await expect(page.getByRole("heading", { name: stop.location.split(",")[0] })).toBeVisible();
-  }
-  await page.getByRole("button", { name: "See the lake" }).click();
-  await expect(page.getByRole("button", { name: "Moonrise" })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  const audio = page.locator("audio");
+  const sound = page.getByRole("button", { name: "Forest sounds" });
+  await expect(audio).toHaveJSProperty("paused", true);
+  await expect(page.getByRole("heading", { name: "Jagdish Sah" })).toBeVisible();
+  await page.getByRole("img", { name: /forest trail/ }).evaluate((img: HTMLImageElement) => img.decode());
+  const moon = page.getByRole("button", { name: "Moonlight" });
+  await moon.click();
+  await expect(moon).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("img", { name: /Moonlight/ }).evaluate((img: HTMLImageElement) => img.decode());
+  await expect(audio).toHaveJSProperty("paused", true);
+  await sound.click();
+  await expect(sound).toHaveAttribute("aria-pressed", "true");
+  await expect(audio).toHaveJSProperty("paused", false);
+  await sound.click();
+  await expect(audio).toHaveJSProperty("paused", true);
 });
 
 test("project search, filtered shuffle, keyboard focus and empty results", async ({ page }) => {
@@ -164,18 +165,18 @@ test("CV prints without navigation, with education and featured projects", async
   );
 });
 
-test("the postcard stays within the page at phone and tablet widths", async ({ page }) => {
+test("the forest stays within the page at phone and tablet widths", async ({ page }) => {
   await page.goto("/");
   for (const width of [320, 390, 768, 961, 1024, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       width,
     );
-    await page.getByRole("button", { name: "Flip for my story" }).click();
+    await page.getByRole("button", { name: "Moonlight" }).click();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       width,
     );
-    await page.getByRole("button", { name: "See the lake" }).click();
+    await page.getByRole("button", { name: "Morning" }).click();
   }
 });
 
@@ -202,16 +203,14 @@ test("project link copy works and falls back to selectable text", async ({ page,
   await expect(page.getByText(/Copy this link manually/)).toContainText(page.url());
 });
 
-test("a postcard stop links to the matching story and project", async ({ page }) => {
+test("the forest links to the journey and its projects", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Flip for my story" }).press("Enter");
-  await expect(page.getByRole("button", { name: /^Stop 1,/ })).toBeFocused();
+  await page.getByRole("link", { name: /My story/ }).press("Enter");
+  const stops = page.getByRole("navigation", { name: "Jump to a stop" });
   for (const [i, step] of PORTFOLIO_DATA.journey.entries()) {
-    await page.getByRole("button", { name: new RegExp(`^Stop ${i + 1},`) }).click();
-    await expect(page.locator(".story a")).toHaveAttribute("href", "/about/#" + step.anchor);
-    await page.locator(".snapshot").evaluate((img: HTMLImageElement) => img.decode());
+    await expect(stops.getByRole("link").nth(i)).toHaveAttribute("href", "#" + step.anchor);
   }
-  await page.locator(".story a").click();
+  await stops.locator('a[href="#pokhara"]').click();
   await expect(page.locator("#pokhara")).toBeInViewport();
   await page.getByRole("link", { name: "Explore the hostel canteen app" }).click();
   await expect(page.locator("#canteen-pwa")).toHaveAttribute("aria-expanded", "true");

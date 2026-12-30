@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Fira_Code, Caveat, Fraunces } from "next/font/google";
 import "./globals.css";
-import "./postcard.css";
+import "./garden.css";
 import "./pages.css";
+import "./grove.css";
 import { ogImage, SITE_URL } from "../utils/schema";
 import RotationGuard from "../components/system/RotationGuard";
 import Masthead from "../components/postcards/Masthead";
@@ -36,8 +37,11 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://postcard.jagdishsah.com.np"),
-  title: "Jagdish Sah — Postcards from Nepal",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ||
+      (process.env.VERCEL_URL ? "https://" + process.env.VERCEL_URL : SITE_URL),
+  ),
+  title: "Jagdish Sah — Forest Notes",
   description:
     "Computer Engineering student at IOE WRC Pokhara and NEPSE market analyst from Siraha, Nepal. Projects, market research and official CV.",
   authors: [{ name: "Jagdish Sah", url: SITE_URL }],
@@ -47,14 +51,14 @@ export const metadata: Metadata = {
     canonical: SITE_URL + "/",
   },
   openGraph: {
-    title: "Jagdish Sah — Postcards from Nepal",
+    title: "Jagdish Sah — Forest Notes",
     description:
       "Projects, NEPSE market research and CV of Jagdish Sah, Computer Engineering student at IOE WRC Pokhara.",
     url: SITE_URL + "/",
-    siteName: "Postcards from Nepal",
+    siteName: "Forest Notes",
     locale: "en_US",
     type: "website",
-    images: [ogImage("home", "Jagdish Sah — Postcards from Nepal, Phewa Lake at sunrise")],
+    images: [ogImage("home", "Jagdish Sah — Forest Notes, a woodland trail in Nepal")],
   },
   twitter: {
     // Card type only. Title, description and image fall through to the page's
@@ -74,7 +78,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
+      { url: "/sprig.svg", type: "image/svg+xml" },
       { url: "/icon.png", sizes: "192x192", type: "image/png" },
       { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
     ],
@@ -86,7 +90,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#f8f4e9",
+  themeColor: "#102f23",
   colorScheme: "light",
 };
 
@@ -175,7 +179,7 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": SITE_URL + "/#website",
       url: SITE_URL + "/",
-      name: "Jagdish Sah — Postcards from Nepal",
+      name: "Jagdish Sah — Forest Notes",
       description: "Projects, writing and CV of Jagdish Sah in Pokhara, Nepal",
       publisher: {
         "@id": SITE_URL + "/#person",
