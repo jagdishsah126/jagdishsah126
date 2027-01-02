@@ -6,7 +6,7 @@ I grew up in **Bishnupur, Siraha** and study Computer Engineering at **IOE, Pasc
 
 [Portfolio](https://jagdishsah.com.np/) · [All projects](https://jagdishsah.com.np/projects/) · [CV](https://jagdishsah.com.np/cv/) · [Contact](https://jagdishsah.com.np/contact/)
 
-## Three stops in my orbit
+## Four stops in my orbit
 
 ### 01  ·  NEPSE Broker Flow
 
@@ -40,6 +40,18 @@ The recording starts with two meals. I add one portion of masu and one omelette,
 [![The Lit Side opening screen with a half-lit moon and an invitation to enter the poem](./profile/moon.jpg)](https://moon.jagdishsah.com.np/)
 
 [Enter the poem](https://moon.jagdishsah.com.np/) · [Source code](https://github.com/Jagdishsah/The_Moon)
+
+### 04  ·  Luna Pet
+
+**What if a study companion could live on your screen without needing the cloud?** I built Luna, an animated Himalayan fox with native Linux and Android editions. Luna explores the screen, plays, offers local reminders and keeps you company during 25-minute focus sessions.
+
+[![Luna, the animated Himalayan fox companion](https://raw.githubusercontent.com/jagdishsah126/Pet/laptop/icon.png)](https://github.com/jagdishsah126/Pet)
+
+The stable editions work offline. The 2.0 betas introduce multiple companions, individual journals, imported portraits and offline chat, with optional model connections that require explicit confirmation.
+
+**Built with:** Rust, GTK 3 and X11 for Linux; Kotlin and Android Canvas for Android; Python for the Linux 2.0 companion lounge.
+
+[Project and download guide](https://github.com/jagdishsah126/Pet) · [Linux releases](https://github.com/jagdishsah126/Pet/releases) · [Android stable APK and beta guide](https://github.com/jagdishsah126/Pet/tree/mobile)
 
 ---
 
