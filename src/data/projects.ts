@@ -26,6 +26,19 @@ export const projectCategories: Record<'All' | ProjectCategory, string> = {
 
 export const projects: Project[] = [
   {
+    id: '28',
+    title: 'Luna Pet',
+    codename: 'Planet XII — Companion',
+    description: "An offline-first animated Himalayan fox companion with native Linux Mint XFCE and Android 8+ editions. Luna explores the screen, plays, provides local reminders and supports 25-minute study sessions. The 2.0 betas add multiple companions, individual mood and friendship journals, and optional, explicitly requested model chat.",
+    highlights: ["Linux 1.4.2 (.deb) and Android 1.2.4 (signed APK) stable installers","Local animated companion, reminders, focus sessions and movement modes","2.0 betas: multiple companions, imported portraits and private local journals","Offline chat by default in 2.0; optional remote model connections require confirmation"],
+    techStack: ["Rust","GTK 3","X11","Kotlin","Android Canvas","Python","GitHub Actions"],
+    githubAccount: 'jagdishsah126',
+    githubUrl: "https://github.com/jagdishsah126/Pet",
+    category: 'tool',
+    featured: true,
+    status: 'Active',
+  },
+  {
     id: '1',
     title: 'nepse-floorsheet-archive',
     codename: 'Mercury — Fast Pipeline',

@@ -74,6 +74,7 @@ export const cvData: CVData = {
       description:
         'Building practical projects across web, data pipelines, automation and market analytics while studying BCT. Part-time short-term swing trader in NEPSE.',
       achievements: [
+        'Developed Luna Pet, an offline-first Linux and Android companion using Rust/GTK and Kotlin, with local reminders and focus sessions.',
         'Designed nepse-floorsheet-archive to archive daily NEPSE floorsheets as open, version-controlled CSVs.',
         'Built Canteen, an offline-first PWA used by IOE WRC hostellers for monthly mess billing.',
         'Created MD_File_Reader, a lightweight Linux Markdown previewer, and Insta_Analyzer_V1, a privacy-focused browser extension.',
@@ -126,6 +127,12 @@ export const cvData: CVData = {
     },
   ],
   projects: [
+    {
+      name: 'Luna Pet',
+      description: 'Native offline-first animated companion for Linux XFCE and Android, with study reminders and 2.0 beta companion journals.',
+      tech: 'Rust, GTK 3, X11, Kotlin, Android Canvas, Python',
+      url: "https://github.com/jagdishsah126/Pet",
+    },
     {
       name: 'nepse-floorsheet-archive',
       description: 'Autonomous GitHub Actions pipeline capturing daily NEPSE floorsheet transactions into open CSV archives.',
