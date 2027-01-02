@@ -265,6 +265,21 @@ export const FLAGSHIPS: Project[] = [
 export const PROJECTS: Project[] = [
   ...FLAGSHIPS,
   {
+    id: "luna-pet",
+    name: "Luna Pet",
+    codename: "Planet XII",
+    category: "system",
+    categoryLabel: "Native Desktop & Mobile Companion",
+    tagline: "A Himalayan fox for quiet study sessions and everyday companionship.",
+    description: "An offline-first animated Himalayan fox companion with native Linux Mint XFCE and Android 8+ editions. Luna explores the screen, plays, provides local reminders and supports 25-minute study sessions. The 2.0 betas add multiple companions, individual mood and friendship journals, and optional, explicitly requested model chat.",
+    techStack: ["Rust","GTK 3","X11","Kotlin","Android Canvas","Python","GitHub Actions"],
+    githubUrl: "https://github.com/jagdishsah126/Pet",
+    githubAccount: "jagdishsah126",
+    status: "Stable editions · 2.0 betas",
+    highlights: ["Linux 1.4.2 (.deb) and Android 1.2.4 (signed APK) stable installers","Local animated companion, reminders, focus sessions and movement modes","2.0 betas: multiple companions, imported portraits and private local journals","Offline chat by default in 2.0; optional remote model connections require confirmation"],
+    metric: [{ label: "Platforms", value: "2" }, { label: "Focus", value: "25 min" }, { label: "Mode", value: "Offline" }],
+  },
+  {
     id: "project-zara",
     name: "Project Zara",
     codename: "Earth",
@@ -624,6 +639,7 @@ export const GITHUB_SPACES = [
     repos: [
       { name: "nepse-floorsheet-archive", language: "Python" },
       { name: "Canteen", language: "JavaScript" },
+      { name: "Pet", language: "Rust / Kotlin" },
       { name: "WRC_Canteen_AdminSide", language: "TypeScript" },
       { name: "nepse-floorsheet-archive-Visual", language: "JavaScript" },
       { name: "Linux_Data_Monitor", language: "Python" },
