@@ -17,6 +17,7 @@ export default function LoveCV(){
       <p className="salute">My love,</p>
       <p>I saved a cherry blossom between these pages for you. Come closer. That faint pink line down the middle is where I folded a whole spring to fit inside an envelope.</p>
       {vows.map(([title,text])=><section key={title}><h2>{title}</h2><p>{text}</p></section>)}
+      <section><h2>A little companion for ordinary days</h2><p>I built <Link href="/projects/#luna-pet">Luna Pet</Link>, an offline-first Himalayan fox for Linux and Android, with little animations, reminders and quiet study sessions.</p></section>
       <p className="question">Will you grow old with me, one ordinary day at a time?</p>
       <p className="salute">Yours, Jagdish</p>
     </article>
