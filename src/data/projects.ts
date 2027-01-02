@@ -13,6 +13,16 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: '21',
+    title: 'Luna Pet',
+    description: "An offline-first animated Himalayan fox companion with native Linux Mint XFCE and Android 8+ editions. Luna explores the screen, plays, provides local reminders and supports 25-minute study sessions. The 2.0 betas add multiple companions, individual mood and friendship journals, and optional, explicitly requested model chat.",
+    techStack: ["Rust","GTK 3","X11","Kotlin","Android Canvas","Python","GitHub Actions"],
+    githubAccount: 'jagdishsah126',
+    githubUrl: "https://github.com/jagdishsah126/Pet",
+    category: 'tool',
+    featured: true,
+  },
+  {
     id: '1',
     title: 'My NEPSE Diary',
     description: 'Personal NEPSE trading diary and quantitative analysis suite. Tracks daily trades, entry/exit levels, market sentiments, and historical price movements on the Nepal Stock Exchange.',

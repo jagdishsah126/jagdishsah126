@@ -87,6 +87,7 @@ export const cvData: CVData = {
       duration: '2023 - Present',
       description: 'Built multiple production-grade web applications, NEPSE trading utilities, and data pipelines leveraging AI tooling for maximum efficiency.',
       achievements: [
+        'Developed Luna Pet, an offline-first Linux and Android companion using Rust/GTK and Kotlin, with local reminders and focus sessions.',
         'Developed "My NEPSE Diary" (https://github.com/DayaSah/My_Nepse_Diary) for logging trades, technical analysis, and tracking Nepal Stock Exchange performance.',
         'Engineered an interactive multi-page Next.js 14 Portfolio & CV hub with 3D particle physics and theme switching.',
         'Created Python-based web scrapers and data tools for automated financial analysis.',

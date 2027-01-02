@@ -118,6 +118,12 @@ export const githubProfiles: GitHubProfile[] = [
     avatarUrl: 'https://avatars.githubusercontent.com/u/319445248?v=4',
     repos: [
       {
+        name: 'Pet',
+        description: 'Luna Pet — offline-first animated Linux and Android companion with focus sessions, local reminders and optional beta chat.',
+        language: 'Rust / Kotlin',
+        url: "https://github.com/jagdishsah126/Pet",
+      },
+      {
         name: 'jagdishsah126',
         description: 'Personal Portfolio, CV & GitHub Hub built with Next.js 14 & Tailwind.',
         language: 'TypeScript / Next.js',

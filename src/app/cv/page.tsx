@@ -110,6 +110,15 @@ export default function CVPage() {
               <div className="space-y-4 text-sm">
                 <div className="p-4 rounded-2xl glass-card">
                   <div className="flex justify-between items-baseline mb-1">
+                    <h4 className="font-bold text-gray-900 dark:text-white print:text-black">Luna Pet</h4>
+                    <span className="text-blue-600 dark:text-blue-400 font-bold text-xs">Rust, GTK 3, Kotlin</span>
+                  </div>
+                  <p className="text-gray-700 dark:text-gray-300 print:text-black text-xs sm:text-sm">
+                    Native offline-first Linux and Android companion with animated movement, local reminders, study sessions and 2.0 beta journals and optional chat (<a href="https://github.com/jagdishsah126/Pet" className="text-blue-500 underline" target="_blank" rel="noopener noreferrer">github.com/jagdishsah126/Pet</a>).
+                  </p>
+                </div>
+                <div className="p-4 rounded-2xl glass-card">
+                  <div className="flex justify-between items-baseline mb-1">
                     <h4 className="font-bold text-gray-900 dark:text-white print:text-black">My NEPSE Diary</h4>
                     <span className="text-blue-600 dark:text-blue-400 font-bold text-xs">Python, Pandas, Jupyter</span>
                   </div>
